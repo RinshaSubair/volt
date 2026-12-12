@@ -8,7 +8,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "S = \\frac{I_{sc} \\sqrt{t}}{k}",
     "vars": "S = \\text{Cross-section (mm}^2), I_{sc} = \\text{Fault current (A)}, t = \\text{Clearing time (s)}, k = \\text{Material constant (143 for Cu/XLPE)}",
     "units": "mm², A, s, A·s^0.5/mm²",
-    "cond": "Adiabatic thermal withstand without heat transfer to environment (t < 5 s)",
+    "cond": "Applies during very short faults (under 5 seconds) when copper heats up so fast that no heat escapes to surrounding air",
     "app": "Verifying minimum cable conductor size against upstream breaker fault clearing time",
     "mistake": "Sizing cable purely for continuous load current while ignoring short-circuit thermal melting"
   },
@@ -346,7 +346,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "t_{pulse,min} \\ge T_{scan} + t_{filter}",
     "vars": "t_{pulse,min} = \\text{Minimum detectable physical pulse width (ms)}, T_{scan} = \\text{Total scan cycle time (ms)}, t_{filter} = \\text{Hardware input optical filter delay (ms)}",
     "units": "Milliseconds (ms)",
-    "cond": "Asynchronous discrete input polling without hardware interrupt processing",
+    "cond": "Standard periodic input scanning when the PLC reads pins once per scan cycle without fast hardware interrupts",
     "app": "Evaluating high-speed sensor detection limits on automated packaging and turbine lines",
     "mistake": "Assuming pulses shorter than one scan cycle will be captured by standard digital inputs"
   },
@@ -685,7 +685,7 @@ window.__DATA_FORMULA_CARDS = [
     "vars": "Z: complex arm impedances, C_x: unknown capacitance, tan δ: loss tangent, C_2, C_4: capacitors, R_3, R_4: resistors",
     "units": "Ω, F, dimensionless",
     "cond": "Null balance in four-arm AC bridge; detector current is identically zero",
-    "app": "High-voltage insulation insulation material loss testing (Tan-Delta test of bushings and cables)",
+    "app": "High-voltage insulation material loss testing (Tan-Delta test of bushings and cables)",
     "mistake": "Neglecting frequency dependence in Hay's bridge while assuming all AC bridges are frequency-independent"
   },
   {
@@ -892,7 +892,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "A_{min} = \\frac{I_{sc} \\sqrt{t}}{k}",
     "vars": "A_min: minimum conductor area (mm²), I_sc: short-circuit current (A), t: fault duration (s), k: material constant",
     "units": "mm², A, s, A·s^0.5/mm²",
-    "cond": "Adiabatic heating of copper (k = 226) or aluminum (k = 120) earth conductors during faults",
+    "cond": "Fast fault-heating equation (under 5 s, no heat escapes to soil/air) using k = 226 for copper or k = 120 for aluminum earth bars",
     "app": "Substation earthing mesh and equipment grounding riser sizing (IEEE Std 80)",
     "mistake": "Selecting grounding conductors purely based on continuous ampacity rather than short-circuit thermal withstand"
   },
@@ -1596,8 +1596,8 @@ window.__DATA_FORMULA_CARDS = [
     "f": "g_x = \\frac{V}{x \\ln(R/r)}, \\quad g_{\\max} = \\frac{V}{r \\ln(R/r)}, \\quad \\frac{R}{r} = e \\approx 2.718, \\quad R_{\\text{ins}} = \\frac{\\rho}{2\\pi l} \\ln\\left(\\frac{R}{r}\\right)",
     "vars": "g_x: electric field gradient at radius x (kV/cm); g_max: maximum stress at conductor surface (kV/cm); V: operating phase voltage (kV); r: conductor core radius (cm); R: internal sheath radius (cm); R_ins: insulation resistance (Ohm); l: cable length (m); rho: insulation material resistivity (Ohm-m).",
     "units": "kV/cm, kV/cm, kV, cm, cm, Ohm, m, Ohm-m",
-    "cond": "Single-core cylindrical lead-sheathed power cable with uniform isotropic insulation material insulation.",
-    "app": "High-voltage cable design, determination of minimum conductor diameter to withstand breakdown gradient, and calculation of cable insulation leakage resistance.",
+    "cond": "Single-core cylindrical lead-sheathed power cable with smooth uniform insulation layer all around the wire.",
+    "app": "High-voltage cable design, determination of smallest safe conductor size so insulation never breaks down, and calculation of cable insulation leakage resistance.",
     "mistake": "Assuming cable insulation resistance increases with cable length (insulation resistance is inversely proportional to length because leakage paths are in parallel).",
     "importance": "Must Know"
   },
@@ -1690,7 +1690,7 @@ window.__DATA_FORMULA_CARDS = [
     "units": "Dimensionless (logic 0 or 1)",
     "cond": "Valid for all binary logic systems and Boolean algebras",
     "app": "Converting between NAND and NOR logic, and simplifying complex algebraic expressions",
-    "mistake": "Forgetting to change the operator from AND to OR (or OR to AND) when breaking the complement bar"
+    "mistake": "Forgetting to change the operator from AND to OR (or to AND) when breaking the complement bar"
   },
   {
     "name": "K-Map Group Reduction Equation",
@@ -2163,7 +2163,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "V_rms = V_m/√2 ; V_avg = 2V_m/π ; FF = 1.11",
     "vars": "V_m = peak value, FF = form factor",
     "units": "V",
-    "cond": "Pure sinusoid only",
+    "cond": "Valid only for clean pure sine waves with zero distortion or flat tops.",
     "app": "Meter calibration, insulation rating (230 V rms ⇒ 325 V peak)",
     "mistake": "Using these factors on a distorted or PWM waveform, where they no longer hold"
   },
@@ -2767,7 +2767,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "m = S / (3P) ;  γ = 180°·P / S",
     "vars": "S = number of slots, P = poles, m = slots per pole per phase, γ = slot angle",
     "units": "dimensionless, electrical degrees",
-    "cond": "Three-phase integral-slot winding",
+    "cond": "Applies to balanced three-phase stator windings where total slots divide evenly by poles × phases.",
     "app": "Inputs to the distribution factor",
     "mistake": "Using mechanical degrees (360°/S) instead of electrical degrees"
   },
@@ -4573,7 +4573,7 @@ window.__DATA_FORMULA_CARDS = [
     "topic": "Stability Analysis",
     "f": "\\Delta \\delta_n = \\Delta \\delta_{n-1} + \\frac{(\\Delta t)^2}{M} P_{a,n-1}, \\quad \\delta_n = \\delta_{n-1} + \\Delta \\delta_n",
     "formula": "Delta delta_n = Delta delta_{n-1} + (Delta t^2 / M) * P_a,n-1; delta_n = delta_{n-1} + Delta delta_n",
-    "vars": "Delta delta = Rotor angle step increment, P_a = Accelerating power (P_m - P_e), M = Angular momentum, Delta t = Time step",
+    "vars": "Delta = Rotor angle step increment, P_a = Accelerating power (P_m - P_e), M = Angular momentum, Delta t = Time step",
     "units": "Degrees (or radians), p.u., p.u.-s^2/deg",
     "cond": "Accelerating power assumed constant over time interval; average value taken at discontinuities",
     "app": "Time-domain transient stability swing curve plotting, critical clearing time determination",
@@ -4790,7 +4790,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "S = \\frac{I_{sc} \\sqrt{t}}{k}",
     "vars": "S = minimum conductor cross-sectional area (mm²); I_sc = RMS short-circuit current (A); t = fault duration / clearing time (s); k = material constant (115 for PVC Cu, 143 for XLPE Cu, 76 for PVC Al, 94 for XLPE Al).",
     "units": "Area in mm², current in Amperes, time in seconds.",
-    "cond": "Adiabatic heating: fault duration t ≤ 5 seconds with zero heat heat loss to surroundings.",
+    "cond": "Applies during fast short circuits (≤ 5 seconds) where almost zero heat has time to escape into surroundings.",
     "app": "Ensuring power cables withstand thermal shock of prospective fault currents without insulation melting.",
     "mistake": "Using steady-state ambient temperature derating factors in the short-circuit adiabatic equation.",
     "ex": "For I_sc = 15,000 A, t = 0.1 s, XLPE Cu (k = 143): S = (15000 · √0.1) / 143 = (15000 · 0.3162) / 143 = 33.17 mm² (Select 35 mm²)."
@@ -5306,7 +5306,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "\\mathbf{E} = -\\nabla V \\quad | \\quad w_E = \\frac{1}{2}\\mathbf{D} \\cdot \\mathbf{E} = \\frac{1}{2}\\epsilon |\\mathbf{E}|^2 \\quad | \\quad W_E = \\frac{1}{2} C V^2",
     "vars": "V: electric potential (V); \\mathbf{E}: electric field (V/m); w_E: energy density (J/m^3); C: capacitance (F).",
     "units": "Field: V/m; Energy density: J/m^3; Total energy: J",
-    "cond": "Electrostatic conservative fields.",
+    "cond": "Valid for steady static electric fields where charges are stationary and path does not change potential.",
     "app": "High-voltage insulator profiling, electrostatic energy storage in capacitor banks.",
     "mistake": "Omitting the negative sign in E = -grad V, inverting field direction."
   },
@@ -5361,7 +5361,7 @@ window.__DATA_FORMULA_CARDS = [
     "f": "\\mathbf{S} = \\mathbf{E} \\times \\mathbf{H} \\quad | \\quad \\mathbf{S}_{avg} = \\frac{1}{2}\\operatorname{Re}(\\tilde{\\mathbf{E}} \\times \\tilde{\\mathbf{H}}^*) = \\frac{1}{2}\\frac{|E_0|^2}{|\\eta|}e^{-2\\alpha z}\\cos\\\theta_\\eta \\mathbf{a}_z",
     "vars": "\\mathbf{S}: Poynting vector; \\mathbf{S}_{avg}: time-average power density; \\eta: complex intrinsic impedance; \\alpha: attenuation constant.",
     "units": "W/m^2",
-    "cond": "Time-harmonic electromagnetic radiation.",
+    "cond": "Valid for steady AC electromagnetic waves carrying energy smoothly through space or along lines.",
     "app": "Antenna radiation power patterns, satellite wireless link budget calculations, microwave exposure limits.",
     "mistake": "Omitting the 1/2 factor when using peak field phasors rather than RMS values."
   },

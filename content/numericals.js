@@ -11,7 +11,7 @@ window.__DATA_NUMERICALS = {
     "calc": "11.97 V (percentage drop: 11.97 / 415 * 100% = 2.88%)",
     "ans": "11.97 V (2.88% drop)",
     "exp": "The voltage drop of 2.88% is well below the standard rule 5.0% limit (20.75 V), confirming that the 35 mm² conductor is fully compliant for this 150 m run.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-earth-1": {
     "d": "M",
@@ -25,7 +25,7 @@ window.__DATA_NUMERICALS = {
     "calc": "3.183 * (6.867 - 1) = 3.183 * 5.867 = 18.67 Ω",
     "ans": "18.67 Ω",
     "exp": "A single driven rod yields 18.67 Ω. To achieve the industrial target of < 2.0 Ω, multiple interconnected parallel rods spaced at least 2L (6 m) apart with chemical backfill are required.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units."
   },
   "num-db-1": {
     "d": "M",
@@ -39,7 +39,7 @@ window.__DATA_NUMERICALS = {
     "calc": "|I_N| = sqrt((12.5)^2 + (-4.33)^2) = sqrt(156.25 + 18.75) = sqrt(175.0) = 13.23 A",
     "ans": "13.23 A",
     "exp": "Due to phase cancellation, the neutral carries only 13.23 A despite 40 A, 30 A, and 25 A phase loads. If all phases had been balanced at 40 A, neutral current would be 0 A.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-cond-1": {
     "d": "E",
@@ -53,7 +53,7 @@ window.__DATA_NUMERICALS = {
     "calc": "D = sqrt(960.0) = 30.98 mm",
     "ans": "30.98 mm (Standard commercial trade size: 32 mm / 1.25 inch)",
     "exp": "The calculated minimum internal diameter is 30.98 mm. The next standard commercial electrical conduit size is 32 mm (or 1-1/4 inch conduit), ensuring smooth pulling without sheath damage.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Minimum internal conduit diameter D_conduit with A_cables = N * (pi/4) * d^2; A_conduit_min = A_cables / 0.40; ...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-std-1": {
     "d": "E",
@@ -67,7 +67,7 @@ window.__DATA_NUMERICALS = {
     "calc": "max(5, 4) = 5 sub-circuits",
     "ans": "5 sub-circuits",
     "exp": "Although power permits 4 circuits (2880 W / 800 W = 3.6), the 44 total points constrain the installation to a minimum of 5 circuits (since 4 circuits could hold at most 40 points).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Minimum number of sub-circuits required with Total points N_total = N_light + N_fan; Total power P_total = ...."
   },
   "num-sld-1": {
     "d": "M",
@@ -81,7 +81,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_HV = 78.73 A; I_LV = 2086.87 A",
     "ans": "I_HV = 78.73 A, I_LV = 2087 A",
     "exp": "HV side full load is 78.7 A (standard CT selection: 100/5A). LV side full load is 2087 A (standard ACB selection: 2500 A with 2500/5A CTs).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sym-1": {
     "d": "E",
@@ -95,7 +95,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P = 0.48 W (480 mW); R = 1200 Ω (1.2 kΩ)",
     "ans": "P = 0.48 W, R = 1.2 kΩ",
     "exp": "The pilot lamp draws 480 mW and presents an equivalent resistance of 1200 Ω to the 24 V DC control bus.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Power P and resistance R with P = V * I; R = V / I; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-ctrlsch-1": {
     "d": "M",
@@ -109,7 +109,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_total = 0.660 A (660 mA); P = 15.84 * 1.20 = 19.01 W",
     "ans": "I_total = 0.66 A, P_min = 19.0 W (Standard selection: 24 V, 2.5 A / 60 W SMPS)",
     "exp": "The peak continuous demand is 0.66 A (15.8 W). Adding a 20% engineering margin gives 19.0 W, easily accommodated by an industry-standard 24 V, 2.5 A (60 W) DIN-rail SMPS.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-ga-1": {
     "d": "M",
@@ -123,7 +123,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ΔT = 16.36°C; T_internal = 40 + 16.36 = 56.36°C",
     "ans": "ΔT = 16.36°C, T_internal = 56.4°C",
     "exp": "The internal temperature reaches 56.4°C. Since standard industrial PLCs and VFDs have a maximum rated operating limit of 55°C or 60°C, a thermostatic forced-air exhaust fan must be installed.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Temperature rise ΔT and internal temperature T_internal with ΔT = P_loss / (k * A); T_internal = T_amb + ΔT."
   },
   "num-cad-1": {
     "d": "E",
@@ -137,7 +137,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Hours_saved = 78 hours",
     "ans": "78 hours saved (65% reduction in project engineering time)",
     "exp": "The automated database links in ECAD reduce project engineering time from 120 hours to 42 hours, yielding a net savings of 78 hours per project.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-shk-1": {
     "d": "M",
@@ -151,7 +151,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_shock = 0.1917 A; t_safe = 0.366 seconds (366 ms)",
     "ans": "I_shock = 191.7 mA, t_safe = 366 ms",
     "exp": "At 191.7 mA, the victim will suffer ventricular fibrillation unless the circuit is de-energized within 366 ms. A standard 30 mA RCD trips in < 40 ms, safely preventing cardiac arrest.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-arc-1": {
     "d": "H",
@@ -165,7 +165,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_new = 6.4 * 0.16 = 1.024 cal/cm²",
     "ans": "1.02 cal/cm² (Reduces from PPE Category 2 to Category 1)",
     "exp": "By clearing the arc in 40 ms instead of 250 ms, the thermal incident energy drops by 84% from 6.4 cal/cm² to 1.02 cal/cm², allowing technicians to wear lightweight Category 1 PPE instead of heavy multi-layer Category 2 gear.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-loto-1": {
     "d": "E",
@@ -179,7 +179,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ln(38.1) = 3.640; t_safe = 1.50 * 3.640 = 5.46 seconds",
     "ans": "τ = 1.5 s, t_safe = 5.46 s",
     "exp": "The voltage decays below the 50 V safe touch threshold in 5.46 seconds (approx 3.6 time constants). Safety standards mandate waiting at least 5 minutes before opening capacitor terminals to guarantee complete discharge.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-ppe-1": {
     "d": "E",
@@ -193,7 +193,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Safety_Margin = (6 / 11) * 100% = 54.55%",
     "ans": "Class 2 (17 kV AC max use voltage, 54.5% safety margin)",
     "exp": "Class 2 rubber gloves (rated for 17,000 V AC max use, proof-tested at 20,000 V) provide a 54.5% safety margin above the 11 kV operating voltage, ensuring total insulation material protection.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-fire-1": {
     "d": "M",
@@ -207,7 +207,7 @@ window.__DATA_NUMERICALS = {
     "calc": "W = 1668.98 * 0.05932 = 99.01 kg",
     "ans": "99.0 kg of Novec 1230 agent",
     "exp": "99.0 kg of Novec 1230 fluid vaporizes into the room, achieving a 5.6% gaseous concentration that extinguishes the electrical fire in < 10 seconds without depleting oxygen below safe breathing levels.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-tsm-1": {
     "d": "E",
@@ -221,7 +221,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_seq = 64 tests; T_half = 6 tests",
     "ans": "Sequential = 64 tests, Half-Split = 6 tests (over 90% reduction)",
     "exp": "The binary half-split search isolates the exact defective stage in at most 6 voltage measurements, compared to up to 64 tests for sequential probing.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-mff-1": {
     "d": "M",
@@ -235,7 +235,7 @@ window.__DATA_NUMERICALS = {
     "calc": "%VUF = 2.768%; %ΔT_rise = 2 * (2.768)^2 = 2 * 7.66 = 15.32%",
     "ans": "%VUF = 2.77%, %ΔT_rise = 15.3% temperature increase",
     "exp": "A modest 2.77% voltage unbalance causes a dramatic 15.3% surge in stator winding operating temperature due to negative sequence currents, necessitating motor derating to approx 88% of rated power.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-xfm-1": {
     "d": "M",
@@ -249,7 +249,7 @@ window.__DATA_NUMERICALS = {
     "calc": "%CH4 = 24.0%, %C2H4 = 72.0%, %C2H2 = 4.0%",
     "ans": "%CH4 = 24.0%, %C2H4 = 72.0%, %C2H2 = 4.0% (Zone T3: Thermal Fault > 700°C)",
     "exp": "Since %C2H4 = 72% (> 50%) and %C2H2 = 4% (< 15%), the fault coordinates plot directly inside Duval Zone T3 (Thermal Fault of High Temperature > 700°C), indicating a severe hot spot such as a loose bolted connection or core circulating currents.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-ccf-1": {
     "d": "E",
@@ -263,7 +263,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_coil = 19.20 V",
     "ans": "V_coil = 19.2 V (Fails pull-in: 19.2 V < 20.4 V)",
     "exp": "The 50 Ω loose terminal drops 4.8 V, leaving only 19.2 V at the coil. Because 19.2 V is below the 20.4 V pull-in threshold, the relay fails to energize, causing an intermittent machine stall.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-gfl-1": {
     "d": "H",
@@ -277,7 +277,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_c0 = 0.0002513 * 1905.26 = 0.4788 A; I_f,IT = 3 * 0.4788 = 1.436 A",
     "ans": "U_0 = 1905 V, I_c0 = 0.48 A, I_f,IT = 1.44 A",
     "exp": "The total prospective fault current is only 1.44 A, far too low to trip a standard 630 A feeder circuit breaker. The process continues uninterrupted while an Insulation Monitoring Device alerts maintenance to locate the fault.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-q-pyr": {
     "d": "M",
@@ -291,7 +291,7 @@ window.__DATA_NUMERICALS = {
     "calc": "0.5 ms (500 microseconds)",
     "ans": "0.5 ms",
     "exp": "For deterministic Level 1 closed-loop processes, packet arrival jitter must remain bounded within 5% of loop execution period (0.5 ms) to prevent phase lag degradation in the PID controller.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Maximum allowable jitter (t_jitter) and total control loop cycle time with t_jitter = 0.05 * T_scan; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-q-loop": {
     "d": "H",
@@ -305,7 +305,7 @@ window.__DATA_NUMERICALS = {
     "calc": "0.040 A = 40.0 mA",
     "ans": "40.0 mA",
     "exp": "Because the loop can deliver up to 40.0 mA before the transmitter terminal voltage sags below 12 V, the circuit easily supports the standard full-scale 20 mA operating range (and over-range NAMUR NE43 fault signaling up to 21.0 mA).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-q-rel": {
     "d": "M",
@@ -319,7 +319,7 @@ window.__DATA_NUMERICALS = {
     "calc": "0.6 * 0.25 = 0.15 Joules (150 mJ)",
     "ans": "0.15 J",
     "exp": "Upon transistor turn-off, the 150 mJ stored in the coil inductance generates a destructive reverse inductive spike (-L di/dt) if not safely recirculated and clamped by the antiparallel freewheeling diode.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A."
   },
   "num-q-net": {
     "d": "M",
@@ -333,7 +333,7 @@ window.__DATA_NUMERICALS = {
     "calc": "330 / 19200 = 0.0171875 s = 17.19 ms",
     "ans": "17.19 ms",
     "exp": "At 19,200 baud, transmitting 33 bytes requires 17.19 ms of raw line time. With standard Modbus 3.5-character inter-frame silent gaps (1.82 ms each) and slave processing delay (5 ms), the poll takes approximately 26 ms.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-q-saf": {
     "d": "H",
@@ -347,7 +347,7 @@ window.__DATA_NUMERICALS = {
     "calc": "10^-8 <= 4.2 * 10^-8 < 10^-7",
     "ans": "SIL 3",
     "exp": "Because the dangerous failure rate falls strictly within the interval [10^-8, 10^-7) failures per hour, the system complies with IEC 61508 SIL 3 high-demand requirements.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Safety Integrity Level (SIL) with SIL bands for high-demand mode: SIL 1 (10^-6 to 10^-5), SIL 2 ...."
   },
   "num-r-plchw": {
     "d": "M",
@@ -361,7 +361,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1.25 * 1.30 = 1.625 A",
     "ans": "1.63 A",
     "exp": "The rack consumes 1.30 A continuously from the 5 V DC backplane rail. Including a 25% design safety margin for future module expansion, the power supply module must be rated for at least 1.63 A (standard industrial selection: 2.0 A or 5.0 A module).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-r-scan": {
     "d": "M",
@@ -375,7 +375,7 @@ window.__DATA_NUMERICALS = {
     "calc": "12 ms > 6 ms (Detection NOT guaranteed)",
     "ans": "6 ms (Currently not guaranteed)",
     "exp": "Because the pulse effective duration (8 - 2 = 6 ms) is shorter than the 12 ms scan period, the pulse can easily fall entirely between two consecutive input sampling points. A High-Speed Counter (HSC) or interrupt input module is required, or scan time must be reduced below 6 ms.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-r-lad": {
     "d": "E",
@@ -389,7 +389,7 @@ window.__DATA_NUMERICALS = {
     "calc": "8.0 seconds",
     "ans": "8.0 s",
     "exp": "At 3 bottles per second, reaching the preset value of 24 requires 8.0 seconds, at which point the CTU output Q goes TRUE to trigger carton pusher sequencing.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-r-scada": {
     "d": "H",
@@ -403,7 +403,7 @@ window.__DATA_NUMERICALS = {
     "calc": "312,000 / 1000 = 312 kbps",
     "ans": "312 kbps",
     "exp": "The telemetry channel must sustain at least 312 kbps continuous bandwidth to poll 500 RTUs every 2 seconds without queuing delay or message timeouts.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Minimum bandwidth in kbps with Data_bytes = 500 * 120 = 60,000 bytes; Total_bytes = 1.30 * 60...."
   },
   "num-r-hmi": {
     "d": "E",
@@ -417,7 +417,7 @@ window.__DATA_NUMERICALS = {
     "calc": "2.9998 m approx 3.00 m",
     "ans": "3.00 m",
     "exp": "Linear scaling of the 16-bit analog word 16588 against the Siemens normalized span (27648) yields exactly 3.00 meters of water level.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Displayed physical level L in meters with L = (Raw / 27648) * Span."
   },
   "num-s-vfdtop": {
     "d": "M",
@@ -431,7 +431,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_pre = 29.34 ohms; tau = 0.0968 s = 96.8 ms",
     "ans": "29.34 ohms (tau = 96.8 ms)",
     "exp": "A standard 30-ohm ceramic wire-wound power resistor limits initial charging surge to under 20 A. With tau = 96.8 ms, the bus reaches 95% charge (3 tau) in approximately 290 ms, after which the bypass contactor safely energizes.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-s-vf": {
     "d": "E",
@@ -445,7 +445,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_{output} = 249.0 V RMS; n_{sync} = 900 RPM",
     "ans": "249 V (900 RPM)",
     "exp": "Maintaining the 8.30 V/Hz ratio preserves rated magnetic flux density in the machine core at 30 Hz, producing 900 RPM synchronous speed.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up number of pole pairs vs total poles P in N_s = 120f/P, or dividing slip by rotor speed instead of synchronous speed N_s."
   },
   "num-s-foc": {
     "d": "H",
@@ -459,7 +459,7 @@ window.__DATA_NUMERICALS = {
     "calc": "3 * 0.9375 * 0.90 * 30.0 = 2.8125 * 27.0 = 75.9375 N*m",
     "ans": "75.94 N*m",
     "exp": "In a field-oriented induction machine, electromagnetic torque is strictly proportional to quadrature current i_qs once rotor flux is established, delivering linear, fast torque response identical to a DC machine.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Electromagnetic torque T_e with lambda_r = L_m * i_ds; T_e = (3/2) * p * (L_m / L_r) * lambda_...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-s-soft": {
     "d": "M",
@@ -473,7 +473,7 @@ window.__DATA_NUMERICALS = {
     "calc": "x = 0.50 (50.0% of rated voltage); I_start = 343.0 A",
     "ans": "50.0% voltage (343.0 A)",
     "exp": "By applying 50% voltage (207.5 V), starting torque is reduced to (0.50)^2 = 25% of DOL, which equals exactly 0.55 T_rated. Starting current is halved to 343 A (3.5 * I_FLA), cutting supply line disturbance in half.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Voltage ratio x and soft-start current I_start with T_start / T_DOL = x^2 => x = sqrt(T_start / T_DOL); I_start = ...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-s-brk": {
     "d": "H",
@@ -487,7 +487,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_k = 49.35 kJ; P_avg = 9.87 kW; P_peak = 19.74 kW; R_DBR = 562,500 / 19,739.2 = 28.50 ohms",
     "ans": "28.5 ohms (E_k = 49.35 kJ, P_avg = 9.87 kW)",
     "exp": "A standard 28-ohm or 30-ohm dynamic braking resistor rated for 750 V DC will safely absorb the 19.74 kW peak deceleration power and stop the centrifuge in exactly 5 seconds.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-n-sw": {
     "d": "H",
@@ -501,7 +501,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_total = 60 W + 120 W = 180 W",
     "ans": "P_total = 180.0 W (P_cond = 60.0 W, P_sw = 120.0 W)",
     "exp": "Conduction loss scales with duty cycle and on-state voltage drop. Dynamic switching losses scale directly with switching frequency, DC rail voltage, and total transition times (t_r + t_f).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-n-com": {
     "d": "M",
@@ -515,7 +515,7 @@ window.__DATA_NUMERICALS = {
     "calc": "f = 1 / 2.153e-3 = 464.4 Hz",
     "ans": "V_P = 15.1 V, f = 464.4 Hz",
     "exp": "Peak point voltage is set by the intrinsic standoff ratio voltage divider plus diode drop. The period is governed by the RC exponential charging curve between valley voltage and peak voltage.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-n-rec": {
     "d": "H",
@@ -529,7 +529,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_dc = 396.30 - 27.0 = 369.30 V",
     "ans": "V_dc = 369.30 V (Ideal V_dc0 = 396.30 V, Overlap Drop Delta_Vdc = 27.0 V)",
     "exp": "Source inductance prevents immediate current transfer between outgoing and incoming thyristors, short-circuiting phases during overlap angle mu and reducing average DC output voltage by 27.0 V.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-n-dcdc": {
     "d": "M",
@@ -543,7 +543,7 @@ window.__DATA_NUMERICALS = {
     "calc": "D = 0.2083 (20.83%), L_crit = 9.90 uH, Delta_I_L = 0.842 A",
     "ans": "D = 0.2083, L_crit = 9.90 uH, Delta_I_L = 0.842 A",
     "exp": "Because actual inductance L = 47 uH is much greater than critical inductance 9.90 uH, the converter operates firmly in continuous conduction mode with 42% current ripple around average 2.0 A.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-n-inv": {
     "d": "E",
@@ -557,7 +557,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_L,rms = 326.60 V, V_L1,rms = 311.88 V, V_ph1,rms = 180.06 V",
     "ans": "V_L,rms = 326.60 V, V_L1,rms = 311.88 V, V_ph1,rms = 180.06 V",
     "exp": "In 180-degree conduction, total RMS line voltage is sqrt(2/3)*V_dc. The fundamental component constitutes approximately 95.5% of total line voltage energy, with triplen harmonics completely cancelled.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-o-arch": {
     "d": "E",
@@ -571,7 +571,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_mc = 1.0851 us, 1-cycle = 1.0851 us, 4-cycle = 4.3403 us",
     "ans": "T_mc = 1.0851 us, Single-cycle = 1.0851 us, MUL AB = 4.3403 us",
     "exp": "Every machine cycle in the classic 8051 requires 12 oscillator clock pulses. Standard instructions take 1 or 2 machine cycles, while hardware multiply (MUL) and divide (DIV) require 4 machine cycles.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Machine cycle period T_mc, 1-cycle instruction time, 4-cycle instruction time with T_osc = 1 / f_osc; T_mc = 12 * T_osc = 12 / f_osc; t_exec = N_...; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-o-per": {
     "d": "M",
@@ -585,7 +585,7 @@ window.__DATA_NUMERICALS = {
     "calc": "TH0 = 0x9E, TL0 = 0x58",
     "ans": "TH0 = 0x9E, TL0 = 0x58 (Decimal reload = 40536)",
     "exp": "The 16-bit up-counter increments every 1.0 us. Starting from 40536 (9E58H), it will count 25,000 pulses before rolling over to 0000H and triggering the overflow flag TF0 at exactly 25.0 ms.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Tick period T_tick, required counts N_counts, reload value N_load, TH0 and TL0 with T_tick = 12 / f_osc; N_counts = t_delay / T_tick; N_load = 655...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-o-int": {
     "d": "M",
@@ -599,7 +599,7 @@ window.__DATA_NUMERICALS = {
     "calc": "t_ISR = 1.417 us, f_pulse,max = 141.18 kHz",
     "ans": "Total ISR Service Time = 1.417 us (68 cycles), Max Pulse Frequency = 141.18 kHz",
     "exp": "At 141.18 kHz, servicing 68 cycles per interrupt consumes exactly 9.6 million clock cycles per second, which equals 20% of the 48 MHz CPU bandwidth, leaving 80% for background tasks.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-o-ser": {
     "d": "E",
@@ -613,7 +613,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_p,min = 967 Ohms, R_p,max = 1967 Ohms",
     "ans": "R_p,min = 967 Ohms, R_p,max = 1.97 kOhms (Recommended standard: 1.5 kOhm)",
     "exp": "Resistors smaller than 967 Ohms would exceed the 3 mA sink limit when pulling the line LOW. Resistors larger than 1.97 kOhms will fail to charge bus capacitance fast enough to satisfy the 300 ns rise time.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-o-arm": {
     "d": "E",
@@ -627,7 +627,7 @@ window.__DATA_NUMERICALS = {
     "calc": "LOAD = 167,999 (0x0002_903F), t_max = 99.86 ms",
     "ans": "SysTick->LOAD = 167,999 (0x0002_903F), Max Interval = 99.86 ms",
     "exp": "The SysTick counter counts from LOAD down to 0 (inclusive), taking LOAD + 1 total clock cycles. At 168 MHz, 168,000 cycles produce an exact 1.000 ms periodic tick interrupt.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-p-spec": {
     "d": "M",
@@ -641,7 +641,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V(4s) = 632.1 mV, V(12s) = 950.2 mV, t_s,1% = 18.42 s",
     "ans": "V(4s) = 632.1 mV, V(12s) = 950.2 mV, Settling Time (1%) = 18.42 s",
     "exp": "A first-order sensor reaches 63.2% of its step input at t = tau and 95.0% at t = 3*tau. Settling within 1% requires ln(100) = 4.605 time constants.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-p-temp": {
     "d": "H",
@@ -655,7 +655,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_indicated = 62.00 deg C, Measurement Error = +12.00 deg C",
     "ans": "Indicated Temperature = 62.00 deg C, Lead Wire Error = +12.00 deg C",
     "exp": "Because the 2-wire cable adds 4.62 Ohms directly in series with the RTD, and the sensor sensitivity is only 0.385 Ohms/deg C, the instrument indicates 62 deg C instead of 50 deg C, demonstrating why 3-wire or 4-wire connections are mandatory.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Actual RTD resistance R_pt, measured total resistance R_meas, indicated temperature T_indicated, error Delta_T with R_pt = R_0 * (1 + alpha * T_actual); R_meas = R_pt + 2*r_lead;...."
   },
   "num-p-disp": {
     "d": "E",
@@ -669,7 +669,7 @@ window.__DATA_NUMERICALS = {
     "calc": "S = 0.160 V/mm, S_norm = 40.0 mV/V/mm, V_out = 1.36 V_rms at 180 degrees phase",
     "ans": "S = 0.160 V/mm (40.0 mV/V/mm), V_out(-8.5mm) = 1.36 V_rms (180 deg out of phase)",
     "exp": "Because displacement is negative (left of null), output voltage magnitude is proportional to displacement distance (1.36 V_rms) while its phase reverses by 180 degrees relative to the primary excitation carrier.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-p-str": {
     "d": "H",
@@ -683,7 +683,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_o = 16.80 mV, Sensitivity = 1.68 mV/V",
     "ans": "Bridge Output V_o = 16.80 mV, Sensitivity = 1.68 mV/V",
     "exp": "A full Wheatstone bridge combines two gauges in tension and two in compression, producing 4 times the output of a single gauge (V_o = V_ex * GF * epsilon) with zero non-linearity and complete rejection of thermal drift.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-p-sen": {
     "d": "M",
@@ -697,7 +697,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_s = 0.250 A RMS, V_out = 17.00 V RMS, P_m = 4.25 W",
     "ans": "I_s = 250 mA RMS, V_out = 17.00 V RMS, Burden Power = 4.25 W",
     "exp": "The closed-loop electronics force secondary current to perfectly cancel primary ampere-turns, maintaining zero flux in the core. The output voltage across the precision burden resistor reflects primary current with <0.2% error.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-k-pmmc": {
     "d": "M",
@@ -711,7 +711,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_d = 1.50 × 10^-4 N·m, θ = 100.0°, AC Reading = 0.0 A",
     "ans": "T_d = 1.50 × 10^-4 N·m, Deflection θ = 100.0°, AC Reading = 0.0 A",
     "exp": "The linear electromagnetic interaction yields a 100-degree deflection for 10 mA DC. When symmetric AC is applied, mechanical inertia averages the alternating torque over 50 Hz cycles to exactly zero.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-k-rng": {
     "d": "M",
@@ -725,7 +725,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_sh = 5.001 mΩ, R_se = 99.98 kΩ, S = 200 Ω/V",
     "ans": "R_sh = 5.001 mΩ, R_se = 99.98 kΩ, Sensitivity = 200 Ω/V",
     "exp": "A 5.001 mΩ Manganin shunt bypasses 19.995 A around the coil, while a 99.98 kΩ multiplier drops 499.9 V in series, extending current and voltage ranges by factors of 4000 and 5000 respectively.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing R_sh, R_se, Sensitivity S (Ω/V) with m_i = I / I_m; R_sh = R_m / (m_i - 1); v_m = I_m · R_m; m_v = ...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-k-brg": {
     "d": "M",
@@ -739,7 +739,7 @@ window.__DATA_NUMERICALS = {
     "calc": "C_x = 40 pF, r_x = 500 kΩ, tan δ = 0.00628 (0.628%)",
     "ans": "C_x = 40.0 pF, r_x = 500.0 kΩ, tan δ = 0.00628 (0.628%)",
     "exp": "The Schering bridge yields unknown capacitance C_x = 40 pF and insulation material heat loss factor tan δ = 0.628%, verifying high insulation integrity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing C_x (pF), r_x (Ω), tan δ with C_x = C2 · (R4 / R3); r_x = R3 · (C4 / C2); tan δ = ω · R4 · C4; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-k-en": {
     "d": "M",
@@ -753,7 +753,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_true = 0.06133 kWh, E_calc = 0.06333 kWh, % Error = +3.26%",
     "ans": "E_true = 0.06133 kWh, E_calc = 0.06333 kWh, Error = +3.26% (FAST)",
     "exp": "The meter records 0.06333 kWh compared to true consumption of 0.06133 kWh, resulting in a +3.26% fast calibration error. Moving the brake magnet radially outwards will restore accurate calibration.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-k-err": {
     "d": "M",
@@ -767,7 +767,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R = 22.0 Ω, P = 2200 W, Limiting Error in R = ±2.5%, RSS Uncertainty in P = ±1.80%",
     "ans": "R = 22.0 Ω, P = 2,200 W, Limiting Error in R = ±2.50%, RSS Uncertainty in P = ±1.80%",
     "exp": "Worst-case limiting error adds linearly (2.50%), while independent Gaussian random uncertainties combine in quadrature to yield a realistic 1.80% relative uncertainty.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing R (Ω), P (W), Limiting Error % in R, RSS Uncertainty % in P with R = V/I; P = V·I; δR/R = δV/V + δI/I; σ_P/P = √[(σ_V/V)² + (σ_...."
   },
   "num-l-fb": {
     "d": "M",
@@ -781,7 +781,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_nom(0) = 3.3333, T_new(0) = 2.9167, % Change = -12.50%",
     "ans": "T_nom = 3.333, T_new = 2.917, Closed-Loop Change = -12.50%",
     "exp": "A severe 30% collapse in forward plant gain is attenuated by the negative feedback loop factor (1 + GH = 3.0), compressing the closed-loop change to only 12.50%.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-l-tf": {
     "d": "H",
@@ -795,7 +795,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Poles at s = -3.0, s = -4.0; Zero at s = -5.0; G(0) = 1.25",
     "ans": "G(s) = (3s + 15)/(s² + 7s + 12), Poles: s = -3, -4; Zero: s = -5; DC Gain = 1.25",
     "exp": "Both poles reside strictly in the Left-Half Plane (s = -3, s = -4), ensuring BIBO stability with a real LHP zero at s = -5 and DC steady-state gain of 1.25.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing G(s), Poles, Zeros, DC Gain G(0) with G(s) = (3s + 15) / (s² + 7s + 12); Poles: s² + 7s + 12 = 0; Ze...."
   },
   "num-l-tr": {
     "d": "H",
@@ -809,7 +809,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ω_n = 8.0 rad/s, ζ = 0.50, ω_d = 6.93 rad/s, t_p = 0.453 s, % M_p = 16.30%, t_s = 1.00 s",
     "ans": "ω_n = 8.0 rad/s, ζ = 0.50, t_p = 0.453 s, % M_p = 16.30%, t_s = 1.00 s",
     "exp": "The system operates in the underdamped regime (ζ = 0.50), reaching its peak overshoot of 16.30% in 0.453 seconds and settling within ±2% of target in exactly 1.00 second.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the factor of 2 in 2ζω_n (doubling damping ratio!), or forgetting to take √ of the constant term for ω_n."
   },
   "num-l-rh": {
     "d": "H",
@@ -823,7 +823,7 @@ window.__DATA_NUMERICALS = {
     "calc": "0 < K < 120; K_mar = 120; ω_osc = 3.873 rad/s",
     "ans": "Stable for 0 < K < 120, K_mar = 120, ω_osc = 3.873 rad/s",
     "exp": "The system remains BIBO stable for any gain K strictly between 0 and 120. At K = 120, the closed-loop poles sit on the jω axis, sustaining continuous sinusoidal oscillations at 3.873 rad/s.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-l-pid": {
     "d": "M",
@@ -837,7 +837,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K_p = 30.0, T_i = 0.80 s, T_d = 0.20 s, K_i = 37.5 s^-1, K_d = 6.0 s",
     "ans": "K_p = 30.0, T_i = 0.80 s, T_d = 0.20 s (K_i = 37.5, K_d = 6.0)",
     "exp": "Ziegler-Nichols rules assign K_p = 30, integral time T_i = 0.80 s, and derivative time T_d = 0.20 s, establishing balanced transient decay and zero steady-state error.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing K_p, T_i, T_d, K_i, K_d with K_p = 0.60 K_u; T_i = 0.50 P_u; T_d = 0.125 P_u; K_i = K_p / T...."
   },
   "num-m-sig": {
     "d": "M",
@@ -851,7 +851,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E = 4.50 J, P = 32.0 W, N = 20 samples",
     "ans": "Energy E = 4.50 J, Average Power P = 32.0 W, Period N = 20 samples",
     "exp": "x(t) is an energy signal with E = 4.50 J (P = 0). y(t) is a power signal with P = 32.0 W (E = ∞). The discrete sinusoid repeats every N = 20 samples.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-m-lti": {
     "d": "M",
@@ -865,7 +865,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Causal = YES, Integral I = 2.0 < ∞ (STABLE), y(t) = 2 (1 - e^(-2t)) u(t)",
     "ans": "Causal: YES, BIBO Stable: YES (I = 2.0), y(t) = 2(1 - e^(-2t)) u(t)",
     "exp": "The system is strictly causal and stable. Integrating the impulse response yields the step response y(t) = 2(1 - e^(-2t)), which approaches a steady-state value of 2.0.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units."
   },
   "num-m-cnv": {
     "d": "H",
@@ -879,7 +879,7 @@ window.__DATA_NUMERICALS = {
     "calc": "y[n] = {2, 5, 3, 5, -3}, Sum y = 12, Product = 12",
     "ans": "y[n] = {2, 5, 3, 5, -3} for n = 0..4; Sum = 12 (VERIFIED)",
     "exp": "Discrete convolution of the two length-3 sequences produces a length-5 sequence {2, 5, 3, 5, -3}. The sample sum (12) perfectly matches the product of individual sums (6 × 2 = 12).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-m-ft": {
     "d": "H",
@@ -893,7 +893,7 @@ window.__DATA_NUMERICALS = {
     "calc": "f_0 = 50 Hz, V_RMS = 59.58 V, THD = 55.90%",
     "ans": "f_0 = 50 Hz, V_RMS = 59.58 V, THD = 55.90%",
     "exp": "Parseval's theorem computes total RMS voltage as 59.58 V. Harmonic components at 100 Hz and 150 Hz produce an AC Total Harmonic Distortion of 55.90% relative to the fundamental 50 Hz wave.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing f_0 (Hz), V_RMS (V), THD (%) with f_0 = 1/T_0; V_RMS = √[V_DC² + V_1,RMS² + V_2,RMS² + V_3,RMS²]...."
   },
   "num-m-smp": {
     "d": "M",
@@ -907,7 +907,7 @@ window.__DATA_NUMERICALS = {
     "calc": "f_Nyquist = 800 Hz, Apparent frequency = 200 Hz, Max Bandwidth = 4.0 kHz",
     "ans": "f_Nyquist = 800 Hz, Apparent Spectrum: single 200 Hz tone, Max Bandwidth = 4.0 kHz",
     "exp": "Under-sampling at 600 Hz causes the 400 Hz component to alias directly to 200 Hz, merging destructively with the real 200 Hz tone. An 8 kHz codec can capture up to 4 kHz bandwidth without aliasing.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing f_Nyquist, Apparent frequencies at 600 Hz, Max Voice Bandwidth with f_1 = 400π/(2π) = 200 Hz; f_2 = 800π/(2π) = 400 Hz; f_Nyquist ...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-i-grid": {
     "d": "M",
@@ -921,7 +921,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_loss1 = 25.83 MW, P_loss2 = 6.46 MW; Reduction = (25.83 - 6.46)/25.83 = 75.0%",
     "ans": "I_L1 = 656.08 A, Loss1 = 25.83 MW; I_L2 = 328.04 A, Loss2 = 6.46 MW; Loss Reduction = 75.0%",
     "exp": "Doubling transmission voltage from 66 kV to 132 kV halves line current (328 A vs 656 A) and slashes transmission I²R losses by exactly 75% (factor of 4), verifying Joule's scaling law.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-i-line": {
     "d": "H",
@@ -935,7 +935,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Z_c = 302.77 Ω, SIL = 528.45 MW, V_R(NL) = 424.91 kV (Rise of 24.91 kV)",
     "ans": "Z_c = 302.77 Ω, SIL = 528.45 MW, V_R(NL) = 424.91 kV L-L",
     "exp": "Under open-circuit conditions, line capacitive charging current traversing series inductance causes the receiving-end voltage to rise by 24.91 kV (6.2%) above the 400 kV sending voltage, requiring shunt reactors for voltage stabilization.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-i-pu": {
     "d": "M",
@@ -949,7 +949,7 @@ window.__DATA_NUMERICALS = {
     "calc": "X_total = X_g,new + X_T,new = 0.3000 + 0.1220 = 0.4220 p.u.",
     "ans": "Z_base1 = 1.9044 Ω, Z_base2 = 283.31 Ω, X_total = 0.4220 p.u.",
     "exp": "Both apparatus reactances are converted to the unified 100 MVA system base using the universal base-changing equation, yielding a combined reactance of 0.4220 p.u.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-i-sub": {
     "d": "M",
@@ -963,7 +963,7 @@ window.__DATA_NUMERICALS = {
     "calc": "A_cu = 139.38 mm² (select 150 or 185 mm² standard cable); A_al = 262.5 mm²; Breakers = 12",
     "ans": "A_cu = 139.38 mm², A_al = 262.50 mm², Breakers = 12",
     "exp": "The grounding conductor must withstand the thermal adiabatic energy of the fault without melting. An 8-circuit 1.5 breaker scheme requires 12 circuit breakers arranged in 4 three-breaker bays.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-i-cor": {
     "d": "H",
@@ -977,7 +977,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V1 = 28.62%, V2 = 32.05%, V3 = 39.33%; η_str = 84.74%; V3 = 29.98 kV",
     "ans": "V1 = 28.62%, V2 = 32.05%, V3 = 39.33%; String Efficiency = 84.74%; V3 = 29.98 kV",
     "exp": "Stray earth capacitance draws current away from the string, making the bottom disc carry the highest voltage stress (39.33% of total phase voltage = 29.98 kV), limiting string efficiency to 84.74%.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-j-flt": {
     "d": "H",
@@ -991,7 +991,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_fault(SLG) = 8912.8 A (8.91 kA); I_3ph = 7157.2 A (7.16 kA)",
     "ans": "I_fault(SLG) = 8,912.8 A (5.66 p.u.); I_3ph = 7,157.2 A (4.55 p.u.)",
     "exp": "Because the zero-sequence loop impedance (0.15 p.u.) is less than the positive sequence reactance (0.22 p.u.), the Single Line-to-Ground fault current (8.91 kA) exceeds the three-phase symmetrical fault current (7.16 kA) by 24.5%.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-j-it": {
     "d": "M",
@@ -1005,7 +1005,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_b = 1.00 Ω, ALF' = 34.29, I_max = 27.43 kA",
     "ans": "R_b = 1.00 Ω, Effective ALF' = 34.29, Max Fault Current = 27.43 kA",
     "exp": "Because the actual connected burden (0.50 Ω) is substantially lower than the rated burden (1.00 Ω), the effective accuracy limit factor increases from 20 to 34.29, allowing the CT to remain linear up to 27.43 kA.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A."
   },
   "num-j-oc": {
     "d": "M",
@@ -1019,7 +1019,7 @@ window.__DATA_NUMERICALS = {
     "calc": "PSM = 10.0, t = 0.891 seconds",
     "ans": "I_s = 6.25 A (500 A primary), PSM = 10.0, Operating Time = 0.891 s",
     "exp": "At a fault current of 5,000 A, the relay experiences a PSM of 10.0. With TMS set to 0.30, the IEC Standard Inverse curve commands a trip signal after 0.891 seconds.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing I_s(sec), I_pickup(pri), PSM, Operating Time t (s) with I_s = PS × 5 A; I_pickup,pri = I_s × 80; PSM = I_fault / I_pic...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-j-diff": {
     "d": "H",
@@ -1033,7 +1033,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_op = 5.5 A > 1.3125 A ==> TRIPS INSTANTANEOUSLY",
     "ans": "I_FL1 = 218.69 A, I_FL2 = 1312.16 A, CTR2 = 519.6, Relay TRIPS (I_op = 5.5 A > 1.31 A)",
     "exp": "On the Delta side of the transformer, CTs connect in Star; on the Star side, CTs connect in Delta to eliminate the 30° phase shift. During the fault, differential operating spill current (5.5 A) easily overwhelms the 1.31 A restrained threshold, driving immediate trip.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-j-cb": {
     "d": "H",
@@ -1047,7 +1047,7 @@ window.__DATA_NUMERICALS = {
     "calc": "f_n = 10.07 kHz, V_peak = 359.26 kV, RRRV_max = 11.36 kV/μs, R_crit = 316.23 Ω",
     "ans": "f_n = 10.07 kHz, V_peak = 359.26 kV, RRRV_max = 11.36 kV/μs, R_crit = 316.23 Ω",
     "exp": "Following arc extinction at current zero, the contacts experience an intense high-frequency 10.07 kHz transient recovery voltage reaching a peak of 359.26 kV with an initial RRRV of 11.36 kV/μs. A 316.23 Ω shunt resistor eliminates the oscillation.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-g-prin-1": {
     "d": "M",
@@ -1061,7 +1061,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_1 = 11.36 A; I_2 = 113.64 A; 4.44 · 50 · 0.01875 = 4.1625 V/turn; N_1 = 2200 / 4.1625 = 528.53 ≈ 529 turns; N_2 = 529 · (220 / 2200) = 52.9 ≈ 53 turns.",
     "ans": "I_1 = 11.36 A, I_2 = 113.64 A, N_1 = 529 turns, N_2 = 53 turns (turns ratio = 10.0).",
     "exp": "Faraday's law links induced EMF to core flux. The induced voltage per turn is 4.16 V/turn, requiring 529 primary turns and 53 secondary turns.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-g-equiv-1": {
     "d": "H",
@@ -1075,7 +1075,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_1 = 20.833 A; Lagging: ΔV_1 = 20.833 · (1.20 + 2.70) = 20.833 · 3.90 = 81.25 V; %VR_lag = (81.25 / 2400) · 100% = +3.39%; V_2_lag = (2400 - 81.25) / 10 = 231.88 V. Leading: ΔV_1 = 20.833 · (1.20 - 2.70) = 20.833 · (-1.50) = -31.25 V; %VR_lead = (-31.25 / 2400) · 100% = -1.30%; V_2_lead = (2400 - (-31.25)) / 10 = 243.13 V.",
     "ans": "Lagging: %VR = +3.39% (V_2 = 231.88 V); Leading: %VR = -1.30% (V_2 = 243.13 V, voltage rise).",
     "exp": "Lagging reactive currents cause an inductive drop that sags terminal voltage to 231.9 V. Leading capacitive currents produce a magnetizing drop that raises terminal voltage to 243.1 V.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-g-loss-1": {
     "d": "M",
@@ -1089,7 +1089,7 @@ window.__DATA_NUMERICALS = {
     "calc": "x_max = 0.5774 (57.74% load); S_max = 57.74 kVA; At max eff, copper loss = iron loss = 800 W: Total losses = 1600 W = 1.6 kW; η_max = [57.735 / (57.735 + 1.6)] · 100% = 57.735 / 59.335 · 100% = 97.30%; At 75% load: P_losses = 800 + (0.5625 · 2400) = 800 + 1350 = 2150 W = 2.15 kW; η = [60.0 / (60.0 + 2.15)] · 100% = 60.0 / 62.15 · 100% = 96.54%.",
     "ans": "Load for peak efficiency = 57.74 kVA, Peak efficiency at UPF = 97.30%, Efficiency at 75% load 0.8 PF = 96.54%.",
     "exp": "Maximum efficiency occurs at 57.74 kVA where copper loss equals core loss (800 W each). At 75% load, efficiency drops slightly to 96.54% due to higher copper losses and 0.80 power factor.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-g-test-1": {
     "d": "H",
@@ -1103,7 +1103,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_m = 5.81 A; R_c(LV) = 160.0 Ω -> R_c(HV) = 160 · 100 = 16,000 Ω (16.0 kΩ); X_m(LV) = 41.31 Ω -> X_m(HV) = 41.31 · 100 = 4,131 Ω (4.13 kΩ); Z_eq(HV) = 72 / 20.833 = 3.456 Ω; R_eq(HV) = 780 / (20.833)² = 780 / 434.0 = 1.797 Ω ≈ 1.80 Ω; X_eq(HV) = √(3.456² - 1.797²) = √(11.944 - 3.229) = √8.715 = 2.952 Ω ≈ 2.95 Ω.",
     "ans": "R_c(HV) = 16.0 kΩ, X_m(HV) = 4.13 kΩ, R_eq(HV) = 1.80 Ω, X_eq(HV) = 2.95 Ω.",
     "exp": "The OC test extracts shunt magnetizing parameters (scaled by a² = 100 to the HV side). The SC test directly extracts series resistance (1.80 Ω) and leakage reactance (2.95 Ω) on the HV side.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-g-3ph-1": {
     "d": "M",
@@ -1117,7 +1117,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_L2 = 415.0 V; V_ph2 = 239.60 V; I_L2 = 200,000 / 718.80 = 278.24 A; V_L1 = 11,000 V; V_ph1 = 11,000 V; I_L1 = 200,000 / 19,052.56 = 10.50 A; I_ph1 = 10.50 / 1.73205 = 6.06 A; Turns ratio N_1 / N_2 = 11,000 / 239.60 = 45.91.",
     "ans": "Secondary: V_L = 415 V, V_ph = 239.6 V, I_L = 278.2 A; Primary: V_L = 11,000 V, V_ph = 11,000 V, I_L = 10.50 A, I_ph = 6.06 A; Phase turns ratio = 45.91.",
     "exp": "In a Delta-Star transformer, the turns ratio is defined across single-phase core limbs as V_ph1 / V_ph2 = 11,000 / 239.6 = 45.91, which differs from the line voltage ratio by √3.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-g-auto-1": {
     "d": "M",
@@ -1131,7 +1131,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K = 0.9091 (10/11); I_series = 83.33 A; S_auto = 2640 · 83.33 A = 220,000 VA = 220.0 kVA; P_ind = (1/11) · 220 kVA = 20.0 kVA (matches original core rating!); P_cond = (10/11) · 220 kVA = 200.0 kVA; Copper saving = (10/11) · 100% = 90.91%.",
     "ans": "K = 0.9091, Auto-transformer rating = 220.0 kVA (11× rating boost!), Inductive power = 20.0 kVA, Conductive power = 200.0 kVA, Copper saving = 90.91%.",
     "exp": "Reconnecting the 20 kVA transformer with K = 10/11 boosts capacity to 220 kVA because 200 kVA flows conductively without loading the magnetic core, saving 90.9% in copper.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-h-mach-1": {
     "d": "H",
@@ -1145,7 +1145,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Z = 768 conductors; Wave: E_g = (115,200) / 120 = 960.0 V; Lap: E_g = (115,200) / 360 = 320.0 V.",
     "ans": "Total conductors Z = 768; Wave-wound EMF = 960.0 V; Lap-wound EMF = 320.0 V.",
     "exp": "The wave winding has only 2 parallel paths, producing high voltage (960 V). The lap winding has 6 parallel paths (A = P = 6), dividing voltage by 3 (320 V) while offering 3× higher current capacity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Total conductors Z, E_g(wave), E_g(lap). with Z = Slots · Cond/Slot; E_g = (Φ · Z · N · P) / (60 · A); Wave:...."
   },
   "num-h-mot-1": {
     "d": "H",
@@ -1159,7 +1159,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_a1 = 41.0 A; E_b1 = 250 - 8.20 = 241.80 V; Total resistance = 1.25 Ω; E_b2 = 250 - (41.0 · 1.25) = 250 - 51.25 = 198.75 V; N_2 = 1200 · (198.75 / 241.80) = 1200 · 0.82196 = 986.35 RPM.",
     "ans": "I_a1 = 41.0 A, E_b1 = 241.80 V, New speed N_2 = 986.4 RPM (a 17.8% speed reduction).",
     "exp": "Adding series armature resistance increases internal voltage drop from 8.2 V to 51.25 V. Back-EMF drops to 198.75 V, causing motor speed to fall from 1200 RPM to 986.4 RPM.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing I_a1, E_b1, N_2 (with R_ext). with I_sh = V / R_sh; I_a = I_L - I_sh; E_b1 = V - I_a1 · R_a; Cons...."
   },
   "num-h-ind-1": {
     "d": "M",
@@ -1173,7 +1173,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N_s = 1500 RPM; s = 45 / 1500 = 0.030 (3.0% slip); f_r = 0.03 · 50 = 1.50 Hz; P_g = 30.80 kW; P_cu = 0.030 · 30.80 kW = 0.924 kW = 924 W; P_mech = 30.80 - 0.924 = 29.876 kW; P_shaft = 29.876 - 0.800 = 29.076 kW.",
     "ans": "N_s = 1500 RPM, Slip s = 0.030 (3%), Rotor frequency f_r = 1.50 Hz, Air-gap power = 30.80 kW, Rotor copper loss = 924 W, Shaft power = 29.08 kW.",
     "exp": "At 3% slip, 924 W is dissipated in the rotor bars as heat, while 29.88 kW is converted into mechanical rotation, delivering 29.08 kW useful shaft power.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-h-alt-1": {
     "d": "H",
@@ -1187,7 +1187,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Lagging: V_t cos φ + I_a R_a = 3048.41 + 52.49 = 3100.90 V; V_t sin φ + I_a X_s = 2286.31 + 787.32 = 3073.63 V; E_f_lag = √(3100.90² + 3073.63²) = √(9,615,581 + 9,447,201) = √19,062,782 = 4366.09 V; %VR_lag = [(4366.09 - 3810.51) / 3810.51] · 100% = +14.58%; Line EMF = √3 · 4366.09 = 7562.3 V. Leading: V_t sin φ - I_a X_s = 2286.31 - 787.32 = 1498.99 V; E_f_lead = √(3100.90² + 1498.99²) = √(9,615,581 + 2,246,971) = √11,862,552 = 3444.21 V; %VR_lead = [(3444.21 - 3810.51) / 3810.51] · 100% = -9.61%; Line EMF = √3 · 3444.21 = 5965.5 V.",
     "ans": "Lagging: E_f(line) = 7562.3 V, %VR = +14.58%; Leading: E_f(line) = 5965.5 V, %VR = -9.61% (terminal voltage rise).",
     "exp": "Demagnetizing armature reaction under 0.80 lagging PF requires 4366 V phase EMF (+14.6% regulation). Magnetizing armature reaction under leading PF reduces required EMF to 3444 V (-9.6% regulation).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-h-syncm-1": {
     "d": "M",
@@ -1201,7 +1201,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Q_1 = 600.0 kVAR; P_total = 750.0 kW; Q_total = 246.51 kVAR; Q_motor = 353.49 kVAR (leading); S_motor = √(22,500 + 124,955) = √147,455 = 384.0 kVA; cos φ_motor = 150.0 / 384.0 = 0.3906 leading.",
     "ans": "Q_1 = 600 kVAR lag, P_total = 750 kW, Leading kVAR = 353.5 kVAR, Synchronous motor rating = 384 kVA at 0.391 leading power factor.",
     "exp": "Operating the 384 kVA synchronous motor over-excited injects 353.5 kVAR of leading reactive power, raising total factory power factor from 0.707 lag to 0.95 lag.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-h-spec-1": {
     "d": "M",
@@ -1215,7 +1215,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N_r = 360 / 7.2 = 50 teeth; Steps/rev = 200 steps; Total pulses = 36 · 200 = 7,200 pulses; Speed N = 15 rev/s · 60 = 900.0 RPM; β_micro = 1.8° / 8 = 0.225°.",
     "ans": "Rotor teeth N_r = 50, Total pulses = 7,200, Speed = 900 RPM, 1/8 Microstep angle = 0.225° (1,600 pulses/rev).",
     "exp": "With 50 rotor teeth, the motor executes 200 full steps per revolution. At 3 kHz pulse frequency, it spins at 900 RPM. 1/8 microstepping provides 0.225° fine positioning.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-e-pn-1": {
     "d": "M",
@@ -1229,7 +1229,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_s(max) = 5.0 / 0.042 = 119.05 Ω; I_Z(max) = 100 mA; R_s(min) = 10.0 / 0.110 = 90.91 Ω. A standard resistor of 100 Ω safely satisfies 90.91 Ω ≤ R_s ≤ 119.05 Ω.",
     "ans": "R_s(max) = 119.05 Ω, R_s(min) = 90.91 Ω (standard 100 Ω, 2 W resistor recommended).",
     "exp": "Under minimum input voltage and maximum load, R_s must be small enough to deliver load current plus keep the Zener above its knee current I_ZK (yielding R_s(max) = 119.05 Ω). Under maximum input voltage and minimum load, R_s must be large enough to limit Zener current below I_Z(max) = 100 mA (yielding R_s(min) = 90.91 Ω).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-e-rec-1": {
     "d": "M",
@@ -1243,7 +1243,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_m = 21.21 V; C = 0.500 / 50 = 0.010 F = 10,000 μF; V_dc = 21.21 - 1.40 - 0.25 = 19.56 V.",
     "ans": "Peak voltage = 21.21 V, Required filter capacitance = 10,000 μF (rated 25V or 35V), DC output voltage = 19.56 V.",
     "exp": "The bridge rectifier conducts through two diodes simultaneously, dropping 2 · 0.70 V = 1.40 V from the peak AC secondary voltage. The 10,000 μF smoothing capacitor holds the DC level steady at 19.56 V with only 0.50 V peak-to-peak ripple.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-e-bjt-1": {
     "d": "H",
@@ -1257,7 +1257,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_TH = 3.061 V; R_TH = 7.959 kΩ; I_B = 2.361 V / 108.96 kΩ = 0.02167 mA = 21.67 μA; I_CQ = 100 · 21.67 μA = 2.167 mA; V_CEQ = 15.0 - 2.167 mA · (3.2 kΩ) = 15.0 - 6.934 V = 8.066 V ≈ 8.07 V.",
     "ans": "V_TH = 3.06 V, R_TH = 7.96 kΩ, I_CQ = 2.17 mA, V_CEQ = 8.07 V (active region confirmed: V_CE > 0.3 V and V_BE = 0.7 V).",
     "exp": "Since V_CEQ = 8.07 V is well above V_CE(sat) ≈ 0.2 V and below V_CC = 15 V, the Q-point is centered in the linear active region, allowing clean, symmetrical AC signal swings.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-e-mos-1": {
     "d": "H",
@@ -1271,7 +1271,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_cond = 0.50 · 625 · 0.008 = 2.50 W; P_sw = 600 · 60 × 10^-9 · 50 × 10^3 = 600 · 3.0 × 10^-3 = 1.80 W; P_total = 2.50 W + 1.80 W = 4.30 W.",
     "ans": "Conduction loss = 2.50 W, Switching loss = 1.80 W, Total MOSFET power loss = 4.30 W.",
     "exp": "At 50 kHz switching frequency, switching loss (1.80 W) represents over 40% of total heat loss. Fast gate driving (shortening t_r and t_f) is essential to minimize switching energy loss.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing P_cond, P_sw, P_total. with P_cond = D · I_D² · R_DS(on); P_sw = 0.5 · V_DS · I_D · (t_r +...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-e-op-1": {
     "d": "M",
@@ -1285,7 +1285,7 @@ window.__DATA_NUMERICALS = {
     "calc": "A_v = 1 + 9 = 10.0; V_out(peak) = 2.00 V; BW = 400,000 Hz = 400 kHz.",
     "ans": "Voltage gain = +10.0 (20 dB), Peak output voltage = 2.00 V, Closed-loop bandwidth = 400 kHz.",
     "exp": "Negative feedback trades open-loop gain for precise, temperature-stable closed-loop gain (A_v = 10) and extended bandwidth (400 kHz).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-f-gate-1": {
     "d": "M",
@@ -1299,7 +1299,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_gate = 12.0 × 10^-12 · 10.89 · 40.0 × 10^6 · 0.25 = 5.2272 × 10^-3 · 0.25 = 1.3068 mW; P_total = 2000 · 1.3068 mW = 2,613.6 mW = 2.614 W.",
     "ans": "Power per gate = 1.31 mW, Total controller dynamic power = 2.61 W.",
     "exp": "Dynamic power in CMOS circuits scales quadratically with supply voltage (V_DD²) and linearly with frequency. Reducing V_DD from 5V to 3.3V cuts power consumption by more than half ((3.3/5)² = 0.435).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Power per gate P_gate, Total power P_total. with P_gate = C_L · V_DD² · f_clk · α; P_total = N_gates · P_gate.; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-f-kmap-1": {
     "d": "H",
@@ -1313,7 +1313,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Minimal SOP is F = B'D' + BD (which is B ⊕ D)'. Group 1 has 2 literals, Group 2 has 2 literals, OR gate has 2 inputs. Total minimal inputs = 2 + 2 + 2 = 6 inputs (or 2 inputs if implemented as an XNOR gate). Gate input count reduction = (40 - 6) / 40 = 34 / 40 = 85.0%.",
     "ans": "Minimal SOP: F = B'D' + BD (or B XNOR D). Gate input reduction is 85.0% (from 40 inputs down to 6).",
     "exp": "K-map corner grouping eliminates variables A and C for the first quad, while center-column grouping eliminates A and C for the second quad. The don't-care conditions d(1,4) are left as 0 since they do not expand either group.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-f-comb-1": {
     "d": "M",
@@ -1327,7 +1327,7 @@ window.__DATA_NUMERICALS = {
     "calc": "D_0 = D; D_1 = D; D_2 = D'; D_3 = 0; D_4 = 0; D_5 = D; D_6 = 1; D_7 = 1.",
     "ans": "D_0 = D, D_1 = D, D_2 = D', D_3 = 0, D_4 = 0, D_5 = D, D_6 = 1, D_7 = 1.",
     "exp": "Each MUX data line multiplexes two adjacent minterms. An 8-to-1 MUX implements any 4-variable Boolean function with at most one external inverter required for D'.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-f-ff-1": {
     "d": "H",
@@ -1341,7 +1341,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_clk(min) = 20.0 ns; f_clk(max) = 50.0 MHz; Operating frequency of 40 MHz has 5.0 ns positive timing slack; f_Q3 = 40.0 MHz / 16 = 2.50 MHz.",
     "ans": "Minimum clock period = 20.0 ns, Maximum clock frequency = 50.0 MHz, MSB output frequency = 2.50 MHz (50% duty cycle).",
     "exp": "In synchronous counters, all flip-flops are clocked in parallel. Maximum clock frequency is constrained strictly by the sum of flip-flop propagation delay, combinational logic delay, and flip-flop setup time.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-f-adcdac-1": {
     "d": "M",
@@ -1355,7 +1355,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_LSB = 0.0010 V = 1.000 mV; SQNR = 72.24 + 1.76 = 74.00 dB; Code_10 = round(3125) = 3125; Binary: 3125 = 2048 + 1024 + 32 + 16 + 4 + 1 = 110000110101_2 (Hex: 0xC35).",
     "ans": "LSB voltage = 1.000 mV, SQNR = 74.00 dB, Digital code = 3125 (Hex: 0xC35, Binary: 1100 0011 0101).",
     "exp": "With V_ref = 4.096 V and 12 bits, each LSB corresponds to exactly 1.0 mV. An input of 3.125 V yields code 3125 with zero quantization rounding error.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-c-3ph-sd-1": {
     "d": "M",
@@ -1383,7 +1383,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P = 7.0 kW; Q = 1.73205 · 3.4 = 5.89 kvar; tan φ = 0.8413 => φ = 40.07°; cos φ = cos(40.07°) = 0.765 lagging.",
     "ans": "Total Active Power = 7.00 kW, Total Reactive Power = 5.89 kvar, Power Factor = 0.765 lagging.",
     "exp": "The sum of the two wattmeter readings directly yields total active power P = 7.0 kW. The difference scaled by √3 yields total reactive power Q = 5.89 kvar. The ratio gives tan φ = 0.8413, yielding an operating power factor of 0.765 lagging.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-1": {
     "id": "num-d-pwr-1",
@@ -1399,7 +1399,7 @@ window.__DATA_NUMERICALS = {
     "calc": "%Loss_1 = (8.502 MW / 100 MW) * 100 = 8.50%. %Loss_2 = (0.926 MW / 100 MW) * 100 = 0.926%. Ratio of losses = P_loss1 / P_loss2 = 8.502 / 0.926 = 9.18 ~ (400/132)^2 = 9.18.",
     "ans": "At 132 kV: I_L = 485.98 A, Loss = 8.50 MW (8.50%). At 400 kV: I_L = 160.38 A, Loss = 0.93 MW (0.93%). Stepping up to 400 kV cuts line loss by a factor of 9.18.",
     "exp": "Because transmitted active power is fixed, line current is inversely proportional to voltage: I_L proportional to 1/V_L. Because transmission Joule loss is proportional to I_L^2, line loss is inversely proportional to the square of line voltage (1/V_L^2). Stepping up voltage from 132 kV to 400 kV (a 3.03x voltage increase) reduces current by 3.03x and drops ohmic losses by (3.03)^2 = 9.18 times, saving over 7.5 MW of continuous generation capacity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-d-pwr-2": {
     "id": "num-d-pwr-2",
@@ -1415,7 +1415,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Rated thermal current for 500 MW at 400 kV (pf=1): I_rated = 500*10^6 / (sqrt(3)*400,000) = 721.7 A. Notice that charging current (960 A) exceeds total active thermal rating (721.7 A).",
     "ans": "Total cable charging reactive power Q_c = 665.1 MVAR. The HVAC cable thermal capacity is completely saturated by reactive charging current alone, leaving zero ampacity for active power. HVDC operates at constant DC with zero continuous charging current (omega*C = 0), making HVDC the only viable solution.",
     "exp": "Underground and submarine AC cables possess high capacitance due to close conductor-to-earth shielding and high insulation material permittivity. At 50 Hz, continuous charging current I_c = omega*C*V flows even at no load. Beyond the critical cable distance (typically 40 to 60 km for EHV cables), the charging current consumes 100% of the conductor thermal ampacity. High Voltage Direct Current (HVDC) operates at zero frequency (f = 0, omega = 0), eliminating steady-state reactive charging current entirely.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-d-pwr-3": {
     "id": "num-d-pwr-3",
@@ -1431,7 +1431,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Ratio = I_1ph / I_3ph = 367.65 / 122.75 = 2.995 ~ 3.00.",
     "ans": "Three-phase line current I_3ph = 122.75 A. Single-phase current I_1ph = 367.65 A. The single-phase current is exactly 3.0 times higher, requiring three times the conductor copper cross-sectional area per conductor.",
     "exp": "In a three-phase system, active power is shared symmetrically across three phase conductors: P_total = 3 * P_ph. as a result, each conductor carries only one-third of the total volt-amperes compared to a single-phase supply at equivalent line-to-neutral voltage. This dramatically reduces cable cross-section, conduit size, voltage drop, and switchgear physical footprint.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-4": {
     "id": "num-d-pwr-4",
@@ -1447,7 +1447,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_N = -(15.0 - j8.66) = -15.0 + j8.66 A. |I_N| = sqrt((-15.0)^2 + (8.66)^2) = sqrt(225.0 + 75.0) = sqrt(300.0) = 17.32 A. For balanced 50 A loads: Sum = 50 + 50*(-0.5 - j0.866) + 50*(-0.5 + j0.866) = 50 - 25 - 25 + j(-43.3 + 43.3) = 0 + j0 = 0 A.",
     "ans": "Under unbalanced load, neutral current |I_N| = 17.32 A (angle 150 deg). Under balanced 50 A loads, neutral current is strictly 0.0 A.",
     "exp": "In a balanced three-phase system, the three phase currents are equal in magnitude and displaced by 120 electrical degrees, causing their immediate phasor sum to equal zero identically. When phase loads are unequal (unbalanced), the residual unbalanced current returns to the source distribution transformer neutral via the neutral conductor. Earth never carries this normal return current; earth is strictly reserved for safety fault clearing.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-d-pwr-5": {
     "id": "num-d-pwr-5",
@@ -1463,7 +1463,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_ph = 239.6 V, I_ph = 11.98 A, I_L = 11.98 A, P = 6.89 kW.",
     "ans": "Phase voltage V_ph = 239.6 V; Phase current I_ph = 11.98 A; Line current I_L = 11.98 A; Total active power P = 6.89 kW.",
     "exp": "In a star connection, each line conductor connects directly in series with one phase winding. Therefore, line current is identical to phase current (I_L = I_ph). However, line-to-line voltage is the phasor difference between two phase voltages: V_L = sqrt(3)*V_ph = 1.732 * 239.6 V = 415 V.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-d-pwr-6": {
     "id": "num-d-pwr-6",
@@ -1479,7 +1479,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Ratio P_delta / P_star = 20,000 / 6,666.7 = 3.00. Ratio I_L_delta / I_L_star = 28.87 / 9.62 = 3.00.",
     "ans": "Star: I_L = 9.62 A, Power = 6.67 kW. Delta: I_L = 28.87 A, Power = 20.00 kW. Delta connection draws exactly 3 times more line current and consumes 3 times more power than star connection for identical load impedances.",
     "exp": "This fundamental 3:1 ratio is the engineering basis of the industrial star-delta starter for squirrel-cage induction motors. When starting in star, the motor winding sees only 1/sqrt(3) (57.7%) of rated line voltage, reducing starting inrush current to one-third (33.3%) of direct-on-line delta starting current. Once the rotor accelerates to ~80% rated speed, the contactor switches to delta for full operational torque.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-d-pwr-7": {
     "id": "num-d-pwr-7",
@@ -1495,7 +1495,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P = 20.63 kW, Q = 14.40 kVAR, S = 25.16 kVA, I_ph = 20.21 A.",
     "ans": "Active power P = 20.63 kW; Reactive power Q = 14.40 kVAR; Apparent power S = 25.16 kVA; Phase winding current I_ph = 20.21 A.",
     "exp": "Apparent power S represents the total volt-ampere capacity demanded from the upstream transformer and cables. Active power P does useful mechanical shaft work and covers thermal friction losses. Reactive power Q creates and sustains the alternating magnetic flux in the motor air gap. Even though Q does no net external work, it causes physical I^2*R current loading throughout the supply conductors.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-d-pwr-8": {
     "id": "num-d-pwr-8",
@@ -1511,7 +1511,7 @@ window.__DATA_NUMERICALS = {
     "calc": "% Reduction = [(357.74 - 260.85) / 357.74] * 100 = (96.89 / 357.74) * 100 = 27.08%.",
     "ans": "Initial S_1 = 257.14 kVA, I_L1 = 357.74 A. Required capacitor bank Q_c = 131.13 kVAR (standard 135 kVAR APFC unit). New S_2 = 187.50 kVA, new I_L2 = 260.85 A. Line current drops by 96.89 A (27.08% reduction), freeing 69.6 kVA of transformer headroom.",
     "exp": "Power factor correction capacitors supply the local inductive magnetizing current demand in parallel with the motor windings. Because the inductive VARs circulate locally between the motor and capacitor bank, they no longer travel through the upstream utility transformer, switchgear, and service cables. This cuts cable heating losses by (1 - (0.70/0.96)^2) = 46.8% and eliminates low-PF utility billing penalties.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-9": {
     "id": "num-d-pwr-9",
@@ -1527,7 +1527,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N_s = 1500 RPM, slip = 0.04 (4%), rotor frequency f_r = 2.0 Hz.",
     "ans": "Alternator synchronous speed N_s = 1500 RPM. Motor slip speed = 60 RPM, slip s = 4.0%, and rotor induced frequency f_r = 2.0 Hz.",
     "exp": "Grid frequency is directly locked to the rotational speed of synchronous turbine generators via N_s = 120f/P. In a 50 Hz grid, a 2-pole alternator runs at 3000 RPM, 4-pole at 1500 RPM, and 6-pole at 1000 RPM. In an induction motor, the rotor must rotate slightly slower than synchronous speed to cut the rotating magnetic flux and induce rotor torque; at 4% slip, the rotor currents oscillate at only 2 Hz.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-d-pwr-10": {
     "id": "num-d-pwr-10",
@@ -1543,7 +1543,7 @@ window.__DATA_NUMERICALS = {
     "calc": "%Loss at 33 kV = (7.35 MW / 40 MW) * 100 = 18.37%. %Loss at 132 kV = (0.46 MW / 40 MW) * 100 = 1.15%. Ratio of losses = 7.35 / 0.46 = 15.98 ~ (132/33)^2 = 4^2 = 16.",
     "ans": "At 33 kV: I_L = 699.82 A, Loss = 7.35 MW (18.37% loss). At 132 kV: I_L = 174.95 A, Loss = 0.46 MW (1.15% loss). Increasing voltage by 4x reduces line losses by 16x.",
     "exp": "Operating at 33 kV would waste over 18% of the power plant output as useless heat in the air, creating severe voltage drops. Stepping up to 132 kV cuts current by a factor of 4 and cuts power loss by a factor of 16 (from 7.35 MW to under 0.5 MW), making long-distance bulk power transmission technically and commercially feasible.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-d-pwr-11": {
     "id": "num-d-pwr-11",
@@ -1559,7 +1559,7 @@ window.__DATA_NUMERICALS = {
     "calc": "eta_all_day = [1,700 / (1,700 + 33.66)] * 100 = (1,700 / 1,733.66) * 100 = 98.058% ~ 98.06%.",
     "ans": "Full-load currents: Primary I_1 = 10.50 A, Secondary I_2 = 278.24 A. Daily energy output = 1,700 kWh. Total 24-hour energy losses = 33.66 kWh (Iron = 15.60 kWh, Copper = 18.06 kWh). All-day energy efficiency = 98.06%.",
     "exp": "Unlike power transformers in transmission substations that run near 100% full load continuously, distribution transformers operate at light loads or no-load for much of the day while remaining continuously energized. Therefore, distribution transformers are engineered with high-permeability cold-rolled grain-oriented (CRGO) steel cores to minimize continuous 24-hour iron core losses, maximizing all-day energy efficiency.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-12": {
     "id": "num-d-pwr-12",
@@ -1575,7 +1575,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_drop = 8.4 V, V_consumer = 221.6 V, %V_reg = 3.65%. Allowable tolerance is +/-5% of 230 V = +/-11.5 V (allowed range: 218.5 V to 241.5 V).",
     "ans": "Line voltage drop = 8.40 V; Voltage at consumer distribution board = 221.60 V (3.65% drop). This is within the standard rule 5% allowed limit (3.65% <= 5.0%), ensuring safe operation of household appliances.",
     "exp": "Voltage drop occurs due to the finite resistance of service conductors carrying load current. Because single-phase circuits carry return current on the neutral conductor, the total resistance must account for both phase and neutral lengths (loop resistance). If the voltage drops by more than 5-6%, induction motors in refrigerators and AC compressors draw higher current to deliver rated shaft torque, causing motor winding overheating and premature failure.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A."
   },
   "num-d-pwr-13": {
     "id": "num-d-pwr-13",
@@ -1591,7 +1591,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_fl = 1.39 kA, I_sc = 27.82 kA.",
     "ans": "Full-load secondary current I_fl = 1,391.2 A (~1.39 kA). Prospective short-circuit fault current I_sc = 27.82 kA. The Main ACB must be rated for at least 35 kA (or standard 50 kA) symmetrical breaking capacity.",
     "exp": "Percentage impedance Z% indicates the internal leakage impedance of the transformer windings. Under a solid bolted three-phase fault on the LV bus, the only impedance limiting fault current is the transformer leakage impedance. The fault current multiplier is 100 / Z% = 100 / 5 = 20 times full load current (27.82 kA). Single-line diagrams display these short-circuit levels to ensure that every circuit breaker, busbar, and cable can withstand the electrodynamic forces and thermal stresses of a short circuit without exploding.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-14": {
     "id": "num-d-pwr-14",
@@ -1607,7 +1607,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Total Bill = Rs. 186,668 + Rs. 1,179,360 = Rs. 1,366,028.",
     "ans": "Maximum Demand = 420 kW (466.67 kVA). Monthly Energy = 181,440 kWh. Monthly Bill: Demand charge = Rs. 1,86,668; Energy charge = Rs. 11,79,360; Total Bill = Rs. 13,66,028.",
     "exp": "Industrial consumers are billed on a two-part tariff because utilities must maintain generation, transmission, and transformer capacity ready to serve the consumer peak demand (kVA demand charges), while fuel and operational expenses correlate with total energy generated (kWh energy charges). If the factory improves its power factor from 0.90 to 0.98, its kVA demand drops from 466.67 to 428.57 kVA, directly saving over Rs. 15,000 every month on fixed demand charges alone.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-15": {
     "id": "num-d-pwr-15",
@@ -1623,7 +1623,7 @@ window.__DATA_NUMERICALS = {
     "calc": "DivF = 1.375, DF = 0.4267, S_rated = 432.94 kVA => Select standard 500 kVA distribution transformer.",
     "ans": "Sum of individual max demands = 440 kW. Diversity Factor = 1.375 (always >= 1.0). Overall Demand Factor = 0.427 (42.7%). Minimum required transformer capacity with 15% margin = 433 kVA (standard 500 kVA transformer selected).",
     "exp": "Because different consumers reach their peak electricity usage at different times of the day (e.g., offices peak at 2 PM, apartments peak at 8 PM), the coincident group maximum demand (320 kW) is significantly less than the sum of individual peaks (440 kW). The diversity factor of 1.375 allows the electrical engineer to install a 500 kVA transformer rather than a 750 kVA or 600 kVA unit, saving millions in substation capital expenditure.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-d-pwr-16": {
     "id": "num-d-pwr-16",
@@ -1639,7 +1639,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Slab 1 (0-100 units): 100 * Rs. 3.50 = Rs. 350. Slab 2 (101-300 units = 200 units): 200 * Rs. 5.00 = Rs. 1,000. Slab 3 (>300 units = 715 - 300 = 415 units): 415 * Rs. 7.50 = Rs. 3,112.50. Energy subtotal = 350 + 1000 + 3112.50 = Rs. 4,462.50. Total Bill = 4,462.50 + 120.00 = Rs. 4,582.50.",
     "ans": "Daily consumption = 23.82 kWh (Units/day). Monthly energy consumption = 715 kWh (Units). Total monthly electricity bill = Rs. 4,582.50.",
     "exp": "One commercial unit of electricity is precisely 1 kilowatt-hour (1 kWh = 1000 Watts * 3600 seconds = 3.6 Megajoules of physical energy). The utility bills consumers for the cumulative energy consumed (kWh) over time, not immediate power demand (kW). High-wattage thermal heating and cooling loads (ACs and geysers: 17.4 kWh/day out of 23.8 kWh/day = 73% of bill) dominate residential electricity bills.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Daily kWh, Monthly kWh (30 days), Slab bill calculation, Total bill. with Energy (Wh) = Power (W) * Time (h); Energy (kWh) = Energy (Wh)...."
   },
   "num-ct-thev-1": {
     "d": "M",
@@ -2433,7 +2433,7 @@ window.__DATA_NUMERICALS = {
     "calc": "C_2 = G_1 + P_1·G_0 + P_1·P_0·C_0 = 1 + (0·0) + (0·1·0) = 1 + 0 + 0 = 1.",
     "ans": "Generate: (G_3..0) = 0010; Propagate: (P_3..0) = 1101; Carry C_2 = 1",
     "exp": "Stage 1 has A_1 = 1 and B_1 = 1, which generates a carry directly (G_1 = 1). According to the CLA equation C_2 = G_1 + P_1·G_0 + P_1·P_0·C_0, since G_1 = 1, carry C_2 becomes 1 immediately regardless of C_0 or stage 0. This illustrates the fundamental speed advantage of lookahead logic.",
-    "mistake": "Using OR instead of XOR for the propagate signal P_i, which would cause an erroneous value for the sum bit calculation S_i = P_i ⊕ C_i."
+    "mistake": "Using OR instead of XOR for the propagate signal P_i, which would cause an wrong value for the sum bit calculation S_i = P_i ⊕ C_i."
   },
   "num-de-m3-cmp-1": {
     "d": "M",
@@ -2922,7 +2922,7 @@ window.__DATA_NUMERICALS = {
     "subst": "Lengths: AC = 150 m, CD = 350 - 150 = 200 m, DB = 500 - 350 = 150 m. Resistances: R_AC = 150 × 0.00012 = 0.018 Ohm; R_CD = 200 × 0.00012 = 0.024 Ohm; R_DB = 150 × 0.00012 = 0.018 Ohm.",
     "calc": "(a) Currents: Section DB carries I_B = 60 A. Section CD carries I_D + I_B = 100 + 60 = 160 A. Section AC carries I_C + I_D + I_B = 50 + 100 + 60 = 210 A. (b) Voltage drops: Delta V_AC = 210 × 0.018 = 3.78 V. Delta V_CD = 160 × 0.024 = 3.84 V. Delta V_DB = 60 × 0.018 = 1.08 V. Total drop = 3.78 + 3.84 + 1.08 = 8.70 V. (c) Node voltages: V_C = 240 - 3.78 = 236.22 V. V_D = 236.22 - 3.84 = 232.38 V. V_B = 232.38 - 1.08 = 231.30 V.",
     "ans": "I_AC = 210 A, I_CD = 160 A, I_DB = 60 A; V_C = 236.22 V, V_D = 232.38 V, V_B = 231.30 V (Total drop = 8.70 V / 3.63%).",
-    "exp": "Starting from the far end B and summing backward, the current grows at each load node. Multiplying section currents by respective loop resistances gives progressive voltage drops. The far-end customer receives 231.30 V, which represents an 8.70 V drop (3.63%), well within the standard standard rule 5% limit.",
+    "exp": "Starting from the far end B and summing backward, the current grows at each load node. Multiplying section currents by respective loop resistances gives progressive voltage drops. The far-end customer receives 231.30 V, which represents an 8.70 V drop (3.63%), well within the standard rule 5% limit.",
     "mistake": "Neglecting the return conductor resistance by treating 0.12 Ohm/km as single conductor rather than loop resistance when stated as loop resistance, or forgetting that section currents accumulate backward from the open end."
   },
   "num-psa-pu-1": {
@@ -4173,7 +4173,7 @@ window.__DATA_NUMERICALS = {
     "d": "M",
     "subj": "AC Machines",
     "lesson": "ac-ig-self-excited",
-    "q": "A 3-phase, 400 V, 50 Hz, 4-pole star-connected induction motor operates as a standalone self-excited induction generator (SEIG) driven at 1500 rpm. At rated voltage, the no-load magnetising reactive power required by the machine is 3.6 kVAR. Determine: (a) Per-phase reactive power Q_ph, (b) Per-phase phase voltage V_ph, (c) Per-phase capacitive reactance X_c and capacitance C_Y for a star-connected capacitor bank, and (d) Required capacitance per phase C_Delta if connected in delta.",
+    "q": "A 3-phase, 400 V, 50 Hz, 4-pole star-connected induction motor operates as a standalone self-excited induction generator (SEIG) driven at 1500 rpm. At rated voltage, the no-load magnetising reactive power required by the machine is 3.6 kVAR. Determine: (a) Per-phase reactive power Q_ph, (b) Per-phase voltage V_ph, (c) Per-phase capacitive reactance X_c and capacitance C_Y for a star-connected capacitor bank, and (d) Required capacitance per phase C_Delta if connected in delta.",
     "given": "V_L = 400 V, f = 50 Hz, Q_total = 3.6 kVAR = 3600 VAR, star-connected machine",
     "find": "(a) Q_ph, (b) V_ph, (c) X_cY, C_Y, (d) C_Delta",
     "formula": "Q_ph = Q_total / 3; V_ph = V_L / sqrt(3); X_cY = V_ph^2 / Q_ph; C_Y = 1 / (2 pi f X_cY); C_Delta = C_Y / 3",
@@ -4979,7 +4979,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1 - D = 135 / 220 = 0.6136 ==> D = 1 - 0.6136 = 0.3864 (38.64%); P_fed = 135·100 = 13,500 W = 13.5 kW.",
     "ans": "D = 0.3864 (38.64%), P_fed = 13.5 kW",
     "exp": "In a step-up chopper used for regenerative braking, the machine acts as a generator. The terminal voltage Vo = E - Ia·Ra is stepped up to the DC bus level Vs by switching the energy storage inductor.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-pe-chp-2": {
     "d": "M",
@@ -4993,7 +4993,7 @@ window.__DATA_NUMERICALS = {
     "calc": "D_worst = 0.5; ΔI_max = 200 / 80 = 2.5 A.",
     "ans": "D = 0.5 (50%), ΔI_max = 2.5 A",
     "exp": "The term D·(1 - D) is quadratic and achieves its maximum value of 0.25 at exactly D = 0.5. Hence, worst-case inductor ripple current always occurs at 50% duty cycle.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-pe-buck-1": {
     "d": "H",
@@ -5007,7 +5007,7 @@ window.__DATA_NUMERICALS = {
     "calc": "L = 9 / 50,000 = 1.8·10^-4 H = 180 μH; C = 1.0 / 48,000 = 2.083·10^-5 F = 20.83 μF.",
     "ans": "L = 180 μH, C = 20.83 μF",
     "exp": "In a buck regulator, the inductor current ripple integrates into the filter capacitor over triangular charge/discharge intervals, giving the factor of 8 in the capacitance sizing formula.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pe-boost-1": {
     "d": "M",
@@ -5021,7 +5021,7 @@ window.__DATA_NUMERICALS = {
     "calc": "L_crit = [0.5·0.25·48] / 200,000 = 6.0 / 200,000 = 30·10^-6 H = 30 μH.",
     "ans": "D = 0.5, I_L = 5.0 A, L_crit = 30 μH",
     "exp": "At the boundary between CCM and DCM, peak-to-peak inductor ripple equals twice the average inductor current. Increasing L above L_crit guarantees CCM across all specified load conditions.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pe-bb-1": {
     "d": "P",
@@ -5035,7 +5035,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_sw,peak = 4.5 + 1.389 / 2 = 4.5 + 0.694 = 5.194 A; PIV = 27 V.",
     "ans": "D = 0.5556 (55.56%), I_sw,peak = 5.19 A, PIV = 27 V",
     "exp": "Both the active switch and diode in a buck-boost converter must withstand the sum of input and output voltages (Vs + |Vo|) during their off-states.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Duty cycle D, (b) Peak switch current I_sw,peak (A), (c) PIV rating (V). with |Vo| / Vs = D / (1 - D) ==> D = |Vo| / (Vs + |Vo|); I_L = Io /...; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-pe-cuk-1": {
     "d": "H",
@@ -5049,7 +5049,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_C1 = 40 V; ΔV_C1 = 0.8 / 1.0 = 0.8 V; Vo = -16 V.",
     "ans": "V_C1 = 40 V, ΔV_C1 = 0.8 V, Vo = -16 V",
     "exp": "The energy transfer capacitor C1 in a Ćuk converter sustains a DC bias equal to the sum of the DC input voltage and the magnitude of the output voltage. Its voltage ripple is governed by the discharge interval when the switch conducts.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-pe-iso-1": {
     "d": "E",
@@ -5063,7 +5063,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Denominator = 4·100,000·0.20·1.2·10^-4 = 9.6; N1 = 400 / 9.6 = 41.67 ==> N1 = 42 turns.",
     "ans": "N1 = 42 turns",
     "exp": "High switching frequency (100 kHz) reduces the required volt-second integral and allows a compact ferrite core with only 42 primary turns, compared to hundreds of turns at 50 Hz.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pe-fwd-1": {
     "d": "M",
@@ -5077,7 +5077,7 @@ window.__DATA_NUMERICALS = {
     "calc": "D_max = 0.50 (50%); D = 5 / 12 = 0.4167 (41.67%); V_sw,off = 48·2 = 96 V.",
     "ans": "D_max = 0.50 (50%), D = 0.4167 (41.67%), V_sw,off = 96 V",
     "exp": "Because N3 = N1, the demagnetization interval equals the conduction interval, strictly bounding the maximum duty cycle to 50% and doubling the off-state switch voltage stress to 2·Vs.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pe-fly-1": {
     "d": "P",
@@ -5091,7 +5091,7 @@ window.__DATA_NUMERICALS = {
     "calc": "L_m = 576 / 3,600,000 = 1.6·10^-4 H = 160 μH; I_sw,peak = 24 / (50,000·1.6·10^-4) = 24 / 8.0 = 3.0 A.",
     "ans": "L_m = 160 μH, I_sw,peak = 3.0 A",
     "exp": "In DCM flyback operation, all stored magnetic energy (0.5·L_m·I_pk²) is completely transferred to the secondary side in each switching period, eliminating reverse recovery in the secondary rectifier diode.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-pe-dab-1": {
     "d": "H",
@@ -5105,7 +5105,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_base = (400·400) / (2·π·100,000·25·10^-6) = 160,000 / (5π) = 32,000 / π ≈ 10,186 W; P_max = 8.0 kW at φ = 90°; at P = 6.0 kW: φ·(1 - φ/π) = 6000 / 10186 = 0.589 ==> φ = 0.231·π rad = 41.58°.",
     "ans": "P_max = 8.0 kW, φ = 41.58° (at 6.0 kW)",
     "exp": "The DAB achieves bidirectional power flow by controlling the sign and magnitude of the phase shift angle φ across the high-frequency leakage inductor L_k.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-pe-soft-1": {
     "d": "E",
@@ -5119,7 +5119,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_ds² = 160,000; 0.5·1.5·10^-10·160,000 = 1.2·10^-5 J; P_loss = 1.2·10^-5·200,000 = 2.4 W per MOSFET.",
     "ans": "P_loss,hard = 2.4 W, Power saved = 2.4 W",
     "exp": "In high-voltage, high-frequency converters (400 V, 200 kHz), discharging C_oss into the switch channel wastes watts of power per device and generates EMI. ZVS recycles this energy back into the rail inductively before gate turn-on.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-ml-para-1": {
     "d": "M",
@@ -5133,7 +5133,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P(A1) = (1 - 0.30) + (0.30 / 3) = 0.70 + 0.10 = 0.80. P(A2) = 0.30 / 3 = 0.10. Similarly P(A3) = 0.10. Total sum = 0.80 + 0.10 + 0.10 = 1.00.",
     "ans": "P(A1) = 0.80 (80%), P(A2) = 0.10 (10%)",
     "exp": "Under epsilon-greedy exploration, the optimal (greedy) action receives all the exploitation probability (1 - epsilon) plus its equal share of exploration (epsilon / K). Non-greedy actions are selected only during exploration with probability epsilon / K.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Probability P(A1) of selecting the greedy action, and probability P(A2) of selecting non-greedy action A2. with P(a^*) = (1 - epsilon) + (epsilon / K); P(a_other) = epsilon / K; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-ml-mle-1": {
     "d": "H",
@@ -5147,7 +5147,7 @@ window.__DATA_NUMERICALS = {
     "calc": "theta_MLE = 8 / 10 = 0.8000. theta_MAP = (8 + 4 - 1) / (10 + 4 + 2 - 2) = (11) / (14) = 0.7857.",
     "ans": "theta_MLE = 0.8000 (80.0%), theta_MAP = 0.7857 (78.57%)",
     "exp": "The MLE simply computes the empirical success ratio 8/10 = 0.80. The MAP estimator incorporates the mode of the posterior Beta distribution Beta(k + alpha, N - k + beta), which adds pseudo-counts (alpha - 1 successes and beta - 1 failures) to pull the estimate slightly toward prior expectation.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-ml-reg-1": {
     "d": "M",
@@ -5161,7 +5161,7 @@ window.__DATA_NUMERICALS = {
     "calc": "X^T * X = [[3, 6], [6, 14]]. det = 3(14) - 6(6) = 42 - 36 = 6. (X^T * X)^(-1) = (1/6) [[14, -6], [-6, 3]] = [[7/3, -1], [-1, 1/2]]. X^T * y = [sum y, sum x*y]^T = [10, 23]^T. theta_0 = (7/3)(10) + (-1)(23) = 70/3 - 69/3 = 1/3 = 0.3333. theta_1 = (-1)(10) + (1/2)(23) = -10 + 11.5 = 1.5000.",
     "ans": "theta_0 = 1/3 (0.333), theta_1 = 1.500 (Linear fit: y = 0.333 + 1.500 x)",
     "exp": "The closed-form normal equation directly solves for the global minimum of the quadratic least-squares surface. The slope theta_1 = 1.500 indicates that each unit increase in duty cycle increases output voltage by 1.5 V, with an intercept of 0.333 V.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-ml-dt-1": {
     "d": "H",
@@ -5175,7 +5175,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) H(S) = - (9/14)(-0.6374) - (5/14)(-1.4854) = 0.4098 + 0.5305 = 0.9403 bits. 2) H(S_Low) = - (1/4)(-2.0) - (3/4)(-0.4150) = 0.5000 + 0.3113 = 0.8113 bits. H(S_Normal) = - (8/10)(-0.3219) - (2/10)(-2.3219) = 0.2575 + 0.4644 = 0.7219 bits. Weighted child entropy H(S, Gas_Pressure) = (4/14)(0.8113) + (10/14)(0.7219) = 0.2318 + 0.5156 = 0.7474 bits. 3) Gain = H(S) - H(S, Gas_Pressure) = 0.9403 - 0.7474 = 0.1929 bits.",
     "ans": "H(S) = 0.940 bits, H(S, Gas_Pressure) = 0.747 bits, Gain = 0.193 bits",
     "exp": "Splitting the 14 circuit breaker records on Gas Pressure reduces uncertainty from 0.940 bits to 0.747 bits, providing an Information Gain of 0.193 bits toward predicting trip failure.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-ml-perc-1": {
     "d": "M",
@@ -5189,7 +5189,7 @@ window.__DATA_NUMERICALS = {
     "calc": "z = 1.0 - 0.8 + 0.2 = 0.40. Since z >= 0, y_hat = +1. True label y = -1, so y * y_hat = (-1)(+1) = -1 <= 0 (Misclassified!). Update rule: w_new = w + eta * y * x = [0.5, -0.8]^T + 0.5 * (-1) * [2.0, 1.0]^T = [0.5, -0.8]^T - [1.0, 0.5]^T = [-0.5, -1.3]^T. b_new = b + eta * y = 0.2 + 0.5 * (-1) = 0.2 - 0.5 = -0.3.",
     "ans": "z = +0.40 (y_hat = +1, misclassified); w_new = [-0.5, -1.3]^T, b_new = -0.3",
     "exp": "Because the perceptron predicted +1 when the true label was -1, the update subtracted a fraction of the input vector from the weights. Checking the new pre-activation: z_new = (-0.5)(2.0) + (-1.3)(1.0) - 0.3 = -1.0 - 1.3 - 0.3 = -2.6 < 0, which correctly predicts -1.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-ml-svm-1": {
     "d": "M",
@@ -5203,7 +5203,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) ||w|| = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5.0. 2) Margin width M = 2 / ||w|| = 2 / 5.0 = 0.400. 3) Distance d = |3(4) + 4(5) - 12| / 5.0 = |12 + 20 - 12| / 5.0 = |20| / 5.0 = 4.000.",
     "ans": "||w|| = 5.0, Total Margin M = 0.400, Distance d = 4.000",
     "exp": "The canonical margin width M = 2/||w|| = 0.40 units, meaning the half-margin clearance on each side of the decision boundary is 0.20 units. The test point lies 4.0 units away from the boundary, well into the positive classification region.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-ml-dualkern-1": {
     "d": "H",
@@ -5217,7 +5217,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) K(x_1, x_*) = exp(-0.5 * 1.0) = exp(-0.5) = 0.6065. K(x_2, x_*) = exp(-0.5 * 1.0) = exp(-0.5) = 0.6065. 2) f(x_*) = (2.0)(+1)(0.6065) + (2.0)(-1)(0.6065) + 0.10 = 1.213 - 1.213 + 0.10 = +0.10. 3) Since f(x_*) = +0.10 > 0, y_pred = sgn(+0.10) = +1.",
     "ans": "K(x_1, x_*) = 0.6065, K(x_2, x_*) = 0.6065, f(x_*) = +0.10, Predicted Label = +1",
     "exp": "Because the query point [1, 1] is equidistant from both support vectors, their kernel influences cancel out completely (1.213 - 1.213 = 0). The classification decision is therefore determined entirely by the positive bias threshold b = +0.10, assigning the sample to Class +1.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units."
   },
   "num-ml-dist-1": {
     "d": "E",
@@ -5231,7 +5231,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) D_1 = 4 + 4 + 2 = 10.0 kV. 2) D_2 = sqrt(4^2 + 4^2 + 2^2) = sqrt(16 + 16 + 4) = sqrt(36) = 6.0 kV. 3) D_infinity = max(4, 4, 2) = 4.0 kV.",
     "ans": "Manhattan D_1 = 10.0 kV, Euclidean D_2 = 6.0 kV, Chebyshev D_infinity = 4.0 kV",
     "exp": "Notice the standard inequality relationship among Minkowski metrics: D_infinity (4.0) <= D_2 (6.0) <= D_1 (10.0). As order p increases, the metric gives progressively heavier relative weight to the single largest dimensional difference or mismatch.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-ml-em-1": {
     "d": "H",
@@ -5245,7 +5245,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) N_1(x_1) = 0.1995 * exp(-1/8) = 0.1995 * 0.8825 = 0.1761. N_2(x_1) = 0.1995 * exp(-9/8) = 0.1995 * 0.3247 = 0.0648. 2) gamma_11 = (0.5 * 0.1761) / (0.5 * 0.1761 + 0.5 * 0.0648) = 0.08805 / (0.08805 + 0.0324) = 0.08805 / 0.12045 = 0.7310. (Responsibility gamma_12 = 1 - 0.7310 = 0.2690). 3) Effective weight N_1 = gamma_11 + gamma_21 = 0.7310 + 0.1060 = 0.8370. mu_1^(new) = [ (0.7310)(2.0) + (0.1060)(6.0) ] / 0.8370 = [ 1.462 + 0.636 ] / 0.8370 = 2.098 / 0.8370 = 2.5066.",
     "ans": "Likelihoods: N_1 = 0.1761, N_2 = 0.0648; Responsibility gamma_11 = 0.731 (73.1%); mu_1^(new) = 2.507",
     "exp": "Because x_1 = 2.0 is closer to mu_1 = 1.0 than to mu_2 = 5.0, Component 1 assumes 73.1% responsibility for it. In the M-step, the mean mu_1 shifts from 1.0 towards 2.507, pulled mainly by x_1.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units."
   },
   "num-ml-pca-1": {
     "d": "M",
@@ -5259,7 +5259,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) lambda^2 - 5*lambda + 4 - 4 = lambda^2 - 5*lambda = lambda(lambda - 5) = 0. Thus eigenvalues are lambda_1 = 5.0 and lambda_2 = 0.0. 2) EVR_1 = lambda_1 / (lambda_1 + lambda_2) = 5.0 / (5.0 + 0.0) = 1.000 (100.0%). 3) For lambda_1 = 5.0: [[4 - 5, 2], [2, 1 - 5]] [v_1, v_2]^T = [[-1, 2], [2, -4]] [v_1, v_2]^T = [0, 0]^T. -v_1 + 2*v_2 = 0 => v_1 = 2*v_2. Let v_2 = 1, then v_1 = 2. Vector v = [2, 1]^T. Normalizing: ||v|| = sqrt(2^2 + 1^2) = sqrt(5). Unit eigenvector u_1 = [2/sqrt(5), 1/sqrt(5)]^T = [0.8944, 0.4472]^T.",
     "ans": "lambda_1 = 5.0, lambda_2 = 0.0; EVR_1 = 100.0%; u_1 = [0.8944, 0.4472]^T",
     "exp": "Because lambda_2 = 0, the data points lie exactly along a 1-dimensional line in 2D space. The first principal component u_1 captures 100% of the total variance, allowing the 2D dataset to be compressed into 1D with zero information loss.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-ml-eval-1": {
     "d": "E",
@@ -5273,7 +5273,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) Accuracy = (40 + 140) / 200 = 180 / 200 = 0.9000 (90.0%). 2) Precision = 40 / (40 + 10) = 40 / 50 = 0.8000 (80.0%). 3) Recall = 40 / (40 + 10) = 40 / 50 = 0.8000 (80.0%). 4) F1-Score = 2 * (0.80 * 0.80) / (0.80 + 0.80) = 1.28 / 1.60 = 0.8000 (80.0%).",
     "ans": "Accuracy = 90.0%, Precision = 80.0%, Recall = 80.0%, F1-Score = 0.800 (80.0%)",
     "exp": "The relay accurately identifies 80% of actual grid faults (Recall = 0.80), while 80% of its trip signals correspond to real faults (Precision = 0.80). Because precision and recall are identical, the F1-score equals 0.80.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Accuracy, Precision, Recall, and F1-Score. with Acc = (TP + TN)/N; Prec = TP / (TP + FP); Rec = TP / (TP + FN)...."
   },
   "num-ml-cv-1": {
     "d": "M",
@@ -5287,7 +5287,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) CV_5 = 70.0 / 5 = 14.00 kW^2. 2) Deviations (E_k - 14): (12 - 14) = -2 (sq = 4); (15 - 14) = 1 (sq = 1); (11 - 14) = -3 (sq = 9); (14 - 14) = 0 (sq = 0); (18 - 14) = 4 (sq = 16). Sum of squared deviations = 4 + 1 + 9 + 0 + 16 = 30.0. Sample variance s_E^2 = 30.0 / (5 - 1) = 30.0 / 4 = 7.50. Sample standard deviation s_E = sqrt(7.50) = 2.7386 kW^2. 3) Standard error of the mean SE = s_E / sqrt(5) = 2.7386 / 2.2361 = 1.2247 kW^2.",
     "ans": "CV_5 = 14.00 kW^2, Sample Std Dev s_E = 2.739 kW^2, Standard Error SE = 1.225 kW^2",
     "exp": "The 5-fold cross-validation estimates the model's generalization MSE as 14.00 kW^2 with a standard error of 1.225 kW^2, giving an approximate 95% confidence interval [11.55, 16.45] kW^2.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Mean CV_5, sample standard deviation s_E, and standard error SE(CV_5). with CV = (1/K) sum E_k; s_E = sqrt( [1/(K-1)] sum (E_k - CV)^2 ); ...."
   },
   "num-ml-ens-1": {
     "d": "H",
@@ -5301,7 +5301,7 @@ window.__DATA_NUMERICALS = {
     "calc": "1) epsilon_1 = 0.20. 2) alpha_1 = (1/2) * ln((1 - 0.20) / 0.20) = (1/2) * ln(0.80 / 0.20) = (1/2) * ln(4) = 0.5 * 1.3863 = 0.6931. 3) Unnormalized weights: For correctly classified samples (1, 2, 3, 5): y_i * h(x_i) = +1 => w_i^(new) = 0.20 * exp(-0.6931) = 0.20 * 0.50 = 0.10. For misclassified sample 4: y_4 * h(x_4) = -1 => w_4^(new) = 0.20 * exp(+0.6931) = 0.20 * 2.0 = 0.40. Normalization factor Z_1 = 0.10 + 0.10 + 0.10 + 0.40 + 0.10 = 0.80. Normalized weight w_4^(2) = 0.40 / 0.80 = 0.5000 (50.0%). (Correct samples receive 0.10 / 0.80 = 0.1250 each).",
     "ans": "Weighted Error epsilon_1 = 0.20, Learner Weight alpha_1 = 0.693, Updated Weight w_4^(2) = 0.500 (50.0%)",
     "exp": "Because sample 4 was the only failure, its weight doubles relative to the others, jumping from 20% to 50% of the entire dataset's focus for round 2, forcing the subsequent weak learner to prioritize it.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units."
   },
   "num-cse-rlf-1": {
     "d": "M",
@@ -5315,7 +5315,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K = 2 * 2 * sqrt(19) = 4 * 4.3589 = 17.4356.",
     "ans": "sigma_A = -2.333, theta_a = +-60 deg and 180 deg; Required gain K = 17.44.",
     "exp": "The three branches radiate into infinity along asymptotes centered at s = -2.333 with angles of +-60 deg and 180 deg. Using the magnitude criterion, the product of Euclidean distances from s_0 to all three open-loop poles yields K = 17.44.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-rla-1": {
     "d": "H",
@@ -5329,7 +5329,7 @@ window.__DATA_NUMERICALS = {
     "calc": "s_b = -0.4226; K_mar = 6.0; omega_osc = sqrt(2) = 1.414 rad/s.",
     "ans": "Breakaway point s_b = -0.423; K_mar = 6.0; omega_osc = 1.414 rad/s.",
     "exp": "The branches originating at 0 and -1 collide at s = -0.423 and break into the complex plane. As gain increases to K = 6.0, the branches cross the imaginary axis at +-j1.414 rad/s into the right-half plane, rendering the system unstable.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-rls-1": {
     "d": "M",
@@ -5343,7 +5343,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K_mar = 96.0; omega_osc = sqrt(12) = 3.464 rad/s.",
     "ans": "Original system: unconditionally stable (K_mar = infinity). Modified system: K_mar = 96.0, omega_osc = 3.464 rad/s.",
     "exp": "Adding the open-loop pole at s = -6 introduces a third branch and shifts the asymptotes to angles +-60 deg and 180 deg with centroid at -2.67. This bends the locus branches across the imaginary axis at +-j3.464 rad/s at K = 96, destroying unconditional stability.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the factor of 2 in 2ζω_n (doubling damping ratio!), or forgetting to take √ of the constant term for ω_n."
   },
   "num-cse-lag-1": {
     "d": "M",
@@ -5357,7 +5357,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K_v,old = 2.0 s^-1; beta = 10.5; z_c = 0.04; p_c = 0.00381. Compensator G_c(s) = (s + 0.04) / (s + 0.00381).",
     "ans": "K_v,old = 2.0 s^-1; Lag compensator G_c(s) = (s + 0.04) / (s + 0.00381) with beta = 10.5.",
     "exp": "The phase-lag compensator magnifies the static velocity error constant from 2.0 s^-1 to over 20 s^-1. Because the dipole is placed close to the origin, it contributes only -1.14 degrees of phase lag at the dominant poles, leaving the transient dynamics virtually intact.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-lld-1": {
     "d": "H",
@@ -5371,7 +5371,7 @@ window.__DATA_NUMERICALS = {
     "calc": "phi_def = 30 deg; Compensator zero at s = -2; pole at s = -4; Compensator G_c(s) = (s + 2)/(s + 4); Gain K = 16.0.",
     "ans": "phi_def = 30 degrees; Lead compensator G_c(s) = (s + 2)/(s + 4); Compensated gain K = 16.0.",
     "exp": "By cancelling the plant pole at s = -2 with the compensator zero, the angle deficiency of 30 degrees is satisfied by placing the compensator pole at s = -4. The magnitude criterion then yields K = 16.0, successfully placing the closed-loop poles at s = -2 +- j3.464.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-pid-1": {
     "d": "M",
@@ -5385,7 +5385,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K_cr = 20.0; P_cr = 3.142 s; K_p = 12.0; T_i = 1.571 s; T_d = 0.393 s.",
     "ans": "K_cr = 20.0, P_cr = 3.142 s; PID parameters: K_p = 12.0, T_i = 1.571 s, T_d = 0.393 s.",
     "exp": "The system reaches marginal stability at proportional gain K_cr = 20 with an oscillation frequency of 2.0 rad/s (period 3.142 s). Applying Ziegler-Nichols continuous cycling formulas yields K_p = 12.0, reset time T_i = 1.571 s, and rate time T_d = 0.393 s.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-fds-1": {
     "d": "M",
@@ -5399,7 +5399,7 @@ window.__DATA_NUMERICALS = {
     "calc": "omega_n = 10.0 rad/s; zeta = 0.40; M_r = 1.364; omega_r = 8.25 rad/s.",
     "ans": "omega_n = 10.0 rad/s, zeta = 0.40; Resonant peak M_r = 1.364 (2.70 dB), Resonant frequency omega_r = 8.25 rad/s.",
     "exp": "Because the damping ratio zeta = 0.40 is below 0.707, the system exhibits resonant magnification, peaking at omega_r = 8.25 rad/s with a peak magnitude of 1.364 (36.4% above DC gain).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-cse-tfc-1": {
     "d": "M",
@@ -5413,7 +5413,7 @@ window.__DATA_NUMERICALS = {
     "calc": "zeta = 0.50; omega_n = 4.0 rad/s; PM = 50.0 deg (exact: 51.8 deg); omega_b = 5.09 rad/s.",
     "ans": "zeta = 0.50, omega_n = 4.0 rad/s; Phase margin PM = 50.0 degrees (exact 51.8 deg), Bandwidth omega_b = 5.09 rad/s.",
     "exp": "A damping ratio of 0.50 satisfies the 16% overshoot limit and corresponds to a phase margin of 50 to 52 degrees. Combining with omega_n = 4 rad/s guarantees a settling time of 2.0 s and yields a closed-loop bandwidth of 5.09 rad/s.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-bpc-1": {
     "d": "M",
@@ -5427,7 +5427,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Corner frequencies: omega_{c1} = 2.0 rad/s, omega_{c2} = 10.0 rad/s. Magnitude at omega = 0.5 rad/s: 26.0 dB; Magnitude at omega = 2.0 rad/s: 14.0 dB.",
     "ans": "Standard form: G(s) = 10 / [s(1 + 0.5s)(1 + 0.1s)]; Corner frequencies: 2.0 rad/s and 10.0 rad/s; Asymptotic magnitude: 26.02 dB at 0.5 rad/s, 13.98 dB at 2.0 rad/s.",
     "exp": "The system is Type-1 with Bode gain K = 10. The initial asymptote has slope -20 dB/decade. At the first corner frequency of 2.0 rad/s, the asymptote slope steepens by -20 dB/decade to -40 dB/decade.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-cse-bps-1": {
     "d": "H",
@@ -5441,7 +5441,7 @@ window.__DATA_NUMERICALS = {
     "calc": "omega_pc = 14.14 rad/s; GM = 9.54 dB; omega_gc = 7.50 rad/s; PM = 32.6 deg.",
     "ans": "Phase crossover omega_pc = 14.14 rad/s, Gain Margin GM = 9.54 dB; Gain crossover omega_gc = 7.50 rad/s, Phase Margin PM = 32.6 degrees (System is stable).",
     "exp": "Because omega_gc (7.5 rad/s) < omega_pc (14.14 rad/s), both the Gain Margin (+9.54 dB) and Phase Margin (+32.6 degrees) are positive, confirming that the closed-loop system is stable.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-ppc-1": {
     "d": "M",
@@ -5455,7 +5455,7 @@ window.__DATA_NUMERICALS = {
     "calc": "omega_pc = sqrt(2) = 1.414 rad/s; Re = -1/6 = -0.1667; Distance a = 1/6 = 0.1667.",
     "ans": "omega_pc = 1.414 rad/s; Crossing coordinate is (-0.167, 0); Distance from origin a = 0.167 (GM = 6.0 = 15.56 dB).",
     "exp": "The polar locus intersects the negative real axis at omega = 1.414 rad/s at a distance of 1/6 from the origin. Because 1/6 < 1.0 (inside the unit circle), the system is stable with a Gain Margin of 6.0.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Re{G(jw)} and Im{G(jw)}; (b) omega_pc and intersection distance a. with G(jw) = 1 / [-j*w^3 - 3*w^2 + 2*j*w] = 1 / [-3*w^2 + j*(2*w - ...."
   },
   "num-cse-pps-1": {
     "d": "H",
@@ -5469,7 +5469,7 @@ window.__DATA_NUMERICALS = {
     "calc": "omega_pc = 1.732 rad/s; K_max = 8.0; For K = 4: GM = 2.0 (6.02 dB); omega_gc = 1.233 rad/s; PM = 27.14 deg.",
     "ans": "omega_pc = 1.732 rad/s, K_max = 8.0; For K = 4: Gain Margin = 2.0 (6.02 dB), Phase Margin = 27.14 degrees.",
     "exp": "The system reaches marginal stability at K = 8.0 with oscillation frequency 1.732 rad/s. At K = 4, the crossing occurs at distance a = 0.5, giving a Gain Margin of 2.0 (6.02 dB) and a Phase Margin of 27.14 degrees, confirming stability.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-ncm-1": {
     "d": "M",
@@ -5483,7 +5483,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Radius R_inf -> infinity; Arc spans from +j*infinity through +infinity on the real axis to -j*infinity.",
     "ans": "Infinite arc: G(s) = R_inf * e^(-j*theta); Sweeps 180 degrees clockwise from +j*infinity (at theta = -90 deg) to -j*infinity (at theta = +90 deg).",
     "exp": "The single pole at the origin produces a 180-degree clockwise infinite circular arc connecting the negative-frequency locus at +j*infinity to the positive-frequency polar plot at -j*infinity, completely closing the contour in the right-half G(s)-plane.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-nsc-1": {
     "d": "H",
@@ -5497,7 +5497,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P = 0; omega_pc = 0.707 rad/s; Crossing coordinate: (-2K/3, 0); Stable range: 0 < K < 1.5.",
     "ans": "P = 0; omega_pc = 0.707 rad/s; System is closed-loop stable for 0 < K < 1.5.",
     "exp": "Because P = 0, the Nyquist plot must not encircle -1 + j0. The locus crosses the negative real axis at -2K/3. Setting |-2K/3| < 1 yields K < 1.5. At K = 1.5, the locus passes through -1 + j0 (marginal stability at 0.707 rad/s). For K > 1.5, N = 2 CW encirclements occur, making the system unstable with Z = 2.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-lcb-1": {
     "d": "M",
@@ -5511,7 +5511,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K = 10; omega_gc' = 0.562 rad/s; beta = 15.0; 1/T = 0.056 rad/s; 1/(beta*T) = 0.00373 rad/s.",
     "ans": "Gain K = 10; Lag compensator G_c(s) = (s + 0.056) / (s + 0.00373) (or (1 + 17.8s)/(1 + 268s) with beta = 15.0).",
     "exp": "The uncompensated plant gain K = 10 satisfies K_v = 10 s^-1. Selecting omega_gc' = 0.562 rad/s provides 45 degrees of uncompensated phase margin. Attenuating the 23.5 dB gain at this frequency requires beta = 15.0, resulting in G_c(s) = (s + 0.056)/(s + 0.00373).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-llb-1": {
     "d": "H",
@@ -5525,7 +5525,7 @@ window.__DATA_NUMERICALS = {
     "calc": "K = 10; alpha = 0.217; omega_m = 9.15 rad/s; T = 0.234 s; Compensator: G_c(s) = (1 + 0.234s) / (1 + 0.051s) = 4.60 * (s + 4.27) / (s + 19.64).",
     "ans": "Gain K = 10; Phase-lead compensator G_c(s) = (1 + 0.234s) / (1 + 0.051s) with alpha = 0.217.",
     "exp": "Adding gain K = 10 satisfies K_v = 20 s^-1 but drops uncompensated phase margin to 18 degrees. Designing the lead compensator with phi_m = 40 degrees (alpha = 0.217) shifts the crossover frequency to 9.15 rad/s, achieving the required 50-degree phase margin and tripling closed-loop bandwidth.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-cse-ssm-1": {
     "d": "M",
@@ -5539,7 +5539,7 @@ window.__DATA_NUMERICALS = {
     "calc": "det(sI - A) = s^2 + 3s + 2; Poles: s = -1, s = -2; G(s) = 1 / (s^2 + 3s + 2).",
     "ans": "Characteristic polynomial: s^2 + 3s + 2 with poles at s = -1 and s = -2; Transfer function G(s) = 1 / (s^2 + 3s + 2).",
     "exp": "The resolvent matrix (sI - A)^-1 inverted via the adjoint yields G(s) = C(sI - A)^-1 B = 1 / (s^2 + 3s + 2). The eigenvalues of A (-1 and -2) match the poles of the transfer function exactly.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) det(sI - A) and poles; (b) (sI - A)^-1 and transfer function G(s). with det(sI - A) = 0; (sI - A)^-1 = adj(sI - A) / det(sI - A); G(s)...."
   },
   "num-cse-sts-1": {
     "d": "H",
@@ -5553,7 +5553,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Phi(0) = [[2 - 1, 1 - 1], [-2 + 2, -1 + 2]] = [[1, 0], [0, 1]] = I (check passes). x(t) = [2*e^(-t) - e^(-2t), -2*e^(-t) + 2*e^(-2t)]^T.",
     "ans": "Phi(t) = [[2*e^(-t) - e^(-2t), e^(-t) - e^(-2t)], [-2*e^(-t) + 2*e^(-2t), -e^(-t) + 2*e^(-2t)]]; x(t) = [2*e^(-t) - e^(-2t), -2*e^(-t) + 2*e^(-2t)]^T.",
     "exp": "The state transition matrix computed via partial fraction expansion of the resolvent (sI - A)^-1 exhibits two modes: e^(-t) and e^(-2t). Multiplying by x(0) = [1, 0]^T extracts the first column, giving x_1(t) = 2*e^(-t) - e^(-2t) and x_2(t) = -2*e^(-t) + 2*e^(-2t), which decay exponentially to zero as t -> infinity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-psa-flc-1": {
     "d": "M",
@@ -5567,7 +5567,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Original Fault MVA = 50 / 0.20 = 250 MVA.\n(b) Desired Fault MVA = 150 MVA => X_total,pu = 50 / 150 = 0.3333 p.u.\nTherefore, X_reactor,pu = X_total,pu - X_d'' = 0.3333 - 0.20 = 0.1333 p.u.\n(c) Base impedance Z_base = 11^2 / 50 = 121 / 50 = 2.42 ohms.\nReactor reactance in ohms = 0.1333 * 2.42 = 0.3227 ohms.",
     "ans": "(a) Original fault level = 250 MVA; (b) Required total reactance = 0.3333 p.u.; (c) Reactor reactance = 0.3227 ohms.",
     "exp": "Without the reactor, the bolted fault would yield 250 MVA, which might exceed switchgear breaking capacity. By inserting a series reactor of 0.3227 ohms (0.1333 p.u.), the total reactance rises to 0.3333 p.u., curbing the short-circuit capacity precisely to the target 150 MVA.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-psa-sws-1": {
     "d": "H",
@@ -5580,8 +5580,8 @@ window.__DATA_NUMERICALS = {
     "subst": "M = 3.6 / (180 * 50); P_a,avg(0) = 0.5 * (1.0 - 0) = 0.5 p.u.; Delta delta_1 = 0 + (0.05^2 / 4e-4) * 0.5; delta_1 = 20 + Delta delta_1; P_a,1 = 1.0; Delta delta_2 = Delta delta_1 + (0.05^2 / 4e-4) * 1.0; delta_2 = delta_1 + Delta delta_2",
     "calc": "(a) M = 3.6 / 9000 = 0.0004 = 4.0e-4 p.u.-s^2/deg.\n(b) At t=0, discontinuity occurs: P_a(0-) = 0, P_a(0+) = 1.0 - 0 = 1.0 p.u. Average accelerating power = 0.5 * (0 + 1.0) = 0.5 p.u.\n(c) First angle increment: Delta delta_1 = 0 + (0.05^2 / 0.0004) * 0.5 = (0.0025 / 0.0004) * 0.5 = 6.25 * 0.5 = 3.125°.\n(d) At t = 0.05 s: delta_1 = delta_0 + Delta delta_1 = 20.0 + 3.125 = 23.125°.\nFor the second interval [0.05 s, 0.10 s], there is no switching discontinuity, so P_a,1 = P_m - P_e = 1.0 - 0 = 1.0 p.u.\nDelta delta_2 = Delta delta_1 + (Delta t^2 / M) * P_a,1 = 3.125 + (6.25 * 1.0) = 3.125 + 6.25 = 9.375°.\nAt t = 0.10 s: delta_2 = delta_1 + Delta delta_2 = 23.125 + 9.375 = 32.500°.",
     "ans": "(a) M = 4.0e-4 p.u.-s^2/deg; (b) P_a,avg(0) = 0.5 p.u.; (c) Delta delta_1 = 3.125°; (d) delta_1 = 23.125° at 0.05 s, delta_2 = 32.500° at 0.10 s.",
-    "exp": "Notice how the angular acceleration accumulates: the increment Delta delta jumps from 3.125 deg in the first interval to 9.375 deg in the second interval because the full 1.0 p.u. accelerating power acts once past the initial switching boundary.",
-    "mistake": "Calculation or unit conversion error."
+    "exp": "Notice how the angular acceleration accumulates: the increment Delta jumps from 3.125 deg in the first interval to 9.375 deg in the second interval because the full 1.0 p.u. accelerating power acts once past the initial switching boundary.",
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-psa-tgi-1": {
     "d": "M",
@@ -5595,7 +5595,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Stored kinetic energy E_k = 4.2 * 5000 = 21,000 MJ (or 21.0 GJ).\n(b) Initial RoCoF: df/dt = - (50 * 400) / (2 * 4.2 * 5000) = - 20,000 / 42,000 = - 0.47619 Hz/s ≈ - 0.4762 Hz/s.\n(c) Frequency after 0.40 s (assuming linear trajectory prior to governor action): f(0.40) = 50.0 - (0.47619 * 0.40) = 50.0 - 0.1905 = 49.8095 Hz ≈ 49.81 Hz.",
     "ans": "(a) Stored kinetic energy = 21,000 MJ; (b) Initial RoCoF = -0.4762 Hz/s; (c) Frequency at t = 0.40 s = 49.81 Hz.",
     "exp": "The rotational inertia of spinning turbines and alternators acts as an immediate energy buffer. The 400 MW shortfall decelerates the 5000 MVA grid at nearly half a hertz per second, reaching 49.81 Hz in 400 ms before governor valves begin opening.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-lfc1-1": {
     "d": "M",
@@ -5609,7 +5609,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) beta_pu = 1.2 + 25 = 26.2 p.u. MW / p.u. Hz.\nbeta in MW/Hz = 26.2 * (2500 / 50) = 26.2 * 50 = 1310 MW/Hz.\n(b) Delta f_ss = - 75 MW / 1310 MW/Hz = - 0.05725 Hz ≈ - 0.0573 Hz.\n(c) New steady-state frequency: f_new = 50.0 - 0.05725 = 49.9427 Hz ≈ 49.943 Hz.",
     "ans": "(a) beta = 26.2 p.u. (1310 MW/Hz); (b) Delta f_ss = -0.0573 Hz; (c) New frequency = 49.943 Hz.",
     "exp": "Notice that the frequency bias beta is heavily dominated by governor droop: 1/R contributes 25 p.u. while load damping contributes only 1.2 p.u. The 75 MW load step causes a steady-state droop offset of 0.057 Hz until secondary AGC integral control acts.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-lfc2-1": {
     "d": "H",
@@ -5623,7 +5623,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Capacity ratio a_12 = 1200 / 2400 = 0.50.\n(b) In MW/Hz:\nbeta_1 = (1.0 + 1/0.04) * (1200 / 50) = (1.0 + 25) * 24 = 26 * 24 = 624 MW/Hz.\nbeta_2 = (1.5 + 1/0.05) * (2400 / 50) = (1.5 + 20) * 48 = 21.5 * 48 = 1032 MW/Hz.\nTotal system stiffness beta_total = beta_1 + beta_2 = 624 + 1032 = 1656 MW/Hz.\n(c) Common frequency drop Delta f_ss = - Delta P_L1 / beta_total = - 48 / 1656 = - 0.0289855 Hz ≈ - 0.0290 Hz.\n(d) Tie-line power export from Area 1: Delta P_tie1 = - beta_2 * Delta f_ss = - 1032 * (- 0.0289855) = + 29.913 MW imported by Area 1 from Area 2 (i.e. Export Delta P_tie1 = - 29.91 MW).\nArea 1 generation increases by beta_1 * |Delta f| = 624 * 0.0289855 = 18.087 MW.\nTotal generation increase = 18.087 + 29.913 = 48.000 MW, balancing the load step perfectly.",
     "ans": "(a) a_12 = 0.50; (b) beta_1 = 624 MW/Hz, beta_2 = 1032 MW/Hz; (c) Delta f_ss = -0.0290 Hz; (d) Delta P_tie1 = -29.91 MW (Area 2 exports 29.91 MW to Area 1).",
     "exp": "Because Area 2 is twice as large as Area 1 (2400 MW vs 1200 MW), Area 2 contributes the lion's share (29.91 MW out of 48 MW) across the tie-line during primary response. Tie-Line Bias Control (AGC) must then step in to ramp Area 1 generation by the remaining 29.91 MW to return tie-line flow to zero.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-ssr-1": {
     "d": "M",
@@ -5637,7 +5637,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Series capacitive reactance X_C = 0.45 * 80 = 36.0 ohms.\n(b) Electrical resonant frequency f_er = 50 * sqrt(0.45) = 50 * 0.67082 = 33.541 Hz ≈ 33.54 Hz.\n(c) Complementary mechanical torsional frequency f_m = f_0 - f_er = 50.0 - 33.541 = 16.459 Hz ≈ 16.46 Hz.",
     "ans": "(a) X_C = 36.0 ohms; (b) f_er = 33.54 Hz; (c) f_m = 16.46 Hz.",
     "exp": "When subsynchronous current at 33.54 Hz flows in the stator, its air-gap MMF rotates at 33.54 Hz. The rotor spinning at 50 Hz sees an oscillating slip field at 50 - 33.54 = 16.46 Hz, inducing a 16.46 Hz pulsating electrical torque on the mechanical shaft.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) X_C in ohms, (b) electrical resonant frequency f_er in Hz, (c) complementary mechanical frequency f_m in Hz. with X_C = k_c * X_L; f_er = f_0 * sqrt(X_C / X_L) = f_0 * sqrt(k_c...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-psa-avc-1": {
     "d": "H",
@@ -5651,7 +5651,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) G(s)H(s) = K_A / [(1 + 0.05s)(1 + 0.5s)(1 + 5s)].\nExpanding the denominator:\n(1 + 0.05s)(1 + 0.5s) = 0.025 s^2 + 0.55 s + 1.\nMultiplying by (1 + 5s):\n(0.025 s^2 + 0.55 s + 1)(5s + 1) = 0.125 s^3 + (0.025 + 2.75) s^2 + (0.55 + 5.0) s + 1\n= 0.125 s^3 + 2.775 s^2 + 5.55 s + 1.\n(b) Closed-loop characteristic equation: 1 + G(s)H(s) = 0\n=> 0.125 s^3 + 2.775 s^2 + 5.55 s + (1 + K_A) = 0.\n(c) Routh-Hurwitz stability criterion for a 3rd order polynomial a3 s^3 + a2 s^2 + a1 s + a0 = 0:\nAll coefficients must be positive: 1 + K_A > 0 => K_A > -1.\nRouth array s^1 row requirement: (a2 * a1 - a3 * a0) / a2 > 0\n=> a2 * a1 > a3 * a0\n=> (2.775) * (5.55) > 0.125 * (1 + K_A)\n=> 15.40125 > 0.125 * (1 + K_A)\n=> 1 + K_A < 15.40125 / 0.125 = 123.21\n=> K_A < 122.21.\nThus, K_A,max = 122.21.",
     "ans": "(a) G(s)H(s) = K_A / [0.125 s^3 + 2.775 s^2 + 5.55 s + 1]; (b) 0.125 s^3 + 2.775 s^2 + 5.55 s + (1 + K_A) = 0; (c) K_A,max = 122.21.",
     "exp": "If the amplifier gain K_A exceeds 122.21, the three cascaded lags shift the system poles into the right half of the s-plane, causing sustained terminal voltage oscillations. Practical systems incorporate transient gain reduction or lead-lag stabilizers to permit higher DC gain while preserving stability.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-psa-sca-1": {
     "d": "M",
@@ -5665,7 +5665,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Measurement count m = 3, state variable count n = 2 (theta_2 and V_2, since theta_1=0 and V_1=1.0 are reference).\nDegrees of freedom dof = m - n = 3 - 2 = 1.\n(b) Residuals:\nr_1 = z_1 - h_1 = 0.98 - 0.9439 = 0.0361 p.u.\nr_2 = z_2 - h_2 = 0.48 - 0.4497 = 0.0303 p.u.\nr_3 = z_3 - h_3 = 0.95 - 0.9500 = 0.0000 p.u.\n(c) Objective function J(x):\nJ(x) = (0.0361 / 0.02)^2 + (0.0303 / 0.02)^2 + (0.0000 / 0.01)^2\n= (1.805)^2 + (1.515)^2 + (0)^2\n= 3.2580 + 2.2952 + 0 = 5.5532 ≈ 5.55.",
     "ans": "(a) Degrees of freedom = 1; (b) Residual vector r = [0.0361, 0.0303, 0.0000]^T p.u.; (c) J(x) = 5.55.",
     "exp": "For 1 degree of freedom, the Chi-Square critical threshold at 95% confidence (alpha = 0.05) is 3.841. Because J(x) = 5.55 > 3.841, the state estimator flags the presence of suspected bad data or incomplete convergence.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-psa-edu-1": {
     "d": "M",
@@ -5679,7 +5679,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Set incremental costs equal to system marginal cost lambda: 0.015 P_1 + 15 = lambda and 0.025 P_2 + 13 = lambda\nExpress outputs in terms of lambda: P_1 = (lambda - 15) / 0.015 = 66.667 lambda - 1000\nExpress P_2 in terms of lambda: P_2 = (lambda - 13) / 0.025 = 40.0 lambda - 520\nApply the power balance condition: P_1 + P_2 = P_D -> (66.667 + 40.0) lambda - 1520 = 500\nCalculate lambda: 106.667 lambda = 2020 -> lambda = 18.9375 Rs/MWh\nCalculate P_1: P_1 = (18.9375 - 15) / 0.015 = 3.9375 / 0.015 = 262.50 MW\nCalculate P_2: P_2 = (18.9375 - 13) / 0.025 = 5.9375 / 0.025 = 237.50 MW\nVerify constraints: 100 <= 262.50 <= 350 (OK), 100 <= 237.50 <= 300 (OK). Sum = 262.50 + 237.50 = 500 MW.",
     "ans": "262.5 MW",
     "exp": "Verified numerical solution for Economic Dispatch of Two Generators Neglecting Losses. Result: 262.5 MW.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-tl-1": {
     "d": "M",
@@ -5693,7 +5693,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Determine the incremental transmission loss: dP_L / dP_1 = d/dP_1 (0.001 P_1^2) = 0.002 P_1\nEvaluate incremental transmission loss at P_1 = 150 MW: dP_L / dP_1 = 0.002 * 150 = 0.30\nCalculate penalty factor: L_1 = 1 / (1 - dP_L / dP_1) = 1 / (1 - 0.30) = 1 / 0.70\nCompute numerical value: L_1 = 1 / 0.70 = 1.4286",
     "ans": "1.429 dimensionless",
     "exp": "Verified numerical solution for Penalty Factor and Transmission Loss Calculation. Result: 1.429 dimensionless.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Penalty factor L_1 of the plant with Determine the incremental transmission loss: dP_L / dP_1 = d/d...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-edn-1": {
     "d": "H",
@@ -5707,7 +5707,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Use the exact coordination equation: (dC_1 / dP_1) * L_1 = lambda\nSubstitute given expressions: (0.02 P_1 + 20) * 1.25 = 32\nDivide both sides by L_1: 0.02 P_1 + 20 = 32 / 1.25 = 25.6\nIsolate the active power term: 0.02 P_1 = 25.6 - 20 = 5.6\nCalculate P_1: P_1 = 5.6 / 0.02 = 280 MW",
     "ans": "280 MW",
     "exp": "Verified numerical solution for Economic Dispatch with Incremental Cost and Penalty Factor. Result: 280 MW.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-psa-ucc-1": {
     "d": "E",
@@ -5721,7 +5721,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate 12% of peak demand: R_percent = 0.12 * 4200 = 504 MW\nCompare with largest unit capacity: R_unit = 600 MW\nDetermine governing spinning reserve margin: R = max(504, 600) = 600 MW\nCalculate total required committed capacity: P_comm = P_D + R = 4200 + 600 = 4800 MW",
     "ans": "4800 MW",
     "exp": "Verified numerical solution for Spinning Reserve Margin Requirement Calculation. Result: 4800 MW.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Total required committed generation capacity (P_comm) in MW with Calculate 12% of peak demand: R_percent = 0.12 * 4200 = 504 MW; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-ds-1": {
     "d": "M",
@@ -5735,7 +5735,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate maximum ramp-up capability over the interval: Delta P_up = UR * delta t = 2.5 * 30 = 75 MW\nCompute tentative maximum output: P_tentative = P(t-1) + Delta P_up = 320 + 75 = 395 MW\nCompare with generator rated maximum capacity: min(P_max, 395) = min(500, 395) = 395 MW\nVerify lower bound: Delta P_down = 2.0 * 30 = 60 MW -> P_min(t) = max(150, 320 - 60) = 260 MW\nConclude feasible range for hour t is [260 MW, 395 MW], so maximum allowable is 395 MW.",
     "ans": "395 MW",
     "exp": "Verified numerical solution for Generator Ramp-Constrained Output Range in Dynamic Scheduling. Result: 395 MW.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-psa-sghs-1": {
     "d": "H",
@@ -5749,7 +5749,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate net load at 15:00: P_net(15:00) = P_load - P_solar - P_wind = 3500 - 1200 - 400 = 1900 MW\nCalculate net load at 18:00: P_net(18:00) = P_load - P_solar - P_wind = 4400 - 0 - 400 = 4000 MW\nCalculate the required increase in thermal dispatch: Delta P_thermal = P_net(18:00) - P_net(15:00) = 4000 - 1900 = 2100 MW\nNote that the average ramp rate required across the 3 hours is 2100 MW / 3 h = 700 MW/h.",
     "ans": "2100 MW",
     "exp": "Verified numerical solution for Smart Grid Net Load and Required Thermal Ramping. Result: 2100 MW.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Increase in conventional thermal generation (Delta P_thermal) in MW with Calculate net load at 15:00: P_net(15:00) = P_load - P_solar -...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-is-1": {
     "d": "M",
@@ -5763,7 +5763,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ln(240) = 5.4806; R_single = 2.1221 · 5.4806 = 11.63 Ω; R_parallel ≈ (11.63 / 2) · 1.1 = 5.815 · 1.1 = 6.40 Ω; (For 3 electrodes: R_3 ≈ 11.63 / 3 · 1.15 = 4.46 Ω ≤ 5.0 Ω).",
     "ans": "R_single = 11.63 Ω. Two electrodes yield ~6.40 Ω (fails ≤ 5.0 Ω requirement); at least 3 electrodes in parallel are required to achieve 4.46 Ω.",
     "exp": "Because clay soil of 40 Ω·m yields 11.63 Ω for a 3 m pipe, a single electrode is inadequate. Two electrodes spaced at 2L yield 6.40 Ω, which still exceeds 5.0 Ω. A 3-electrode parallel array achieves 4.46 Ω, satisfying IS 3043.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-act-1": {
     "d": "M",
@@ -5777,7 +5777,7 @@ window.__DATA_NUMERICALS = {
     "calc": "66 / 120 = 0.55 = 55.0%",
     "ans": "Captive consumption = 55.0%. The installation satisfies the standard rule requirement (which mandates a minimum of 51.0% captive consumption).",
     "exp": "Under the Electricity Rules 2005 framed under the Electricity Act 2003, captive users must consume not less than 51% of the net electrical energy generated on an annual basis. At 55%, the plant comfortably qualifies for captive tax/surcharge exemptions.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Captive consumption percentage (%); standard rule compliance evaluation. with Percentage Captive Consumption = (E_cons / E_gen) · 100; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-nec-1": {
     "d": "M",
@@ -5790,8 +5790,8 @@ window.__DATA_NUMERICALS = {
     "subst": "Fill % = (4 · 11² / 28²) · 100 = (4 · 121 / 784) · 100 = (484 / 784) · 100",
     "calc": "484 / 784 = 0.6173 = 61.73%",
     "ans": "Conduit fill = 61.73%. This exceeds the NEC 2011 maximum allowed limit of 40% (Non-compliant; must upgrade to 40 mm conduit with D_int ≈ 35 mm giving 39.5% fill).",
-    "exp": "With 4 cables, space factor cannot exceed 40% to ensure heat heat loss and allow cables to be pulled around bends without insulation damage. A 61.73% fill will cause jamming and thermal failure.",
-    "mistake": "Calculation or unit conversion error."
+    "exp": "With 4 cables, space factor cannot exceed 40% to ensure heat loss and allow cables to be pulled around bends without insulation damage. A 61.73% fill will cause jamming and thermal failure.",
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-sc-1": {
     "d": "H",
@@ -5805,7 +5805,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) I_n = 1600000 / 718.799 = 2225.93 A; (b) I_sc = 2225.93 / 0.0575 = 38,711.8 A = 38.71 kA; (c) S = (38711.8 · 0.4472) / 143 = 17312.4 / 143 = 121.06 mm².",
     "ans": "(a) I_n = 2226 A; (b) I_sc = 38.71 kA; (c) Minimum cable size = 121.06 mm² (Select next standard size: 150 mm² XLPE copper or parallel runs).",
     "exp": "The 1600 kVA transformer delivers 38.71 kA on a dead short circuit at the main busbar. Switchgear must be rated for at least 50 kA / 1 sec. Any single outgoing cable expected to clear in 0.2 s without protection back-up requires at least 150 mm² XLPE copper.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-vc-1": {
     "d": "E",
@@ -5819,7 +5819,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_min = 390.10 V; V_max = 439.90 V",
     "ans": "Minimum allowable line voltage = 390.1 V; Maximum allowable line voltage = 439.9 V.",
     "exp": "A customer receiving less than 390.1 V or more than 439.9 V at their 415 V service entry has a standard rule quality-of-service violation under state regulatory commission standards.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-esd-rd-1": {
     "d": "M",
@@ -5833,7 +5833,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) D = 9.0 · 1.0 = 9.0 m; (b) d = 9.0 / 0.7071 = 12.73 m; (c) cos³(45°) = 0.35355; E_h = (2500 · 0.35355) / 81 = 883.88 / 81 = 10.91 Lux.",
     "ans": "(a) D = 9.0 m; (b) d = 12.73 m; (c) Horizontal illuminance E_h = 10.91 Lux.",
     "exp": "Under the cosine-cubed law, horizontal illuminance at 45° is 10.91 Lux. Directly under the pole (θ = 0°), if intensity is 2500 cd, illuminance would be 2500 / 81 = 30.86 Lux.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-esd-ls-1": {
     "d": "E",
@@ -5847,7 +5847,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ΔE = 200 · 0.295 · 4800 = 59 · 4800 = 283,200 kWh; Savings = 283,200 · 7.50 = Rs. 2,124,000 (21.24 Lakhs).",
     "ans": "(a) Annual energy saved = 283,200 kWh; (b) Annual cost savings = Rs. 21,24,000.",
     "exp": "By cutting fixture power from 445 W to 150 W, the factory saves 283.2 MWh annually, resulting in a direct operating cost reduction of over 21 lakh rupees with an expected equipment payback period of under 14 months.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Annual energy savings ΔE (kWh); (b) Annual financial savings (Rs.). with ΔP_per_fixture = P_MH - P_LED; ΔE = N · (ΔP / 1000) · T; Annua...."
   },
   "num-esd-dom-1": {
     "d": "M",
@@ -5861,7 +5861,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_N = 7.5 - j4.33 A; |I_N| = √(7.5² + (-4.33)²) = √(56.25 + 18.75) = √75 = 8.66 A; P_total = 240 · 45 = 10,800 W = 10.80 kW.",
     "ans": "(a) Neutral current = 8.66 A; (b) Total power = 10.80 kW.",
     "exp": "Despite an aggregate phase load of 45 A, phase cancellation keeps the neutral current at only 8.66 A. If the loads were balanced at 15 A each, neutral current would be exactly 0 A.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-esd-ls-2": {
     "d": "E",
@@ -5875,7 +5875,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_conn = 14.0 kW; MD = 8.40 kW; I_design = 8400 / 207 = 40.58 A.",
     "ans": "(a) Connected load = 14.0 kW; (b) Maximum Demand = 8.40 kW; (c) Design current = 40.58 A (Exceeds 25 A 1-phase limit; mandates 3-phase supply).",
     "exp": "Because Maximum Demand (8.4 kW) exceeds the standard 5 kW single-phase utility threshold, this installation must be converted to a 3-phase 415 V supply to keep phase currents below 15 A per phase.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-esd-scb-1": {
     "d": "E",
@@ -5889,7 +5889,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Circuits_points = ceil(5.2) = 6 circuits; Circuits_power = ceil(3.4) = 4 circuits; Governing = max(6, 4) = 6 circuits.",
     "ans": "(a) Total points = 52; (b) Total load = 2720 W; (c) Minimum sub-circuits required = 6 sub-circuits.",
     "exp": "Although 4 circuits could carry the 2720 W power load, the 52 points violate the 10-point limit per circuit. Therefore, 6 sub-circuits are required (e.g. four 9-point circuits and two 8-point circuits).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Total points N_total; (b) Total load P_total (W); (c) Minimum sub-circuits required. with N_total = N_lights + N_fans + N_sockets; P_total = (32 · 30) +...."
   },
   "num-esd-grd-1": {
     "d": "H",
@@ -5903,7 +5903,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) Ratio = 42,000 / 180,000 = 0.233 (Valid); (b) 42,000 / 0.008 = 5,250,000; I_eff = √5,250,000 = 2291.29 A ≈ 2.29 kA.",
     "ans": "(a) Total energy discrimination is achieved (I²t_down is only 23.3% of upstream threshold); (b) Effective let-through current = 2.29 kA.",
     "exp": "Because the downstream MCB limits the total let-through energy to 42,000 A²s—well below the 180,000 A²s unlatching energy of the upstream MCCB—the MCB interrupts the fault without the upstream MCCB tripping.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Selectivity verification; (b) Effective RMS let-through current I_eff (A). with (a) Selectivity condition: I²t_down < I²t_up; (b) I_eff = √(I²...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-wcl-1": {
     "d": "M",
@@ -5917,7 +5917,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I = 4600 / 195.5 = 23.53 A; ΔV = 23.53 · (2 · 35 · 0.00461) · 0.85 = 23.53 · 0.3227 · 0.85 = 6.45 V; %ΔV = (6.45 / 230) · 100 = 2.80%.",
     "ans": "(a) Load current = 23.53 A; (b) Voltage drop = 6.45 V; (c) % drop = 2.80% (Complies with ≤ 3.0% limit).",
     "exp": "The 4.0 mm² copper cable experiences a 6.45 V drop (2.80%), safely within the 3% branch limit. A 2.5 mm² wire would yield a 4.5% drop, causing compressor motor stalling.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-boq-1": {
     "d": "E",
@@ -5931,7 +5931,7 @@ window.__DATA_NUMERICALS = {
     "calc": "L_vert = 36 m; L_net = 140 + 36 = 176 m; L_gross = 176 · 1.10 = 193.6 m.",
     "ans": "Net conduit length = 176 m; Gross conduit required with 10% wastage = 194 metres.",
     "exp": "Vertical drops add 36 metres (over 25% additional conduit) to the horizontal plan measurement. Factoring 10% cutting allowance results in 194 metres of PVC conduit.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-esd-pct-1": {
     "d": "M",
@@ -5945,7 +5945,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_leak = 9.2 · 10⁻⁶ A = 9.20 μA.",
     "ans": "Continuous leakage current = 9.20 μA (0.0092 mA).",
     "exp": "An insulation resistance of 25 MΩ allows only 9.2 microamperes of leakage current, which is thousands of times lower than the 30 mA tripping threshold of human-safety RCCBs.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Continuous insulation leakage current I_leak (μA). with I_leak = V / R_ins; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-esd-ind-1": {
     "d": "M",
@@ -5959,7 +5959,7 @@ window.__DATA_NUMERICALS = {
     "calc": "S_MD = 315 / 0.82 = 384.15 kVA; (b) Next higher standard rating = 500 kVA; (c) I_n = 500,000 / (√3 · 415) = 500,000 / 718.80 = 695.60 A.",
     "ans": "(a) Maximum demand = 384.15 kVA; (b) Selected transformer = 500 kVA; (c) Rated secondary current = 695.6 A.",
     "exp": "A 500 kVA transformer operates at 384 / 500 = 76.8% loading at peak, which is near optimal efficiency and allows 23% margin for factory expansion. The MSB incomer ACB is rated at 800 A.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-cbl-1": {
     "d": "H",
@@ -5973,7 +5973,7 @@ window.__DATA_NUMERICALS = {
     "calc": "(a) ΔV = 1.732 · 36 · (0.1768 + 0.0390) = 62.35 · 0.2158 = 13.46 V; (b) %ΔV = (13.46 / 415) · 100 = 3.24% ≤ 4.0%; (c) √0.15 = 0.3873; I_sc = 17,390 / 0.3873 = 44,900 A = 44.90 kA.",
     "ans": "(a) Voltage drop = 13.46 V; (b) % drop = 3.24% (Complies); (c) Short-circuit withstand = 44.90 kA for 0.15 s.",
     "exp": "The 185 mm² A2XFY cable maintains voltage drop at 3.24% and can withstand prospective faults up to 44.9 kA, making it fully compliant for industrial distribution fed by a 50 kA switchboard.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-mcc-1": {
     "d": "H",
@@ -5987,7 +5987,7 @@ window.__DATA_NUMERICALS = {
     "calc": "84,000² = 7.056 · 10⁹; F / L = 2 · 10⁻⁷ · (7.056 · 10⁹ / 0.08) = 2 · 10⁻⁷ · (8.82 · 10¹⁰) = 17,640 N/m.",
     "ans": "(a) Peak fault current = 84 kA; (b) Electrodynamic force = 17,640 N/m (17.64 kN/m ≈ 1.8 tonnes/m).",
     "exp": "Under a 40 kA fault, busbars experience 17.64 kN of repulsion force per metre. Busbar support insulators must be spaced at intervals not exceeding 300 mm to prevent insulator snapping and busbar deformation.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-esd-in-1": {
     "d": "M",
@@ -6001,7 +6001,7 @@ window.__DATA_NUMERICALS = {
     "calc": "m_dot = 8.5 / 10.05 = 0.8458 kg/s; Q = 0.8458 / 1.2 = 0.7048 m³/s; Q_hourly = 0.7048 · 3600 = 2537.3 m³/h.",
     "ans": "Required ventilation airflow = 0.705 m³/s = 2537 m³/h (Approximately 21 air changes per hour).",
     "exp": "To remove 8.5 kW of heat without exceeding a 10°C rise, the exhaust fan must supply at least 2537 m³/h of fresh air, equivalent to 21 air changes per hour for the 120 m³ substation room.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-out-1": {
     "d": "E",
@@ -6015,7 +6015,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_1 = 250,000 / 19,052.56 = 13.12 A; I_fuse = 13.12 · 1.75 = 22.96 A.",
     "ans": "(a) Primary full-load current = 13.12 A; (b) Recommended DO fuse rating = 20 A or 25 A (Standard 25 A fuse link).",
     "exp": "At 11 kV, a 250 kVA transformer draws only 13.12 A full load. Sizing the DO fuse at 25 A (1.9x) allows cold-load inrush and short-term overloads while providing fast clearance of winding faults.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-esd-subt-1": {
     "d": "M",
@@ -6029,7 +6029,7 @@ window.__DATA_NUMERICALS = {
     "calc": "PI = 2.10",
     "ans": "(a) Polarization Index PI = 2.10; (b) The insulation is in excellent insulation material condition (PI ≥ 2.0) and is fully approved for energization.",
     "exp": "A Polarization Index of 2.10 indicates that capacitive absorption current decays normally, proving the absence of moisture or conductive contamination in the winding insulation.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "esd-m5-num1": {
     "d": "M",
@@ -6043,7 +6043,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate total voltage drop: ΔV_drop = √3  - -- 600  - -- 0.035  - -- 0.03923 = 1.732  - -- 600  - -- 0.035  - -- 0.03923 = 1.427 V. Calculate percentage regulation at the 20th floor: % Reg = (1.427 / 415)  - -- 100 = 0.344%. Verify compliance: The voltage regulation is 0.34%, well within the IS 732 standard safety limit of 5.0% for internal distribution.",
     "ans": "Voltage drop = 1.43 V; Voltage regulation = 0.34% (Compliant with IS 732 / NBC 2016).",
     "exp": "Low voltage drop (0.34%) confirms the high performance of sandwich busduct with negligible inductive reactance compared to conventional cables.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "esd-m5-num2": {
     "d": "H",
@@ -6057,7 +6057,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate total running load on generator: S_total_run = S_base + S_motor_run = 250 + 58.8 = 308.8 kVA. Calculate generator kVA required to limit starting voltage dip to 18%: 0.18 = [300 / (S_gen + 300)]  - -- 0.16 -> 0.18  - -- (S_gen + 300) = 48 -> 0.18 S_gen + 54 = 48 (Note: where motor starting kVA exceeds dip threshold directly, re-arrange standard transient formula): S_gen = 300  - -- (0.16 / 0.18 - 1)? Wait, standard alternator starting capacity formula: kVA_gen = kVA_start  - -- (X\"d / ΔV - 1)? No, ΔV = X\"d  - -- kVA_start / kVA_gen. Thus kVA_gen = kVA_start  - -- (X\"d / ΔV) = 300  - -- (0.16 / 0.18) = 266.7 kVA. Considering steady load plus transient surge: S_gen must satisfy both running load (308.8 kVA) and transient limit. With 20% future expansion margin: S_required = 308.8  - -- 1.25 = 386 kVA. Standard standard commercial DG frame size is 400 kVA or 500 kVA.",
     "ans": "Minimum required DG set capacity = 500 kVA Prime / 550 kVA Standby (ensures starting dip < 10% and running load factor < 70%).",
     "exp": "With a 500 kVA alternator (X\"d = 0.16), starting voltage dip = (300 / 500)  - -- 0.16  - -- 100 = 9.6%, well within the 18% limit.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "esd-m5-num3": {
     "d": "M",
@@ -6071,7 +6071,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate secondary current seen by the relay: I_sec = 20.87 / 200 = 0.104 A. Calculate the C/k ratio: C/k = I_step / I_CT_primary = 20.87 / 1000 = 0.02087 ≈ 0.021. Apply safety multiplier: To prevent hunting (chattering near switching boundary), the practical C/k setting is typically set to 0.65 to 0.85 times C/k: Recommended setting = 0.75  - -- 0.021 = 0.016.",
     "ans": "I_step = 20.87 A; Secondary current = 0.104 A; Calculated C/k ratio = 0.021 (Programmed setting ≈ 0.016 to prevent hunting).",
     "exp": "If C/k is set lower than 0.014, the controller would detect noise as reactive demand and switch the step in and out repeatedly.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "esd-m5-num4": {
     "d": "H",
@@ -6085,7 +6085,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate terminal voltage rise across capacitor due to 7% series reactor: V_cap = 415 / (1 - 0.07) = 415 / 0.93 = 446.24 V. Therefore, standard 415 V capacitors CANNOT be used; heavy-duty capacitors rated at 480 V or 525 V must be selected. For a 50 kVAr net stage (delta connected): Effective delta voltage V_delta = 415 V. Effective phase net reactance: X_net_ph = V_delta² / (Q_net_ph) = 415² / (50000 / 3) = 172225 / 16667 = 10.33 Ω. Calculate individual X_C and X_L: Since X_net = X_C - X_L and X_L = 0.07 X_C -> X_C  - -- (1 - 0.07) = 10.33 Ω -> X_C = 10.33 / 0.93 = 11.11 Ω. Inductive reactance X_L = 0.07  - -- 11.11 = 0.778 Ω per phase.",
     "ans": "Total net APFC bank = 450 kVAr; Capacitor voltage rise = 446.2 V (select 480V/525V rated capacitors); X_C = 11.11 Ω, X_L = 0.778 Ω per phase for a 50 kVAr step.",
     "exp": "Resonant frequency f_r = 50 / √0.07 = 189 Hz, comfortably below the 5th harmonic (250 Hz), preventing destructive harmonic amplification.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "esd-m5-num5": {
     "d": "E",
@@ -6099,7 +6099,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate installed capacity for TOPCon: P_topcon = (350  - -- 1000  - -- 0.22) / 1000 = 77.0 kWp. Additional capacity = 77.0 - 59.5 = 17.5 kWp. Calculate daily generation for Polycrystalline: E_poly = 59.5  - -- 4.8  - -- 0.78 = 222.77 kWh/day. Calculate daily generation for TOPCon: E_topcon = 77.0  - -- 4.8  - -- 0.78 = 288.29 kWh/day. Additional energy generated = 288.29 - 222.77 = 65.52 kWh/day (an increase of 29.4%).",
     "ans": "Capacity: Poly = 59.5 kWp, TOPCon = 77.0 kWp; Additional daily energy with TOPCon = 65.5 kWh/day (~23,900 kWh/year extra).",
     "exp": "Ratio of capacities (77.0 / 59.5 = 1.294) exactly equals ratio of efficiencies (0.22 / 0.17 = 1.294), confirming linear scaling with cell efficiency.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Required design parameters per standard rule standards with P_kWp = (A  - -- G  - -- η) / 1000; Daily Energy E_daily = P_k...."
   },
   "esd-m5-num6": {
     "d": "H",
@@ -6113,7 +6113,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Calculate battery bank capacity: Total energy required from battery for 2 days autonomy = 7245  - -- 2 = 14,490 Wh. Battery Ah = 14490 / (48  - -- 0.85  - -- 0.95  - -- 0.92) = 14490 / 35.66 = 406.3 Ah. Select standard 48 V, 400 Ah or two 48 V 200 Ah LiFePO4 battery modules in parallel (Total capacity = 19.2 kWh). Calculate required solar PV array capacity: Daily DC energy required = 7245 / (η_inv  - -- η_bat) = 7245 / (0.92  - -- 0.95) = 8289 Wh/day. P_array = 8289 / (4.5  - -- 0.78) = 8289 / 3.51 = 2361.5 Wp. Select 6 modules of 450 Wp = 2700 Wp (2.7 kWp). Calculate inverter continuous power: Total connected load = (8 - --15) + (4 - --60) + 200 + 120 + 750 = 120 + 240 + 200 + 120 + 750 = 1430 W. Adding 25% safety margin: P_inv = 1430  - -- 1.25 = 1787.5 W. Sizing for pump starting surge (750 W pump has 3x inrush ≈ 2250 W): Select a 3 kVA / 2.4 kW pure sine-wave off-grid inverter (surge capacity 6 kVA).",
     "ans": "Daily demand = 7.25 kWh/day; Battery Bank = 48 V, 400 Ah LiFePO4 (19.2 kWh storage); PV Array = 2.7 kWp (6  - -- 450 Wp modules); Inverter = 3 kVA / 2.4 kW pure sine wave.",
     "exp": "2.7 kWp array produces 2.7  - -- 4.5  - -- 0.78 = 9.47 kWh/day, easily meeting the 8.29 kWh/day generation requirement.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-f-charge-1": {
     "d": "E",
@@ -6361,7 +6361,7 @@ window.__DATA_NUMERICALS = {
     "calc": "rho = 5, phi = 126.87 deg (2.214 rad), z = 5",
     "ans": "(5, 126.87 deg, 5)",
     "exp": "Because the point lies in the second quadrant where x is negative and y is positive, 180 degrees must be added to the principal arctangent value.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-emt-2": {
     "id": "num-emt-2",
@@ -6377,7 +6377,7 @@ window.__DATA_NUMERICALS = {
     "calc": "A_rho = 4, A_phi = -3, A_z = -2",
     "ans": "4 a_rho - 3 a_phi - 2 a_z",
     "exp": "At phi = 90 degrees, the radial unit vector a_rho aligns with a_y and a_phi aligns with -a_x.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-emt-3": {
     "id": "num-emt-3",
@@ -6393,7 +6393,7 @@ window.__DATA_NUMERICALS = {
     "calc": "div F = 5 + 6 = 11",
     "ans": "11",
     "exp": "The scalar divergence represents the net outward volumetric flux rate at the point.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Dropping the negative sign in E = -∇V, or forgetting to plug the coordinate numbers (x, y, z) back into partial derivatives."
   },
   "num-emt-4": {
     "id": "num-emt-4",
@@ -6409,7 +6409,7 @@ window.__DATA_NUMERICALS = {
     "calc": "curl A = a_x(0) + a_y(0) + a_z(2y - 2y) = 0",
     "ans": "0 (Zero vector)",
     "exp": "Since curl A is identically zero everywhere, the vector field is conservative and irrotational.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Dropping the negative sign in E = -∇V, or forgetting to plug the coordinate numbers (x, y, z) back into partial derivatives."
   },
   "num-emt-5": {
     "id": "num-emt-5",
@@ -6425,7 +6425,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E = (180 / 9) a_z = 20 a_z V/m",
     "ans": "20 a_z V/m",
     "exp": "The field points radially away from the positive charge along the +z axis with magnitude 20 V/m.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Electric field intensity vector E with E = [Q / (4 pi epsilon_0 R^2)] a_R."
   },
   "num-emt-6": {
     "id": "num-emt-6",
@@ -6441,7 +6441,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E = 900 / 2 = 450 V/m",
     "ans": "450 V/m",
     "exp": "Using the constant 1/(4 pi epsilon_0) = 9 x 10^9, the factor 1/(2 pi epsilon_0) equals 18 x 10^9.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Electric field magnitude E with E = rho_L / (2 pi epsilon_0 rho)."
   },
   "num-emt-7": {
     "id": "num-emt-7",
@@ -6456,8 +6456,8 @@ window.__DATA_NUMERICALS = {
     "subst": "dV/dx = 10x; dV/dy = -6y; dV/dz = 4z. E = -(10(1) a_x - 6(2) a_y + 4(3) a_z)",
     "calc": "E = -10 a_x + 12 a_y - 12 a_z V/m",
     "ans": "-10 a_x + 12 a_y - 12 a_z V/m",
-    "exp": "Electric field is the negative spatial gradient of potential.",
-    "mistake": "Calculation or unit conversion error."
+    "exp": "Take the partial derivative of V along x, y, and z one direction at a time (10x, -6y, 4z), plug in point P(1, 2, 3) to get (10, -12, 12), and flip all three signs because E = -∇V points downhill from high to low voltage!",
+    "mistake": "Forgetting the minus sign in E = -∇V (which flips every component direction), or substituting P(1, 2, 3) before differentiating."
   },
   "num-emt-8": {
     "id": "num-emt-8",
@@ -6473,7 +6473,7 @@ window.__DATA_NUMERICALS = {
     "calc": "C' = 1.3908 x 10^-10 / 1.3863 = 1.003 x 10^-10 F/m = 100.3 pF/m",
     "ans": "100.3 pF/m",
     "exp": "Capacitance per unit length of a coaxial cable depends logarithmically on the radius ratio b/a.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Using the wrong time constant (RC vs L/R), or forgetting to match time t and τ in the same seconds/milliseconds units; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-emt-9": {
     "id": "num-emt-9",
@@ -6489,7 +6489,7 @@ window.__DATA_NUMERICALS = {
     "calc": "H = 15 / 3.14159 approx 4.775 A/m",
     "ans": "4.77 A/m",
     "exp": "By Ampère's circuital law, the magnetic field intensity depends inversely on distance rho.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Magnetic field intensity H with H = I / (2 pi rho)."
   },
   "num-emt-10": {
     "id": "num-emt-10",
@@ -6505,7 +6505,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_d = (2.2135 x 10^-10) * 10^8 cos(10^6 t) = 0.022135 cos(10^6 t) A = 22.14 cos(10^6 t) mA",
     "ans": "22.14 cos(10^6 t) mA",
     "exp": "The displacement current through the insulation material equals the external circuit AC charging current.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Displacement current I_d(t) with C = epsilon_0 A / d, I_d = C dV/dt; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-emt-11": {
     "id": "num-emt-11",
@@ -6521,7 +6521,7 @@ window.__DATA_NUMERICALS = {
     "calc": "sqrt(1.3817 x 10^8) = 1.1755 x 10^4; delta = 1 / (1.1755 x 10^4) = 8.507 x 10^-5 m = 85.07 micrometers",
     "ans": "85.1 micrometers",
     "exp": "Skin depth is inversely proportional to the square root of frequency and conductivity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Skin depth delta with delta = 1 / sqrt(pi f mu_0 sigma); also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-emt-12": {
     "id": "num-emt-12",
@@ -6537,7 +6537,7 @@ window.__DATA_NUMERICALS = {
     "calc": "S_avg = 5000 / 377 approx 13.26 W/m^2",
     "ans": "13.26 W/m^2",
     "exp": "In a lossless medium, the time-average power density is half the square of peak electric field divided by intrinsic impedance.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Time-average power density S_avg with S_avg = (1/2) * (E_0^2 / eta_0)."
   },
   "num-emt-13": {
     "id": "num-emt-13",
@@ -6553,7 +6553,7 @@ window.__DATA_NUMERICALS = {
     "calc": "sqrt(1.6 x 10^-17) = 4 x 10^-9; u_p = 1 / (4 x 10^-9) = 2.5 x 10^8 m/s",
     "ans": "Z_0 = 100 ohms, u_p = 2.5 x 10^8 m/s",
     "exp": "For lossless lines, characteristic impedance is purely resistive and propagation velocity is less than the speed of light in vacuum.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Z_0 and u_p with Z_0 = sqrt(L' / C'), u_p = 1 / sqrt(L' C')."
   },
   "num-emt-14": {
     "id": "num-emt-14",
@@ -6569,7 +6569,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Gamma_L = 0.5, S = 3.0",
     "ans": "Gamma_L = 0.5, VSWR = 3.0",
     "exp": "When a purely resistive load exceeds the line impedance, reflection is positive and VSWR is simply Z_L / Z_0.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Reflection coefficient Gamma_L and VSWR S with Gamma_L = (Z_L - Z_0) / (Z_L + Z_0), S = (1 + |Gamma_L|) / (1 ...."
   },
   "num-dcmt-01": {
     "subj": "DC Machines and Transformers",
@@ -6585,7 +6585,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_a(lap) = 0.0135 ohms; R_a(wave) = 0.216 ohms. Ratio R_a(wave)/R_a(lap) = 0.216 / 0.0135 = 16 = (P/2)^2 = (8/2)^2 = 16.",
     "ans": "R_a(lap) = 0.0135 ohms; R_a(wave) = 0.216 ohms.",
     "exp": "Because armature resistance scales inversely with the square of parallel paths (1/A^2), an 8-pole wave winding has 16 times higher resistance than the identical lap winding.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Total armature resistance: (a) R_a(lap), (b) R_a(wave). with Z = S * conductors/slot; R_a = (Z * r_c) / A^2. For simplex la....",
     "d": "E",
     "subst": "1. Z = 96 * 6 = 576 conductors.\n2. Lap winding (A = 8): R_a(lap) = (576 * 0.0015) / 8^2 = 0.864 / 64 = 0.0135 ohms.\n3. Wave winding (A = 2): R_a(wave) = (576 * 0.0015) / 2^2 = 0.864 / 4 = 0.216 ohms."
   },
@@ -6603,7 +6603,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Check via power: P_conv = Ea * Ia = 308 * 120 = 36,960 W. omega_m = 2 * pi * 1000 / 60 = 104.72 rad/s. Te = 36960 / 104.72 = 352.94 N*m.",
     "ans": "Ea = 308.0 V, Te = 352.94 N*m.",
     "exp": "The mechanical torque developed inside the armature equals electromechanical conversion power divided by mechanical angular velocity.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Generated EMF Ea, (b) Electromagnetic torque Te. with Ea = (Phi * Z * N * P) / (60 * A); Te = (P * Z * Phi * Ia) / (....",
     "d": "M",
     "subst": "1. Ea = (0.028 * 660 * 1000 * 6) / (60 * 6) = 18480 / 60 = 308.0 V.\n2. Te = (6 * 660 * 0.028 * 120) / (2 * pi * 6) = (660 * 0.028 * 120) / (2 * pi) = 2217.6 / 6.283185 = 352.94 N*m."
   },
@@ -6621,7 +6621,7 @@ window.__DATA_NUMERICALS = {
     "calc": "AT_d = 480 AT/pole; AT_c = 3120 AT/pole.",
     "ans": "AT_d = 480 AT/pole, AT_c = 3120 AT/pole.",
     "exp": "Shifting brushes forward by 6 degrees mechanical produces 480 AT/pole of direct demagnetization opposing main field flux and leaves 3120 AT/pole distorting the air gap field.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A.",
     "d": "M",
     "subst": "1. theta_e = (4/2) * 6 = 12 degrees electrical.\n2. AT_a = (480 * 240) / (2 * 4 * 4) = 115200 / 32 = 3600 AT/pole.\n3. AT_d = 3600 * (2 * 12 / 180) = 3600 * (24 / 180) = 480 AT/pole.\n4. AT_c = 3600 - 480 = 3120 AT/pole."
   },
@@ -6639,7 +6639,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Ea = 259.30 V.",
     "ans": "V_sh = 252.4 V, Ia = 122.52 A, Ea = 259.30 V.",
     "exp": "In a short-shunt machine, the series field carries only load current IL, so voltage across the shunt field is elevated above terminal voltage by the series field IR drop.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) V_sh, (b) Ia, (c) Ea. with In short-shunt: V_sh = Vt + IL * Rse; Ish = V_sh / Rsh; Ia = I....",
     "d": "M",
     "subst": "1. V_sh = 250 + (120 * 0.02) = 250 + 2.4 = 252.4 V.\n2. Ish = 252.4 / 100 = 2.524 A.\n3. Ia = IL + Ish = 120 + 2.524 = 122.524 A.\n4. Ea = 252.4 + (122.524 * 0.04) + 2 = 252.4 + 4.901 + 2 = 259.30 V."
   },
@@ -6657,7 +6657,7 @@ window.__DATA_NUMERICALS = {
     "calc": "PA = 228.89 * 444.4 = 101,718 W = 101.72 kW; PB = 228.89 * 355.6 = 81,393 W = 81.39 kW.",
     "ans": "Bus voltage V = 228.89 V; IA = 444.4 A (101.72 kW), IB = 355.6 A (81.39 kW).",
     "exp": "Generator A has a higher no-load voltage and delivers 444.4 A (55.5% of total load) while Generator B delivers 355.6 A.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Bus voltage V, (b) IA, IB, PA, PB. with V = (EA * RB + EB * RA - IL * RA * RB) / (RA + RB); IA = (EA -....",
     "d": "H",
     "subst": "1. EA * RB = 240 * 0.02 = 4.8 V*ohms.\n2. EB * RA = 236 * 0.025 = 5.9 V*ohms.\n3. IL * RA * RB = 800 * 0.025 * 0.02 = 800 * 0.0005 = 0.4 V*ohms.\n4. RA + RB = 0.025 + 0.02 = 0.045 ohms.\n5. V = (4.8 + 5.9 - 0.4) / 0.045 = 10.3 / 0.045 = 228.89 V.\n6. IA = (240 - 228.89) / 0.025 = 11.11 / 0.025 = 444.4 A.\n7. IB = (236 - 228.89) / 0.02 = 7.11 / 0.02 = 355.6 A.\nCheck: IA + IB = 444.4 + 355.6 = 800.0 A."
   },
@@ -6675,7 +6675,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N2 = 700.9 rpm.",
     "ans": "New speed N2 = 700.9 rpm.",
     "exp": "Adding 1.6 ohms external resistance drops armature back EMF from 214 V to 150 V, slowing down the motor from 1000 rpm to 700.9 rpm at constant torque.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing New motor speed N2. with Eb1 = Vt - Ia1 * Ra; Eb2 = Vt - Ia2 * (Ra + Rext); N2 / N1 = E....",
     "d": "E",
     "subst": "1. Eb1 = 230 - (40 * 0.4) = 230 - 16 = 214 V.\n2. Eb2 = 230 - 40 * (0.4 + 1.6) = 230 - (40 * 2.0) = 230 - 80 = 150 V.\n3. N2 = N1 * (Eb2 / Eb1) = 1000 * (150 / 214) = 1000 * 0.70093 = 700.9 rpm."
   },
@@ -6693,7 +6693,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Check: r1 + r2 + r3 + r4 = 1.909 + 0.998 + 0.522 + 0.271 = 3.70 ohms = R1 - Ra = 4.0 - 0.3 = 3.70 ohms.",
     "ans": "k = 1.913; r1 = 1.909 ohms, r2 = 0.998 ohms, r3 = 0.522 ohms, r4 = 0.271 ohms.",
     "exp": "The resistance sections decrease in geometric progression, ensuring current oscillates smoothly between 60 A and 31.37 A as the handle advances.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing (a) Step ratio k, (b) Section resistances r1, r2, r3, r4. with R1 = Vt / I1; k = (R1 / Ra)^(1/n); R_(m+1) = R_m / k; r_m = R_....",
     "d": "H",
     "subst": "1. R1 = 240 / 60 = 4.0 ohms.\n2. k = (4.0 / 0.3)^(1/4) = (13.333)^(0.25) = 1.9129.\n3. Stud resistances:\nR1 = 4.0 ohms.\nR2 = 4.0 / 1.9129 = 2.091 ohms.\nR3 = 2.091 / 1.9129 = 1.093 ohms.\nR4 = 1.093 / 1.9129 = 0.571 ohms.\nR5 = Ra = 0.571 / 1.9129 = 0.299 ~ 0.3 ohms (verified).\n4. Section resistances:\nr1 = R1 - R2 = 4.0 - 2.091 = 1.909 ohms.\nr2 = R2 - R3 = 2.091 - 1.093 = 0.998 ohms.\nr3 = R3 - R4 = 1.093 - 0.571 = 0.522 ohms.\nr4 = R4 - R5 = 0.571 - 0.300 = 0.271 ohms."
   },
@@ -6711,7 +6711,7 @@ window.__DATA_NUMERICALS = {
     "calc": "eta = 84.49%.",
     "ans": "Full load efficiency = 84.49%.",
     "exp": "Swinburne's method measures no-load constant losses (986.3 W) and calculates variable copper loss (720.3 W) to predict full-load efficiency without loading the machine.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Full-load motor efficiency eta. with Ish = Vt / Rsh; Ia0 = I0 - Ish; Pc = Vt * I0 - Ia0^2 * Ra; At ....",
     "d": "M",
     "subst": "1. Ish = 220 / 220 = 1.0 A.\n2. Ia0 = 4.5 - 1.0 = 3.5 A.\n3. Pc = (220 * 4.5) - (3.5^2 * 0.3) = 990 - 3.675 = 986.325 W.\n4. Full load: Ia = 50 - 1.0 = 49.0 A.\n5. Armature copper loss = 49^2 * 0.3 = 2401 * 0.3 = 720.3 W.\n6. Total losses = 986.325 + 720.3 = 1706.63 W.\n7. Total input power = 220 * 50 = 11,000 W.\n8. eta = (11000 - 1706.63) / 11000 = 9293.37 / 11000 = 84.49%."
   },
@@ -6729,7 +6729,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N1 = 388 turns, N2 = 28 turns, Phi_m = 38.29 mWb, I1 = 7.58 A, I2 = 104.17 A.",
     "ans": "N1 = 388 turns, N2 = 28 turns, Phi_m = 38.29 mWb, I1 = 7.58 A, I2 = 104.17 A.",
     "exp": "Because winding turns must be whole integers, N1 = 388 and N2 = 28. The actual turns ratio gives 388/28 = 13.857 (V1/V2 = 3300/238.1 V, within 0.8% of specification).",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in.",
     "d": "E",
     "subst": "1. N1 = 3300 / 8.5 = 388.23 ~ 388 turns.\n2. N2 = 240 / 8.5 = 28.23 ~ 28 turns.\n3. Phi_m = Et / (4.44 * f) = 8.5 / (4.44 * 50) = 8.5 / 222 = 0.03829 Wb = 38.29 mWb.\n4. I1_FL = 25000 / 3300 = 7.576 A.\n5. I2_FL = 25000 / 240 = 104.17 A."
   },
@@ -6747,7 +6747,7 @@ window.__DATA_NUMERICALS = {
     "calc": "%VR = 5.60%.",
     "ans": "R02 = 0.050 ohms, X02 = 0.120 ohms, Z02 = 0.130 ohms, Voltage Regulation = 5.60%.",
     "exp": "The equivalent impedance referred to secondary is 0.130 ohms. At full-load 0.8 lagging power factor, internal drops reduce terminal voltage by 11.2 V, giving 5.60% voltage regulation.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in.",
     "d": "H",
     "subst": "1. K^2 = 0.01.\n2. R02 = 0.025 + (0.01 * 2.5) = 0.025 + 0.025 = 0.050 ohms.\n3. X02 = 0.06 + (0.01 * 6.0) = 0.06 + 0.06 = 0.120 ohms.\n4. Z02 = sqrt(0.05^2 + 0.12^2) = sqrt(0.0025 + 0.0144) = sqrt(0.0169) = 0.130 ohms.\n5. I2_FL = 20000 / 200 = 100 A.\n6. For cos(phi) = 0.8 lag, sin(phi) = 0.6.\n7. Drop = I2 * (R02 * cos(phi) + X02 * sin(phi)) = 100 * (0.05 * 0.8 + 0.12 * 0.6) = 100 * (0.04 + 0.072) = 100 * 0.112 = 11.2 V.\n8. %VR = (11.2 / 200) * 100% = 5.60%."
   },
@@ -6765,7 +6765,7 @@ window.__DATA_NUMERICALS = {
     "calc": "eta_all-day = 92.22%.",
     "ans": "All-day efficiency = 92.22%.",
     "exp": "Core loss operates for all 24 hours (6.0 kWh), contributing more energy loss than copper loss (2.91 kWh) over the diurnal cycle. All-day efficiency is 92.22%.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in.",
     "d": "H",
     "subst": "1. Energy Output in 24 hours:\n- Period 1: 1.0 * 15 * 0.8 * 4 = 48.0 kWh\n- Period 2: 0.5 * 15 * 0.8 * 6 = 36.0 kWh\n- Period 3: 0.2 * 15 * 0.9 * 8 = 21.6 kWh\n- Period 4: 0 kWh\nTotal Output = 48.0 + 36.0 + 21.6 = 105.6 kWh.\n2. Core Energy Loss = 0.25 kW * 24 h = 6.0 kWh.\n3. Copper Energy Loss in 24 hours:\n- Period 1: (1.0)^2 * 0.5 kW * 4 h = 2.0 kWh\n- Period 2: (0.5)^2 * 0.5 kW * 6 h = 0.25 * 0.5 * 6 = 0.75 kWh\n- Period 3: (0.2)^2 * 0.5 kW * 8 h = 0.04 * 0.5 * 8 = 0.16 kWh\n- Period 4: 0 kWh\nTotal Copper Energy Loss = 2.0 + 0.75 + 0.16 = 2.91 kWh.\n4. Total Energy Input = 105.6 + 6.0 + 2.91 = 114.51 kWh.\n5. eta_all-day = (105.6 / 114.51) * 100% = 92.22%."
   },
@@ -6783,7 +6783,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Copper saving = 80.0%, Conducted power = 12.8 kVA, Transformed power = 3.2 kVA.",
     "ans": "Copper saving = 80.0%; Conducted power = 12.8 kVA, Transformed power = 3.2 kVA.",
     "exp": "Because 400 V and 320 V are close (K = 0.8), 80% of copper is saved, and 12.8 kVA (80%) of power is transferred by direct conduction without loading the magnetic core.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A; also double-check converting kilo-units (k = 10³) consistently before plugging in.",
     "d": "E",
     "subst": "1. K = 320 / 400 = 0.80.\n2. Copper saving = 0.80 * 100% = 80.0%.\n3. Conducted power = K * S_total = 0.80 * 16 kVA = 12.8 kVA.\n4. Transformed power = (1 - K) * S_total = (1 - 0.80) * 16 kVA = 0.20 * 16 = 3.2 kVA."
   },
@@ -6801,7 +6801,7 @@ window.__DATA_NUMERICALS = {
     "calc": "S_VV = 43.30 kVA; Load per unit = 23.09 kVA.",
     "ans": "Open-Delta capacity = 43.30 kVA; Load on each transformer = 23.09 kVA.",
     "exp": "The two remaining units can supply 43.30 kVA (57.7% of the original 75 kVA bank). At 40 kVA total load, each unit operates safely at 23.09 kVA (under its 25 kVA rating).",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in.",
     "d": "M",
     "subst": "1. Max capacity S_VV = 75 / sqrt(3) = 43.30 kVA (or sqrt(3) * 25 = 43.30 kVA).\n2. When supplying 40 kVA:\nLoad carried by each transformer = 40 / sqrt(3) = 23.09 kVA.\nEach 25 kVA transformer carries 23.09 kVA, which is (23.09 / 25) * 100% = 92.36% of its individual rating."
   },
@@ -6819,7 +6819,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Check: X1 + X2 = 1 + 9 = 10% (X12); X2 + X3 = 9 + 6 = 15% (X23); X3 + X1 = 6 + 1 = 7% (X31).",
     "ans": "X1 = 1.0% (0.01 pu), X2 = 9.0% (0.09 pu), X3 = 6.0% (0.06 pu).",
     "exp": "The three-terminal star equivalent network has primary branch reactance 1.0%, secondary branch 9.0%, and tertiary branch 6.0% on the 50 MVA base.",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting mega-units (M = 10⁶) accurately.",
     "d": "H",
     "subst": "1. X1 = 0.5 * (0.10 + 0.07 - 0.15) = 0.5 * (0.02) = 0.01 pu = 1.0%.\n2. X2 = 0.5 * (0.10 + 0.15 - 0.07) = 0.5 * (0.18) = 0.09 pu = 9.0%.\n3. X3 = 0.5 * (0.15 + 0.07 - 0.10) = 0.5 * (0.12) = 0.06 pu = 6.0%."
   },
@@ -6837,7 +6837,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Ph(50) = 720 W, Pe(50) = 480 W, Pi(60) = 1555.2 W.",
     "ans": "At 50 Hz: Hysteresis loss = 720 W, Eddy current loss = 480 W; At 60 Hz: Total core loss = 1555.2 W.",
     "exp": "Because V/f is held constant, maximum flux density Bm is unchanged. Hysteresis loss scales linearly with frequency (720 W at 50 Hz) and eddy current loss scales quadratically (480 W at 50 Hz).",
-    "mistake": "Calculation or unit conversion error.",
+    "mistake": "Flipping primary/secondary turns ratio N₁/N₂, or plugging flux density B directly instead of total flux Φ = B × A.",
     "d": "M",
     "subst": "1. At 50 Hz: 1200 / 50 = A + 50 * B => A + 50 B = 24.0 -- (Eq 1)\n2. At 25 Hz: 480 / 25 = A + 25 * B => A + 25 B = 19.2 -- (Eq 2)\n3. Subtracting Eq 2 from Eq 1: 25 B = 4.8 => B = 4.8 / 25 = 0.192.\n4. From Eq 2: A + 25 * 0.192 = 19.2 => A + 4.8 = 19.2 => A = 14.4.\n5. At 50 Hz:\nPh(50) = A * f = 14.4 * 50 = 720.0 W.\nPe(50) = B * f^2 = 0.192 * 50^2 = 0.192 * 2500 = 480.0 W.\nCheck: 720 + 480 = 1200 W.\n6. At 60 Hz:\nPh(60) = 14.4 * 60 = 864.0 W.\nPe(60) = 0.192 * 60^2 = 0.192 * 3600 = 691.2 W.\nPi(60) = 864.0 + 691.2 = 1555.2 W."
   },
@@ -6854,7 +6854,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_TH = 3.061 V; R_TH = 7.959 kOhm; I_B = 2.361 / 108.959 = 0.02167 mA; I_CQ = 2.167 mA; V_CEQ = 15 - 2.167 * 3.2 = 8.066 V; S = 904.86 / 108.959 = 8.305",
     "ans": "I_CQ = 2.17 mA, V_CEQ = 8.07 V, S = 8.31",
     "exp": "Notice that S = 8.31 is vastly superior to the fixed-bias stability of 1 + beta = 101. The Q-point is firmly in the active region.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sse-hp-1": {
     "d": "H",
@@ -6869,7 +6869,7 @@ window.__DATA_NUMERICALS = {
     "calc": "A_i = -50 / 1.05 = -47.619; R_in = 1100 - 23.81 = 1076.19 Ohm; A_v = -95238 / 1076.19 = -88.496; A_vs = -88.496 * 0.6828 = -60.42",
     "ans": "A_i = -47.62, R_in = 1.08 kOhm, A_v = -88.50, A_vs = -60.42",
     "exp": "The negative sign indicates the characteristic 180-degree phase inversion of a CE amplifier.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-sse-fma-1": {
     "d": "H",
@@ -6884,7 +6884,7 @@ window.__DATA_NUMERICALS = {
     "calc": "C_M = 363 pF; C_in = 393 pF; R_th = 750 Ohm; f_H = 1 / (1.8519e-6) = 539,985 Hz approx 540 kHz",
     "ans": "C_M = 363 pF, C_in = 393 pF, f_H = 540.0 kHz",
     "exp": "Notice how the tiny 3 pF base-collector capacitance gets multiplied into 363 pF, heavily reducing the upper bandwidth.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sse-pa-1": {
     "d": "M",
@@ -6899,7 +6899,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_o = 20.25 W; P_DC = 25.783 W; eta = 78.54%; V_m = 11.459 V; P_D_total = 8.207 W; P_D_each = 4.103 W",
     "ans": "P_o(max) = 20.25 W, P_DC = 25.78 W, eta = 78.54%, Worst-case V_m = 11.46 V, P_D_each = 4.10 W",
     "exp": "Heat sinking must be sized for the worst-case heat loss of 4.10 W occurring at 11.46 V peak, not at full rail swing.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-sse-fbo-1": {
     "d": "E",
@@ -6914,7 +6914,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Denominator = 15.3906 * 2000 * 4.7e-9 = 1.4467e-4; R = 1 / 1.4467e-4 = 6912.2 Ohm; R_f = 29 * 6912.2 = 200,454 Ohm",
     "ans": "R = 6.91 kOhm, R_f >= 200.5 kOhm",
     "exp": "Standard precision resistor values: select R = 6.81 kOhm or 6.98 kOhm, and R_f = 220 kOhm with an amplitude-limiting trimmer.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sse-dop-1": {
     "d": "M",
@@ -6929,7 +6929,7 @@ window.__DATA_NUMERICALS = {
     "calc": "g_m = 10 mA/V; r_e = 100 Ohm; A_d = 75 V/V; A_cm = 0.075 V/V; CMRR = 1000; CMRR_dB = 20 * 3.0 = 60.0 dB",
     "ans": "A_d = 75 V/V, A_cm = 0.075 V/V, CMRR = 60.0 dB",
     "exp": "If a double-ended (balanced) output were taken across both collectors, differential gain would double to 150 V/V.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-sse-ola-1": {
     "d": "E",
@@ -6944,7 +6944,7 @@ window.__DATA_NUMERICALS = {
     "calc": "A_ideal = -50.0; beta = 0.01961; LoopGain = 39.216; A_actual = -50 / 1.0255 = -48.757; Error = (1.243 / -50) * 100 = -2.486%; V_o = -4.8757 V; v_minus = -(-4.8757) / 2000 = +2.438 mV",
     "ans": "A_actual = -48.76, Error = -2.49%, v_minus = 2.44 mV",
     "exp": "Notice that the inverting terminal is not at exact 0V; it sits at 2.44 mV due to finite open-loop gain.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sse-inc-1": {
     "d": "H",
@@ -6959,7 +6959,7 @@ window.__DATA_NUMERICALS = {
     "calc": "R_G(10) = 50000 / 9 = 5555.56 Ohm; R_G(1000) = 50000 / 999 = 50.05 Ohm; v_o1 = 2.0 + 0.5 = 2.50 V; v_o2 = 2.0 - 0.5 = 1.50 V",
     "ans": "R_G(min gain) = 5.56 kOhm, R_G(max gain) = 50.05 Ohm, v_o1 = 2.50 V, v_o2 = 1.50 V",
     "exp": "Notice that the common-mode voltage passes through the first stage with strictly unity gain (A_cm1 = 1).",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-sse-wg-1": {
     "d": "E",
@@ -6974,7 +6974,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Part a: R_A + 2*R_B = 36.8 kOhm; f = 1.44 / (36800 * 22e-9) = 1778.6 Hz; D = 21.8 / 36.8 = 59.24%; Part b: R = 0.5e-3 / (1.5246e-8) = 32,795 Ohm",
     "ans": "Part a: f = 1.78 kHz, Duty Cycle = 59.24%; Part b: R_A = R_B = 32.8 kOhm",
     "exp": "A 1N4148 fast switching diode allows independent charging and discharging paths, enabling any duty cycle from 1% to 99%.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-sse-cmos-1": {
     "d": "H",
@@ -6989,7 +6989,7 @@ window.__DATA_NUMERICALS = {
     "calc": "W_p = 2.25 um; P_dyn = 80e-15 * 6.25 * 250e6 = 500e-15 * 2.5e8 = 1.25e-4 W = 125 uW",
     "ans": "W_p = 2.25 um, P_dynamic = 125.0 uW",
     "exp": "If PMOS were sized equal to NMOS (W_p = 0.75 um), the switching threshold would shift down to V_M = 1.08 V, severely degrading noise margin.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-psd-intro-1": {
     "d": "E",
@@ -7005,7 +7005,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_L2 = 190.99 * 0.64 = 122.23 N*m; P_2 = 30 * 0.512 = 15.36 kW.",
     "ans": "T_L2 = 122.23 N*m, P_2 = 15.36 kW (48.8% energy saving compared to rated).",
     "exp": "For fan and centrifugal pump loads, torque varies as the square of speed and power varies as the cube of speed (affinity laws). Reducing speed by 20% drops power consumption by almost 50%.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Load torque T_L2 and absorbed mechanical power P_2 at 1200 RPM. with omega = 2*pi*N / 60; T = P / omega; T_L2 = T_L1 * (N_2 / N_1)^...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-psd-3p-1": {
     "d": "M",
@@ -7021,7 +7021,7 @@ window.__DATA_NUMERICALS = {
     "calc": "alpha = arccos(0.4826) = 61.14 degrees.",
     "ans": "alpha = 61.14 degrees.",
     "exp": "In continuous conduction, the average output voltage of a 3-phase full converter is 1.35 * V_L * cos(alpha). Matching this to the motor terminal voltage E_b + I_a*R_a gives the exact firing angle.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed."
   },
   "num-psd-chop-1": {
     "d": "M",
@@ -7037,7 +7037,7 @@ window.__DATA_NUMERICALS = {
     "calc": "delta = 158.33 / 250 = 0.6333 = 63.33%.",
     "ans": "delta = 0.6333 (63.33%).",
     "exp": "The required terminal voltage is calculated from back EMF at 800 RPM plus the armature resistance drop. The chopper duty cycle is simply V_a / V_s.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-psd-cl-1": {
     "d": "H",
@@ -7053,7 +7053,7 @@ window.__DATA_NUMERICALS = {
     "calc": "alpha_acc = 125.2 / 0.6 = 208.67 rad/s^2.",
     "ans": "alpha_acc = 208.67 rad/s^2.",
     "exp": "Under large step speed demands, the speed PI controller saturates and the inner current limiter clamps armature current at 108 A. This develops a peak torque of 205.2 N*m, producing an acceleration of 208.67 rad/s^2 against the 80 N*m load.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Acceleration alpha_acc during current-limited acceleration. with I_a_max = K_limit * I_a_rated; T_e_max = K_m*Phi * I_a_max; T_...."
   },
   "num-psd-im-1": {
     "d": "H",
@@ -7069,7 +7069,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_2 = 280 V; N_s2 = 1050 RPM; N_r2 = 990 RPM.",
     "ans": "V_2 = 280 V, N_s2 = 1050 RPM, N_r2 = 990 RPM.",
     "exp": "Under constant V/f control, the torque-speed curve shifts horizontally. For a constant load torque, the absolute slip speed Delta_N = N_s - N_r remains constant at 60 RPM.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up number of pole pairs vs total poles P in N_s = 120f/P, or dividing slip by rotor speed instead of synchronous speed N_s."
   },
   "num-psd-rec-1": {
     "d": "P",
@@ -7085,7 +7085,7 @@ window.__DATA_NUMERICALS = {
     "calc": "alpha = arccos(-0.1807) = 100.41 degrees.",
     "ans": "alpha = 100.41 degrees.",
     "exp": "In a static Kramer drive, the rectified rotor slip voltage 1.35*s*V_r0 is balanced against the line-commutated inverter counter-voltage -1.35*V_T*cos(alpha), establishing the operating slip.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-psd-syn-1": {
     "d": "P",
@@ -7101,7 +7101,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_t = 3693.2 V; delta = 28.44 degrees.",
     "ans": "V_t = 3693.2 V per phase (6.397 kV line-to-line), delta = 28.44 degrees.",
     "exp": "At unity power factor, the armature reaction voltage drop I_a*X_s is in quadrature with the terminal voltage V_t, forming a right-angled triangle with excitation voltage E_b as the hypotenuse.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-evt-topo-1": {
     "d": "M",
@@ -7117,7 +7117,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_total_shaft = 100 kW; P_motor = 35 kW; P_bat = 35 / 0.88 = 39.77 kW.",
     "ans": "P_motor = 35.0 kW (operating at its 100% rated peak assist), P_bat = 39.77 kW.",
     "exp": "In a parallel hybrid, the torque coupler combines mechanical power from both prime movers: P_ICE + P_motor = P_shaft. The motor provides 35 kW assist, buffering the engine.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Motor mechanical shaft power P_motor and battery electrical power P_bat. with P_total_shaft = P_wheel / eta_t; P_motor = P_total_shaft - P_I...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-evt-hist-1": {
     "d": "E",
@@ -7133,7 +7133,7 @@ window.__DATA_NUMERICALS = {
     "calc": "F_t = 1840 / 0.30 = 6133.33 N.",
     "ans": "F_t = 6133.33 N (6.13 kN).",
     "exp": "The transmission multiplies motor torque by gear ratio i_t and efficiency eta_t. Dividing this wheel torque by tire radius r_w gives the tractive thrust propelling the vehicle.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Maximum tractive force F_t. with F_t = (T_m * i_t * eta_t) / r_w.."
   },
   "num-evt-dc-1": {
     "d": "M",
@@ -7149,7 +7149,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_b = 75.40 V; V_a = 81.40 V; delta = 81.40 / 150 = 0.5427; T_e = 48.0 N*m.",
     "ans": "E_b = 75.40 V, delta = 0.5427 (54.27%), T_e = 48.0 N*m.",
     "exp": "The back EMF scales with speed, while motor torque scales linearly with armature current due to orthogonal field decoupling. The chopper steps down battery voltage to match V_a.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-evt-pmsm-1": {
     "d": "H",
@@ -7165,7 +7165,7 @@ window.__DATA_NUMERICALS = {
     "calc": "T_mag = 162 N*m; T_rel = 129.6 N*m; T_total = 291.6 N*m.",
     "ans": "T_mag = 162.0 N*m, T_rel = 129.6 N*m, T_total = 291.6 N*m (reluctance torque contributes 44.4% of total torque).",
     "exp": "Because L_q > L_d, injecting a negative i_d creates positive reluctance torque, greatly enhancing torque per ampere without requiring additional rare-earth magnet volume.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing T_mag, T_rel, and T_total. with T_mag = 1.5 * P * lambda_pm * i_q; T_rel = 1.5 * P * (L_d - L_...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-evt-bat-1": {
     "d": "M",
@@ -7181,7 +7181,7 @@ window.__DATA_NUMERICALS = {
     "calc": "N_s = 108; N_p = 3; Total = 324 cells; R_pack = 36 * 0.001 = 0.036 Ohm.",
     "ans": "Configuration: 108S3P (324 cells total), R_pack = 0.036 Ohm (36 mOhm).",
     "exp": "Series connection scales voltage (108 * 3.7 V = 399.6 V), parallel connection scales capacity (3 * 60 Ah = 180 Ah). Pack resistance is (N_s / N_p) times individual cell resistance.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing N_s, N_p, total cells, and R_pack. with N_s = round(V_pack / V_cell); Q_pack = E_pack / V_pack; N_p = ...; also double-check converting mega-units (M = 10⁶) accurately."
   },
   "num-evt-chg-1": {
     "d": "E",
@@ -7197,7 +7197,7 @@ window.__DATA_NUMERICALS = {
     "calc": "t_min = (56 / 45) * 60 = 74.67 minutes.",
     "ans": "Charging duration = 74.67 minutes (1 hour 14 minutes 40 seconds).",
     "exp": "The energy needed to replenish 70% capacity of an 80 kWh pack is 56 kWh. At an average delivery rate of 45 kW, charging takes 1.244 hours or 74.67 minutes.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Charging time t in minutes. with Delta_SoC = SoC_final - SoC_initial; E_needed = E_nominal * De...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-evt-size-1": {
     "d": "P",
@@ -7213,7 +7213,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_wheel = 35.18 kW; P_cont = 35.18 / 0.91 = 38.66 kW.",
     "ans": "P_cont = 38.66 kW (approximately 52 HP continuous motor rating).",
     "exp": "At high speed (150 km/h), aerodynamic drag (650 N) dominates over rolling resistance (194 N), accounting for 77% of total road load. The motor must output 38.66 kW continuous.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Continuous motor power rating P_cont. with F_rr = M * g * f_r; F_ad = 0.5 * rho * C_d * A_f * V^2; F_tota...; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-evt-comm-1": {
     "d": "E",
@@ -7229,7 +7229,7 @@ window.__DATA_NUMERICALS = {
     "calc": "I_max = 24.0 A.",
     "ans": "I_max = 24.0 A.",
     "exp": "For PWM duty cycles between 10% and 85%, SAE J1772 specifies available current as DutyCycle (%) * 0.6 A. A 40% duty cycle signals an EVSE capacity of 24 A.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Maximum allowable AC charging current I_max. with I_max = DutyCycle (%) * 0.6 A/%.; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-dsp-el-1": {
     "d": "M",
@@ -7243,7 +7243,7 @@ window.__DATA_NUMERICALS = {
     "calc": "B = 14 bits; Delta = 0.2014 mV (201.4 uV); sigma_e^2 = 3.38e-9 V^2.",
     "ans": "Minimum B = 14 bits, Delta = 201.4 uV, sigma_e^2 = 3.38e-9 V^2.",
     "exp": "Biomedical instrumentation requires high dynamic range to capture millivolt biopotentials without noise swamping.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-dsp-dif-1": {
     "d": "H",
@@ -7257,7 +7257,7 @@ window.__DATA_NUMERICALS = {
     "calc": "B[0] = -3; B[1] = -0.7071 + j0.7071; B[2] = -j; B[3] = -2.1213 - j2.1213.",
     "ans": "Stage 1 Outputs: [5, 5, 5, 5, -3.000, -0.7071 + j0.7071, -j, -2.1213 - j2.1213].",
     "exp": "DIF Radix-2 butterflies take natural order inputs and compute sums on top and twiddle-multiplied differences on bottom.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-dsp-fir-1": {
     "d": "M",
@@ -7271,7 +7271,7 @@ window.__DATA_NUMERICALS = {
     "calc": "h[0] = 0; h[1] = 0.1719; h[2] = 0.5000; h[3] = 0.1719; h[4] = 0.",
     "ans": "h[n] = [0.0000, 0.1719, 0.5000, 0.1719, 0.0000].",
     "exp": "Linear phase requires symmetric coefficients h[n] = h[M-1-n]. Hamming window suppresses Gibbs oscillation sidelobes.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-dsp-fs-1": {
     "d": "H",
@@ -7285,7 +7285,7 @@ window.__DATA_NUMERICALS = {
     "calc": "h[2] = 3/5 = 0.6000; h[1] = h[3] = (1 + 2*cos(72 deg))/5 = 0.3236; h[0] = h[4] = (1 + 2*cos(144 deg))/5 = -0.1236.",
     "ans": "h[n] = [-0.1236, 0.3236, 0.6000, 0.3236, -0.1236].",
     "exp": "Frequency sampling directly produces time-domain filter taps matching specified frequency grid values exactly.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-dsp-proc-1": {
     "d": "E",
@@ -7299,7 +7299,7 @@ window.__DATA_NUMERICALS = {
     "calc": "Peak MIPS = 2000 MIPS; T_exec = 0.160 us; CPU use = 1.54%.",
     "ans": "Peak Throughput = 2000 MIPS; T_exec = 0.160 us; CPU use = 1.54%.",
     "exp": "VLIW architecture executes up to 8 instructions per clock cycle, delivering exceptional headroom for multi-channel audio DSP.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting micro-units (μ = 10⁻⁶) to base SI units."
   },
   "num-dsp-fwl-1": {
     "d": "M",
@@ -7313,7 +7313,7 @@ window.__DATA_NUMERICALS = {
     "calc": "|y_max| = 0.0015259 (approximately 6.25 times the quantization step size).",
     "ans": "Deadband Bound |y_max| = +/- 0.001526 (+/- 6.25 LSBs).",
     "exp": "Rounding in recursive feedback loops causes perpetual limit cycle oscillations within the deadband when input is zero.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Confusing natural logarithm (ln) with base-10/base-2 log, or mixing up the 10·log₁₀ (power) vs 20·log₁₀ (voltage/gain) rule."
   },
   "num-pq-def-1": {
     "d": "M",
@@ -7327,7 +7327,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_bus = 0.6835 pu (68.4%); Sag Depth = 31.65%; Duration 100 ms falls in immediate Sag category (0.5 to 30 cycles).",
     "ans": "Bus Sag Voltage = 68.4% nominal (31.6% depth), Duration = 100 ms (immediate Sag).",
     "exp": "Voltage divider rule accurately predicts remaining voltage at point of common coupling during downstream feeder faults.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-pq-mit-1": {
     "d": "E",
@@ -7341,7 +7341,7 @@ window.__DATA_NUMERICALS = {
     "calc": "C = 6.0 / 351 = 0.01709 F = 17,094 uF (~18,000 uF).",
     "ans": "Required buffer capacitance C = 17,100 uF (0.0171 F).",
     "exp": "Electrolytic hold-up capacitors supply stored electrostatic energy during sags, bridging momentary supply interruptions.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Required buffer capacitance C in Farads and microfarads. with Delta E = P * t_ride; Delta E = 0.5 * C * (V_nom^2 - V_drop^2)...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-pq-dvr-1": {
     "d": "H",
@@ -7355,7 +7355,7 @@ window.__DATA_NUMERICALS = {
     "calc": "V_inj,ph = 96 V; I_load = 417.4 A; P_DVR = 3 * 96 * 417.4 * 0.85 = 102,176 W = 102.18 kW.",
     "ans": "Injected Phase Voltage = 96 V; Active Power Injected = 102.18 kW.",
     "exp": "In-phase injection requires substantial active power from the DVR energy storage subsystem during deep sags.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pq-src-1": {
     "d": "M",
@@ -7369,7 +7369,7 @@ window.__DATA_NUMERICALS = {
     "calc": "THD_I = 18.71%; TDD = 7.48% (Exceeds the 5.0% IEEE 519 threshold).",
     "ans": "THD_I = 18.71%, TDD = 7.48% (Violates IEEE 519 limit of 5.0%).",
     "exp": "THD normalizes against immediate fundamental current, artificially exaggerating distortion at light loads. TDD normalizes against maximum demand current.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Current THD (THD_I), Total Demand Distortion (TDD), and IEEE 519 compliance. with I_harm,rms = sqrt(I_5^2 + I_7^2 + I_11^2); THD_I = (I_harm,rms...."
   },
   "num-pq-flt-1": {
     "d": "H",
@@ -7383,7 +7383,7 @@ window.__DATA_NUMERICALS = {
     "calc": "X_C = 1.800 ohms; X_L = 0.0781 ohms; V_C = 239.6 * (23.04 / 22.04) = 250.47 V (4.54% voltage rise).",
     "ans": "Capacitor Reactance X_C = 1.80 Ohms; Reactor Reactance X_L = 0.0781 Ohms; Capacitor Voltage = 250.5 V.",
     "exp": "Series tuning reactors trap harmonic currents but cause fundamental voltage rise across capacitors, requiring higher-voltage rated capacitor cans.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-pq-mon-1": {
     "d": "M",
@@ -7397,7 +7397,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P_lt = (2.9386)^(1/3) = 1.432.",
     "ans": "Long-Term Flicker Severity P_lt = 1.43 (Exceeds irritability threshold of 1.0).",
     "exp": "Flicker severity uses a cubic weighting because human visual perception of incandescent lamp flicker follows a non-linear power-law sensitivity.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Leaving time in milliseconds instead of seconds, or forgetting to compare against safety threshold limits after solving."
   },
   "num-pq-rel-1": {
     "d": "M",
@@ -7411,7 +7411,7 @@ window.__DATA_NUMERICALS = {
     "calc": "SAIFI = 5000 / 10,000 = 0.500 int/cust/yr; SAIDI = 8750 / 10,000 = 0.875 hours/cust/yr; CAIDI = 0.875 / 0.500 = 1.750 hours/int.",
     "ans": "SAIFI = 0.50 interruptions/customer; SAIDI = 0.875 hours/customer (52.5 mins); CAIDI = 1.75 hours/interruption.",
     "exp": "Standard IEEE 1366 reliability indices benchmark utility performance. SAIFI tracks frequency, SAIDI tracks duration, and CAIDI tracks average restoration response time.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing SAIFI (int/cust/yr), SAIDI (hours/cust/yr), CAIDI (hours/int). with SAIFI = sum(N_i) / N_T; SAIDI = sum(r_i * N_i) / N_T; CAIDI = ...."
   },
   "num-pq-rcm-1": {
     "d": "E",
@@ -7425,7 +7425,7 @@ window.__DATA_NUMERICALS = {
     "calc": "CMI_saved = 720,000 - 184,500 = 535,500 Customer-Minutes saved annually (74.4% reduction).",
     "ans": "Annual CMI Saved = 535,500 customer-minutes/year (74.4% reduction).",
     "exp": "FLISR dramatically reduces customer interruption durations by automating boundary sectionalization within 1 minute.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Annual Customer Minutes of Interruption (CMI) saved. with CMI_manual = Faults * N * t_manual; CMI_FLISR = Faults * [ (0....."
   },
   "num-res-scenario-1": {
     "d": "M",
@@ -7439,7 +7439,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_elec = 1.0 MW * 8760 h * 0.20 = 1,752 MWh/year. In GJ: 1,752 MWh * 3.6 GJ/MWh = 6,307.2 GJ/year. | E_primary,disp = (6,307.2 GJ/year) / 0.35 = 18,020.57 GJ/year of primary fossil fuel. | EPBT = (14,400 GJ) / (18,020.57 GJ/year) = 0.799 years (~0.80 years or 9.6 months).",
     "ans": "Annual Electrical Energy = 1,752 MWh (6,307.2 GJ); Displaced Primary Energy = 18,020.57 GJ/year; EPBT = 0.80 years (9.6 months).",
     "exp": "Modern silicon PV systems recover all manufacturing embodied primary energy within 0.8 to 1.5 years of field operation, confirming that clean electricity generated over the remaining 24 to 29 years of the panel's lifespan represents net-positive environmental energy delivery.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Annual electrical energy generated (E_elec) in MWh and GJ; Equivalent primary fossil energy displaced annually (E_primary,disp) in GJ; Energy Payback Time (EPBT) in years with E_elec = P_rated * 8760 * CUF; E_primary,disp = E_elec / eta_g...; also double-check converting milli-units (m = 10⁻³) to base SI units."
   },
   "num-res-econ-1": {
     "d": "H",
@@ -7453,7 +7453,7 @@ window.__DATA_NUMERICALS = {
     "calc": "NPV_cost = CAPEX + PV_O&M = 400.0 Million + 65.4 Million = INR 465.4 Million. | LCOE = (INR 465.4 * 10^6) / (148.6 * 10^6 kWh) = 3.1319 INR/kWh (~INR 3.13/kWh).",
     "ans": "Total Discounted Cost = INR 465.4 Million; LCOE = INR 3.13 per kWh.",
     "exp": "The Levelized Cost of Electricity equates the present worth of all capital and recurring operational expenses with the present worth of electricity delivered over the asset life. A tariff of INR 3.13/kWh achieves financial breakeven at a 10% rate of return.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-res-solrad-1": {
     "d": "M",
@@ -7467,7 +7467,7 @@ window.__DATA_NUMERICALS = {
     "calc": "omega = 15 deg * (11 - 12) = -15.0 degrees. | sin(alpha_s) = sin(28.61)*sin(9.80) + cos(28.61)*cos(9.80)*cos(-15) = (0.4789 * 0.1702) + (0.8779 * 0.9854 * 0.9659) = 0.0815 + 0.8356 = 0.9171. alpha_s = arcsin(0.9171) = 66.50 degrees. theta_z = 90 - 66.50 = 23.50 degrees. cos(theta_z) = cos(23.50 deg) = 0.9171. | GHI = DNI * cos(theta_z) + DHI = (750 * 0.9171) + 160 = 687.8 + 160 = 847.8 W/m2.",
     "ans": "Hour angle = -15.0 deg; Solar Altitude = 66.50 deg; Zenith angle = 23.50 deg; GHI = 847.8 W/m2.",
     "exp": "Because global horizontal irradiance measures radiant energy incident upon a horizontal plane, direct beam radiation must be projected onto the horizontal surface using the cosine of the solar zenith angle.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Mixing up sin φ and cos φ (remember sin φ = √(1 - cos²φ)), or evaluating trig functions in radians instead of degrees."
   },
   "num-res-pvstand-1": {
     "d": "H",
@@ -7481,7 +7481,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_req = 2,280 Wh / (0.90 * 0.96) = 2,280 / 0.864 = 2,638.89 Wh/day. | C_batt = (2,638.89 Wh/day * 3 days) / (24 V * 0.50 * 0.85) = 7,916.67 Wh / 10.2 V = 776.14 Ah (~800 Ah at 24V). | P_array = 2,638.89 Wh / (4.5 h * 0.95 * 0.85) = 2,638.89 / 3.63375 = 726.22 Wp. Rounding up to commercial 400W modules: 2 modules in series = 800 Wp.",
     "ans": "Design Energy Requirement = 2,639 Wh/day; Battery Bank = 800 Ah at 24V; PV Array = 800 Wp (two 400Wp panels).",
     "exp": "Downstream sizing ensures battery capacity maintains continuous healthcare refrigeration over 3 overcast days without exceeding 50% DoD, while the PV array fully charges the battery bank on a typical 4.5 PSH day.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-res-pvgrid-1": {
     "d": "H",
@@ -7495,7 +7495,7 @@ window.__DATA_NUMERICALS = {
     "calc": "ILR = 130 kWp / 100 kW = 1.30 (130%). This falls precisely within the optimal 1.25 to 1.35 design range. | I_1 = (100,000 W) / (sqrt(3) * 415 V * 1.0) = 100,000 / 718.8 = 139.12 A. | I_harm,rms = sqrt(2.0^2 + 3.5^2 + 2.5^2 + 1.0^2) = sqrt(4 + 12.25 + 6.25 + 1) = sqrt(23.50) = 4.848 A. THD_I = (4.848 A / 139.12 A) * 100% = 3.48%.",
     "ans": "ILR = 1.30; Fundamental Current = 139.12 A; THD_I = 3.48% (Fully compliant with IEEE 1547 threshold of < 5.0%).",
     "exp": "The ILR of 1.30 optimizes inverter asset use throughout non-peak daylight hours. The measured current THD of 3.48% is well below the mandatory 5.0% IEEE 1547 cap, ensuring high-quality grid injection.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Forgetting the √3 factor between line and phase quantities, or substituting phase values where line values are needed; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   },
   "num-res-ocean-1": {
     "d": "M",
@@ -7509,7 +7509,7 @@ window.__DATA_NUMERICALS = {
     "calc": "E_cycle = 0.5 * 1,025 * 9.81 * (25 * 10^6) * (7.0^2) = 0.5 * 10,055.25 * 25 * 10^6 * 49 = 6,158,840,625,000 J = 6,158.84 GJ. | P_elec,avg = (0.32 * 6,158.84 * 10^9 J) / 44,640 s = (1,970.83 * 10^9) / 44,640 = 44,149,417 W = 44.15 MW. | E_annual = (0.32 * 6,158.84 GJ * 706 cycles) = 1,391,405 GJ. In GWh: 1,391,405 / 3,600 = 386.50 GWh/year.",
     "ans": "Potential Energy per Cycle = 6,158.84 GJ; Average Electrical Power = 44.15 MW; Annual Generation = 386.50 GWh.",
     "exp": "Tidal barrage output scales quadratically with tidal range R. A 7.0-meter range across a 25 km2 basin delivers 386.5 GWh of completely predictable, zero-carbon baseload energy annually.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Misplacing signs, parentheses, or unit scaling while computing Theoretical potential energy per cycle (E_cycle) in GJ; Average electrical power generated (P_elec,avg) in MW; Annual electrical energy generated (E_annual) in GWh with E_cycle = 0.5 * rho * g * A * R^2; P_elec,avg = (eta * E_cycle...."
   },
   "num-res-biohydro-1": {
     "d": "M",
@@ -7523,7 +7523,7 @@ window.__DATA_NUMERICALS = {
     "calc": "P = 0.85 * 1000 kg/m3 * 9.81 m/s2 * 3.2 m3/s * 64.0 m / 1000 = 0.85 * 9.81 * 3.2 * 64.0 = 1,707.72 kW (~1.71 MW). | H^(5/4) = 64^(1.25) = (64^5)^(0.25) = (1,073,741,824)^0.25 = 181.019. | sqrt(P) = sqrt(1,707.72) = 41.325. N_s = (750 * 41.325) / 181.019 = 30,993.4 / 181.019 = 171.21 rpm. | Pelton turbines have N_s = 10 to 50. Francis turbines have N_s = 60 to 300. Kaplan turbines have N_s > 300. With N_s = 171.2 rpm and net head H = 64 m, a Francis reaction turbine is the optimal engineering choice.",
     "ans": "Electrical Power = 1,707.72 kW (1.71 MW); Specific Speed N_s = 171.2; Recommended Turbine = Medium-head Francis reaction turbine.",
     "exp": "Specific speed N_s dictates hydrodynamic blade geometry. At N_s = 171.2 under a 64m head, a Francis turbine achieves peak hydraulic efficiency (>92%) while maintaining a compact runner diameter.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases."
   },
   "num-res-fuelcell-1": {
     "d": "H",
@@ -7537,6 +7537,6 @@ window.__DATA_NUMERICALS = {
     "calc": "I = 0.80 A/cm2 * 350 cm2 = 280.0 A. | P_cell = 0.680 V * 280.0 A = 190.4 W. | N_cells = (120,000 W) / (190.4 W/cell) = 630.25 -> 631 cells in series. | eta_elec = (0.680 V) / (1.253 V) * 100% = 54.27%. | Total molar H2 consumption rate = N_cells * [I / (2 * F)] = 631 * [280.0 / (2 * 96,485)] = 631 * 0.001451 mol/s = 0.9156 mol/s of H2. Mass flow rate = 0.9156 mol/s * 0.002016 kg/mol = 0.001846 kg/s. Per hour: 0.001846 * 3600 = 6.645 kg/hour (~6.65 kg H2/hour).",
     "ans": "Cell Current = 280 A; Number of Cells = 631 cells; Efficiency = 54.27% (LHV); Hydrogen Consumption = 6.65 kg/hour.",
     "exp": "Faraday's Law couples electric charge transfer directly with chemical stoichiometry. Operating at 0.68V delivers a robust 54.3% thermal-to-electric efficiency, requiring only 6.65 kg of clean hydrogen per hour to deliver 120 kW of road power.",
-    "mistake": "Calculation or unit conversion error."
+    "mistake": "Inverting (V_old / V_new)² or forgetting to square the voltage base ratio when changing per-unit bases; also double-check converting kilo-units (k = 10³) consistently before plugging in."
   }
 };
