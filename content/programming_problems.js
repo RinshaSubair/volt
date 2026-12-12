@@ -9,14 +9,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Updated 8-bit unsigned integer port value",
     "constraints": "port is 8-bit unsigned (0-255); pin index is between 0 and 7 inclusive.",
     "example": "Input: port = 0x00 (00000000b), pin = 3\nAfter set_pin: 0x08 (00001000b)\nAfter toggle_pin(0x08, 3): 0x00\nAfter clear_pin(0xFF, 4): 0xEF (11101111b)",
-    "approach": "Use bitwise shift (1 << pin) to create an isolated mask. For setting bits, use bitwise OR. For clearing bits, bitwise AND with inverted mask ~(1 << pin). For toggling, bitwise XOR with mask.",
+    "approach": "Think of an 8-pin port like 8 light switches sitting side by side in a row. To touch ONLY one switch (say switch #3) without bumping the other 7, we build a tiny 'finger' called a bitmask: (1 << pin) pushes the number 1 left by 'pin' spots so only that single bit is 1 and all others are 0. Then: OR (|) turns that switch ON, AND with inverted mask (~mask) forces ONLY that switch OFF, and XOR (^) flips ONLY that switch!",
     "algo": "1. set_pin: return port | (1 << pin)\n2. clear_pin: return port & ~(1 << pin)\n3. toggle_pin: return port ^ (1 << pin)",
     "complexity": {
       "time": "O(1)",
       "space": "O(1)"
     },
     "solution": "#include <stdint.h>\n\nuint8_t gpio_set_pin(uint8_t port, uint8_t pin) {\n    return port | (uint8_t)(1U << pin);\n}\n\nuint8_t gpio_clear_pin(uint8_t port, uint8_t pin) {\n    return port & (uint8_t)(~(1U << pin));\n}\n\nuint8_t gpio_toggle_pin(uint8_t port, uint8_t pin) {\n    return port ^ (uint8_t)(1U << pin);\n}\n\nuint8_t gpio_read_pin(uint8_t port, uint8_t pin) {\n    return (port >> pin) & 1U;\n}",
-    "explanation": "Microcontroller control registers are hardware memory addresses mapped to peripheral drivers. Direct bitwise operations avoid read-modify-write race conditions and compile down to single-cycle atomic instructions on ARM Cortex-M."
+    "explanation": "Why this matters in real hardware: Every pin on a microcontroller talks to a real wire inside an 8-bit register. If you accidentally overwrite the whole byte, you might turn off an LED or motor running on another pin! Using bitmasks guarantees the other 7 pins never move.\n\nStep-by-Step Dry Run (port = 0x00 = 00000000b, pin = 3):\n1. Build the mask: (1 << 3) shifts 00000001 left 3 times -> 00001000b (0x08).\n2. Set pin 3 ON: 00000000 | 00001000 = 00001000b (0x08). Bit 3 becomes 1; other bits stay 0.\n3. Toggle pin 3: 00001000 ^ 00001000 = 00000000b (0x00). Since 1 ^ 1 = 0, bit 3 flips back OFF!\n4. Clear pin 4 on 0xFF (11111111b): mask is 00010000b, inverted ~(mask) is 11101111b. Doing 11111111 & 11101111 turns ONLY bit 4 into 0 -> 11101111b (0xEF)."
   },
   {
     "id": "prog-prob-c-2",
@@ -28,14 +28,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Array reversed in-place",
     "constraints": "1 <= n <= 10^5, -10^9 <= arr[i] <= 10^9",
     "example": "Input: arr = [10, 20, 30, 40, 50], n = 5\nOutput: [50, 40, 30, 20, 10]",
-    "approach": "Maintain two pointer variables: 'start' pointing to arr[0] and 'end' pointing to arr[n-1]. Swap the values pointed to by start and end, then increment start and decrement end until pointers meet.",
+    "approach": "Imagine 5 students standing in a line holding number cards: [10, 20, 30, 40, 50]. Put one finger ('start') on the first student and another finger ('end') on the last student. Ask those two students to swap cards, then move both fingers one step toward the middle. Stop as soon as the two fingers meet or pass each other!",
     "algo": "1. Initialize int *left = arr, *right = arr + n - 1\n2. While left < right:\n     temp = *left\n     *left = *right\n     *right = temp\n     left++; right--;",
     "complexity": {
       "time": "O(N)",
       "space": "O(1)"
     },
     "solution": "#include <stdio.h>\n\nvoid reverse_array(int *arr, int n) {\n    if (!arr || n <= 1) return;\n    int *left = arr;\n    int *right = arr + n - 1;\n    while (left < right) {\n        int temp = *left;\n        *left = *right;\n        *right = temp;\n        left++;\n        right--;\n    }\n}",
-    "explanation": "Operating directly on pointers eliminates array indexing calculation offsets and demonstrates raw memory manipulation. Traverses half the array in N/2 iterations."
+    "explanation": "Why this is smart: We swap elements directly inside the existing memory array using pointers, so we use ZERO extra memory (no second copy of the array!). And because two items swap on every step, we only loop half as many times (N/2 swaps).\n\nStep-by-Step Dry Run (arr = [10, 20, 30, 40, 50], n = 5):\n1. Start: 'start' points to index 0 (10), 'end' points to index 4 (50).\n2. Swap *start and *end -> [50, 20, 30, 40, 10]. Move start to index 1, end to index 3.\n3. Swap 20 and 40 -> [50, 40, 30, 20, 10]. Move start to index 2, end to index 2.\n4. Now start == end (both point to middle 30), so the loop stops! Result: [50, 40, 30, 20, 10]."
   },
   {
     "id": "prog-prob-c-3",
@@ -47,14 +47,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Transposed matrix of dimensions cols x rows",
     "constraints": "1 <= rows, cols <= 500",
     "example": "Input: rows=2, cols=3\n[[1, 2, 3], [4, 5, 6]]\nOutput: cols=3, rows=2\n[[1, 4], [2, 5], [3, 6]]",
-    "approach": "Allocate an array of pointers (int **) of size C, then allocate each row of size R. Loop through each (i, j) cell of source and assign transposed[j][i] = matrix[i][j]. Free each row pointer before freeing top-level pointer.",
+    "approach": "Picture a rectangular egg carton with 2 rows and 3 columns. Transposing it simply means tilting the carton sideways so rows turn into columns (3 rows by 2 columns), moving every egg from slot (row, col) into slot (col, row). In C dynamic memory, we ask malloc() for a list of row pointers first, then malloc() each row, copy matrix[i][j] to transposed[j][i], and finally free() every single row before freeing the outer pointer list.",
     "algo": "1. Allocate int **T = malloc(cols * sizeof(int*))\n2. For j from 0 to cols-1: T[j] = malloc(rows * sizeof(int))\n3. For i from 0 to rows-1:\n     For j from 0 to cols-1: T[j][i] = matrix[i][j]\n4. Return T",
     "complexity": {
       "time": "O(R * C)",
       "space": "O(R * C)"
     },
     "solution": "#include <stdlib.h>\n\nint** transpose_matrix(int** matrix, int rows, int cols) {\n    if (!matrix || rows <= 0 || cols <= 0) return NULL;\n    int **transposed = (int**)malloc(cols * sizeof(int*));\n    if (!transposed) return NULL;\n    for (int j = 0; j < cols; j++) {\n        transposed[j] = (int*)malloc(rows * sizeof(int));\n        if (!transposed[j]) {\n            for (int k = 0; k < j; k++) free(transposed[k]);\n            free(transposed);\n            return NULL;\n        }\n    }\n    for (int i = 0; i < rows; i++) {\n        for (int j = 0; j < cols; j++) {\n            transposed[j][i] = matrix[i][j];\n        }\n    }\n    return transposed;\n}\n\nvoid free_matrix(int** matrix, int rows) {\n    if (!matrix) return;\n    for (int i = 0; i < rows; i++) {\n        free(matrix[i]);\n    }\n    free(matrix);\n}",
-    "explanation": "Demonstrates multi-level pointer allocation in C heap, defensive error checking on allocation failure, and rigorous cleanup to eliminate memory leaks."
+    "explanation": "Key rule in C memory management: Whatever you borrow from the heap with malloc(), you MUST return with free() — in the exact reverse order (inner rows first, outer array second), otherwise you leak memory or crash!\n\nStep-by-Step Dry Run (2x3 matrix [[1, 2, 3], [4, 5, 6]]):\n1. Allocate 3 rows (for C = 3) of length 2 (for R = 2).\n2. i=0: transposed[0][0]=1, transposed[1][0]=2, transposed[2][0]=3.\n3. i=1: transposed[0][1]=4, transposed[1][1]=5, transposed[2][1]=6.\n4. Result 3x2 grid: [[1, 4], [2, 5], [3, 6]]. Then free() rows 0..2 and free() the outer pointers cleanly."
   },
   {
     "id": "prog-prob-c-4",
@@ -66,14 +66,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Array of token string pointers and token count",
     "constraints": "String length <= 1000 characters, ASCII delimiters.",
     "example": "Input: str = 'VOLT:EEE:PLATFORM:2026', delim = ':'\nTokens: ['VOLT', 'EEE', 'PLATFORM', '2026'] (count = 4)",
-    "approach": "Scan the string sequentially. When the delimiter is found, replace it with '\\0' null character. Store the pointer to the start of each non-empty substring in an array of char pointers.",
+    "approach": "Think of cutting a paper ribbon marked 'VOLT:EEE:PLATFORM:2026' everywhere you see a ':'. In C, strings end wherever a special invisible stop sign '\\0' (null byte) appears! So instead of copying words into brand-new arrays, walk left to right: whenever you hit ':', punch a '\\0' right over it and write down the starting address of the next word!",
     "algo": "1. Initialize count = 0, in_token = 0\n2. For each char in str:\n     If char == delim: replace with '\\0', in_token = 0\n     Else if in_token == 0: record ptr, count++, in_token = 1\n3. Return token array",
     "complexity": {
       "time": "O(N)",
       "space": "O(N) for pointer array"
     },
     "solution": "#include <stdio.h>\n#include <string.h>\n\nint tokenize_inplace(char *str, char delim, char *tokens[], int max_tokens) {\n    if (!str) return 0;\n    int count = 0;\n    int in_token = 0;\n    for (int i = 0; str[i] != '\\0' && count < max_tokens; i++) {\n        if (str[i] == delim) {\n            str[i] = '\\0';\n            in_token = 0;\n        } else {\n            if (!in_token) {\n                tokens[count++] = &str[i];\n                in_token = 1;\n            }\n        }\n    }\n    return count;\n}",
-    "explanation": "In-place string parsing by placing null bytes ('\\0') is the cornerstone of high-performance C networking and protocol packet decoders, achieving zero-copy string segmentation."
+    "explanation": "Why C network routers love this trick: Placing '\\0' directly inside the original buffer splits a giant packet into clean strings with ZERO extra memory copies ('zero-copy parsing').\n\nStep-by-Step Dry Run (str = 'VOLT:EEE:PLATFORM:2026', delim = ':'):\n1. Save token[0] = address of 'V' (start of 'VOLT'). Walk until index 4 (':'). Overwrite ':' with '\\0'. Next word starts at 'E'.\n2. Save token[1] = address of 'E' ('EEE'). Overwrite next ':' with '\\0'. Next word starts at 'P'.\n3. Save token[2] = address of 'P' ('PLATFORM'). Overwrite next ':' with '\\0'.\n4. Save token[3] = address of '2' ('2026') until original string end '\\0'. Total tokens = 4."
   },
   {
     "id": "prog-prob-c-5",
@@ -85,14 +85,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Reversed linked list head pointer",
     "constraints": "Number of nodes between 0 and 10^4; node values between -10^5 and 10^5.",
     "example": "Input: 1 -> 2 -> 3 -> 4 -> NULL\nOutput: 4 -> 3 -> 2 -> 1 -> NULL",
-    "approach": "Use three pointers (prev = NULL, curr = head, next = NULL). In a single traversal, store curr->next, redirect curr->next to prev, advance prev to curr, and advance curr to next.",
+    "approach": "Imagine 4 train cars holding hands in one direction: 1 -> 2 -> 3 -> 4 -> NULL. To make the whole train face backward without losing track of the cars ahead, use 3 hands (pointers): 'prev' holds the car behind you (starts NULL), 'curr' holds the car you are flipping, and 'next' grabs the next car BEFORE you let go of curr->next!",
     "algo": "1. prev = NULL, curr = head\n2. While curr != NULL:\n     next = curr->next\n     curr->next = prev\n     prev = curr\n     curr = next\n3. Return prev (new head)",
     "complexity": {
       "time": "O(N)",
       "space": "O(1)"
     },
     "solution": "#include <stdlib.h>\n\ntypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\n\nNode* insert_head(Node *head, int val) {\n    Node *new_node = (Node*)malloc(sizeof(Node));\n    if (!new_node) return head;\n    new_node->data = val;\n    new_node->next = head;\n    return new_node;\n}\n\nNode* reverse_list(Node *head) {\n    Node *prev = NULL;\n    Node *curr = head;\n    while (curr != NULL) {\n        Node *next = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}\n\nvoid free_list(Node *head) {\n    while (head != NULL) {\n        Node *temp = head;\n        head = head->next;\n        free(temp);\n    }\n}",
-    "explanation": "Iterative 3-pointer list reversal modifies links in-place in O(N) time and O(1) space, avoiding call stack consumption of recursive implementations."
+    "explanation": "Why we need 'next': The instant you point curr->next backward to 'prev', the link to the rest of the train disappears unless 'next' already saved its address!\n\nStep-by-Step Dry Run (1 -> 2 -> 3 -> 4 -> NULL):\n1. Initially: prev = NULL, curr = 1.\n2. Step 1: save next = 2; set 1->next = NULL; move prev = 1, curr = 2. (List so far: 1->NULL)\n3. Step 2: save next = 3; set 2->next = 1; move prev = 2, curr = 3. (2->1->NULL)\n4. Step 3: save next = 4; set 3->next = 2; move prev = 3, curr = 4.\n5. Step 4: save next = NULL; set 4->next = 3; move prev = 4, curr = NULL. Stop! New head is prev (4 -> 3 -> 2 -> 1 -> NULL)."
   },
   {
     "id": "prog-prob-cpp-1",
@@ -104,14 +104,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "std::vector<int> containing the two indices [i, j]",
     "constraints": "2 <= nums.size() <= 10^5, -10^9 <= nums[i] <= 10^9, -10^9 <= target <= 10^9",
     "example": "Input: nums = [2, 7, 11, 15], target = 9\nOutput: [0, 1] (because nums[0] + nums[1] = 2 + 7 = 9)",
-    "approach": "Use a hash map (std::unordered_map) storing each visited number mapped to its index. For each number x, check if complement (target - x) exists in the map.",
+    "approach": "Suppose you need two bills in your wallet that add up to 9 rupees, and you inspect bills one by one. Instead of comparing every pair of bills twice, keep a quick notebook (hash map) of every bill you already saw and which pocket it sits in. When you pick up a 7-rupee bill, ask your notebook in one instant glance: 'Have I already seen 9 - 7 = 2?' Yes — pocket 0!",
     "algo": "1. Initialize unordered_map<int, int> seen\n2. For i from 0 to n-1:\n     diff = target - nums[i]\n     If seen.count(diff): return {seen[diff], i}\n     seen[nums[i]] = i\n3. Return empty vector",
     "complexity": {
       "time": "O(N) average",
       "space": "O(N)"
     },
     "solution": "#include <vector>\n#include <unordered_map>\n\nstd::vector<int> twoSum(const std::vector<int>& nums, int target) {\n    std::unordered_map<int, int> seen;\n    for (int i = 0; i < (int)nums.size(); ++i) {\n        int complement = target - nums[i];\n        auto it = seen.find(complement);\n        if (it != seen.end()) {\n            return {it->second, i};\n        }\n        seen[nums[i]] = i;\n    }\n    return {};\n}",
-    "explanation": "std::unordered_map uses hash buckets to provide average O(1) lookups, bringing brute-force O(N^2) search down to a single O(N) pass."
+    "explanation": "Why std::unordered_map beats nested loops: A naive double loop checks all pairs in O(N^2) time. A hash map looks up any missing partner (target - x) in constant O(1) average time, finishing the whole array in one fast O(N) pass.\n\nStep-by-Step Dry Run (nums = [2, 7, 11, 15], target = 9):\n1. i = 0, x = 2: needed = 9 - 2 = 7. Is 7 in map? No. Save map[2] = 0.\n2. i = 1, x = 7: needed = 9 - 7 = 2. Is 2 in map? YES, at index 0! Return [0, 1] immediately."
   },
   {
     "id": "prog-prob-cpp-2",
@@ -123,14 +123,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "bool: true if string is balanced and valid, false otherwise",
     "constraints": "1 <= s.length() <= 10^4, s consists of parentheses characters only.",
     "example": "Input: s = '()[]{}' -> Output: true\nInput: s = '(]' -> Output: false\nInput: s = '([)]' -> Output: false",
-    "approach": "Use a stack to track opening brackets. When a closing bracket is encountered, verify the top of the stack matches the expected opening counterpart and pop it. If mismatch or empty, return false.",
+    "approach": "Picture stacking dinner plates on a kitchen counter: you can only remove the plate on TOP (Last-In, First-Out — a Stack!). Whenever you see an opening bracket '(', '[', or '{', put it on top of the stack. Whenever you see a closing bracket ')', ']', or '}', check if the top plate is its matching opener — if it matches, take it off; if not (or if the stack is empty), the brackets are broken!",
     "algo": "1. stack<char> st\n2. For each char c in s:\n     If c is '(', '{', '[': st.push(c)\n     Else:\n       If st is empty: return false\n       If c matches st.top(): st.pop()\n       Else: return false\n3. Return st.empty()",
     "complexity": {
       "time": "O(N)",
       "space": "O(N)"
     },
     "solution": "#include <string>\n#include <stack>\n\nbool isValidParentheses(const std::string& s) {\n    std::stack<char> st;\n    for (char c : s) {\n        if (c == '(' || c == '{' || c == '[') {\n            st.push(c);\n        } else {\n            if (st.empty()) return false;\n            char top = st.top();\n            if ((c == ')' && top == '(') ||\n                (c == '}' && top == '{') ||\n                (c == ']' && top == '[')) {\n                st.pop();\n            } else {\n                return false;\n            }\n        }\n    }\n    return st.empty();\n}",
-    "explanation": "Nested hierarchical structures are canonical applications of LIFO stacks, ensuring the most recently opened bracket is closed first."
+    "explanation": "Why a stack works perfectly for nested brackets: The LAST bracket you opened MUST be the FIRST bracket you close.\n\nStep-by-Step Dry Run:\n1. s = '()[]{}': push '(', see ')' matches '(' -> pop; push '[', see ']' matches '[' -> pop; push '{', see '}' matches '{' -> pop. Stack empty -> true!\n2. s = '([)]': push '(', push '['. Next char is ')' — top of stack is '[', which does NOT match ')' -> immediately return false!"
   },
   {
     "id": "prog-prob-cpp-3",
@@ -142,14 +142,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "nums1 sorted in-place",
     "constraints": "nums1.size() == m + n, nums2.size() == n, 0 <= m, n <= 1000",
     "example": "Input: nums1 = [1, 2, 3, 0, 0, 0], m = 3, nums2 = [2, 5, 6], n = 3\nOutput: nums1 = [1, 2, 2, 3, 5, 6]",
-    "approach": "Fill nums1 from the back (index m + n - 1) by comparing the largest remaining elements of nums1 (at index m - 1) and nums2 (at index n - 1). This avoids overwriting unread elements in nums1.",
+    "approach": "Look at nums1 = [1, 2, 3, 0, 0, 0]: the empty parking spots (0s) are all sitting safely at the BACK! If we started filling from the front (index 0), we would crush numbers 2 and 3 before reading them. Instead, fill from the BACK (right to left) by picking whichever remaining tail element is LARGER between nums1 and nums2!",
     "algo": "1. p1 = m - 1, p2 = n - 1, p = m + n - 1\n2. While p1 >= 0 and p2 >= 0:\n     If nums1[p1] > nums2[p2]: nums1[p--] = nums1[p1--]\n     Else: nums1[p--] = nums2[p2--]\n3. While p2 >= 0: nums1[p--] = nums2[p2--]",
     "complexity": {
       "time": "O(m + n)",
       "space": "O(1)"
     },
     "solution": "#include <vector>\n\nvoid mergeSortedArrays(std::vector<int>& nums1, int m, const std::vector<int>& nums2, int n) {\n    int p1 = m - 1;\n    int p2 = n - 1;\n    int p = m + n - 1;\n    while (p1 >= 0 && p2 >= 0) {\n        if (nums1[p1] > nums2[p2]) {\n            nums1[p--] = nums1[p1--];\n        } else {\n            nums1[p--] = nums2[p2--];\n        }\n    }\n    while (p2 >= 0) {\n        nums1[p--] = nums2[p2--];\n    }\n}",
-    "explanation": "Backward three-pointer traversal merges in O(m+n) time while guaranteeing zero memory overwrites and O(1) auxiliary storage."
+    "explanation": "Why walking backward solves everything in O(1) extra space: The empty slots at the end of nums1 never run out before we read the original elements.\n\nStep-by-Step Dry Run (nums1 = [1, 2, 3, 0, 0, 0], m = 3; nums2 = [2, 5, 6], n = 3):\n1. Compare 3 vs 6 -> write 6 at index 5. ([1, 2, 3, 0, 0, 6])\n2. Compare 3 vs 5 -> write 5 at index 4. ([1, 2, 3, 0, 5, 6])\n3. Compare 3 vs 2 -> write 3 at index 3. ([1, 2, 3, 3, 5, 6])\n4. Compare 2 vs 2 -> write 2 at index 2. ([1, 2, 2, 3, 5, 6]). nums2 is done! Result: [1, 2, 2, 3, 5, 6]."
   },
   {
     "id": "prog-prob-cpp-4",
@@ -161,14 +161,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Sum, product, and formatted stream output",
     "constraints": "-10^6 <= real, imag <= 10^6",
     "example": "c1 = (3 + 4j), c2 = (1 + 2j)\nSum: (4 + 6j)\nProduct: (3*1 - 4*2) + (3*2 + 4*1)j = -5 + 10j",
-    "approach": "Create a class with private double real_ and imag_ fields. Provide const-correct overloaded operator+ and operator* returning new Complex instances. Implement friend std::ostream& operator<< for stream formatting.",
+    "approach": "In AC circuits, impedance Z = R + jX acts just like a 2-part number (real part + imaginary j part). Writing add(c1, c2) looks clunky compared to simply typing c1 + c2 or c1 * c2! C++ lets us teach the '+' and '*' symbols how to work on our Complex class using operator overloading, keeping real_ and imag_ safely private inside the class.",
     "algo": "1. Complex operator+(const Complex& o) const: return Complex(real_ + o.real_, imag_ + o.imag_)\n2. Complex operator*(const Complex& o) const: return Complex(real_*o.real_ - imag_*o.imag_, real_*o.imag_ + imag_*o.real_)",
     "complexity": {
       "time": "O(1)",
       "space": "O(1)"
     },
     "solution": "#include <iostream>\n\nclass Complex {\nprivate:\n    double real_;\n    double imag_;\npublic:\n    Complex(double r = 0.0, double i = 0.0) : real_(r), imag_(i) {}\n\n    double real() const { return real_; }\n    double imag() const { return imag_; }\n\n    Complex operator+(const Complex& other) const {\n        return Complex(real_ + other.real_, imag_ + other.imag_);\n    }\n\n    Complex operator*(const Complex& other) const {\n        double r = real_ * other.real_ - imag_ * other.imag_;\n        double i = real_ * other.imag_ + imag_ * other.real_;\n        return Complex(r, i);\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const Complex& c) {\n        os << c.real_ << (c.imag_ >= 0 ? \" + \" : \" - \") << (c.imag_ >= 0 ? c.imag_ : -c.imag_) << \"j\";\n        return os;\n    }\n};",
-    "explanation": "Illustrates idiomatic C++ encapsulation, const correctness, operator overloading, and friend stream operators vital for scientific and electrical computing."
+    "explanation": "Remember the simple math rules implemented inside operator+ and operator*:\n- Addition: add real parts together and imaginary parts together.\n- Multiplication: (a + bj)(c + dj) = (ac - bd) + (ad + bc)j because j*j = -1!\n\nStep-by-Step Dry Run (c1 = 3 + 4j, c2 = 1 + 2j):\n1. c1 + c2: real = 3 + 1 = 4, imag = 4 + 2 = 6 -> 4 + 6j.\n2. c1 * c2: real = 3*1 - 4*2 = 3 - 8 = -5; imag = 3*2 + 4*1 = 6 + 4 = 10 -> -5 + 10j.\n3. Marking parameters as const references (const Complex&) avoids slow copies and stops accidental edits."
   },
   {
     "id": "prog-prob-cpp-5",
@@ -180,14 +180,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "int: maximum contiguous subarray sum",
     "constraints": "1 <= nums.size() <= 10^5, -10^4 <= nums[i] <= 10^4",
     "example": "Input: nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\nOutput: 6 (subarray [4, -1, 2, 1] has the largest sum = 6)",
-    "approach": "Kadane's dynamic programming observation: at each index i, the maximum sum ending at i is max(nums[i], max_ending_here + nums[i]). If previous sum is negative, reset to current element.",
+    "approach": "Imagine walking down a street picking up positive coins and occasionally dropping money on negative steps. Keep a pocket counter 'currentSum'. Whenever your running bag drops below zero (debt!), throw that negative bag away and start fresh from 0 at the next house — because carrying negative baggage from the past only pulls your future sum down!",
     "algo": "1. max_so_far = nums[0], curr_max = nums[0]\n2. For i from 1 to nums.size()-1:\n     curr_max = max(nums[i], curr_max + nums[i])\n     max_so_far = max(max_so_far, curr_max)\n3. Return max_so_far",
     "complexity": {
       "time": "O(N)",
       "space": "O(1)"
     },
     "solution": "#include <vector>\n#include <algorithm>\n\nint maxSubArray(const std::vector<int>& nums) {\n    if (nums.empty()) return 0;\n    int max_so_far = nums[0];\n    int curr_max = nums[0];\n    for (size_t i = 1; i < nums.size(); ++i) {\n        curr_max = std::max(nums[i], curr_max + nums[i]);\n        max_so_far = std::max(max_so_far, curr_max);\n    }\n    return max_so_far;\n}",
-    "explanation": "Kadane's algorithm computes the global maximum in linear O(N) time with constant O(1) space, avoiding the brute-force O(N^2) quadratic search."
+    "explanation": "That simple 'drop negative baggage' trick is Kadane's Algorithm! It finds the best slice in ONE pass (O(N) time, O(1) space) instead of testing all subarrays.\n\nStep-by-Step Dry Run (nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]):\n1. -2 -> cur=-2, best=-2 (reset cur=0). Next 1 -> cur=1, best=1. Next -3 -> cur=-2 (reset cur=0).\n2. Next 4 -> cur=4, best=4. Next -1 -> cur=3, best=4 (keep it, 3 > 0!).\n3. Next 2 -> cur=5, best=5. Next 1 -> cur=6, best=6! ([4, -1, 2, 1] gives 6).\n4. Next -5 -> cur=1, next 4 -> cur=5. Highest 'best' seen stays 6!"
   },
   {
     "id": "prog-prob-py-1",
@@ -199,14 +199,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "list[list[str]]: grouped anagram collections",
     "constraints": "1 <= len(strs) <= 10^4, 0 <= len(strs[i]) <= 100, strings consist of lowercase English letters.",
     "example": "Input: strs = ['eat', 'tea', 'tan', 'ate', 'nat', 'bat']\nOutput: [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]",
-    "approach": "Use a collections.defaultdict(list) where the key is the sorted string (or a 26-tuple character count) and value is the list of matching words.",
+    "approach": "Words like 'eat', 'tea', and 'ate' are made from the exact same LEGO letters — just shuffled! If you sort any word alphabetically ('eat' -> 'aet', 'tea' -> 'aet', 'ate' -> 'aet'), every anagram turns into the EXACT same tag. Use that sorted word as a locker key in a Python dictionary (defaultdict(list)), and drop every word straight into its matching locker!",
     "algo": "1. groups = defaultdict(list)\n2. For word in strs:\n     key = ''.join(sorted(word))\n     groups[key].append(word)\n3. Return list(groups.values())",
     "complexity": {
       "time": "O(N * K log K) where K is max string length",
       "space": "O(N * K)"
     },
     "solution": "from collections import defaultdict\n\ndef group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for word in strs:\n        key = ''.join(sorted(word))\n        groups[key].append(word)\n    return list(groups.values())",
-    "explanation": "Sorting each word yields a canonical key shared by all its anagrams. Appending words to hash table buckets groups all permutations in a single pass."
+    "explanation": "Why this runs so cleanly: A dictionary groups words in one pass without comparing every word against every other word.\n\nStep-by-Step Dry Run (strs = ['eat', 'tea', 'tan', 'ate', 'nat', 'bat']):\n1. 'eat' -> sorted 'aet' -> groups['aet'] = ['eat'].\n2. 'tea' -> sorted 'aet' -> groups['aet'] = ['eat', 'tea'].\n3. 'tan' -> sorted 'ant' -> groups['ant'] = ['tan'].\n4. 'ate' -> 'aet' -> ['eat', 'tea', 'ate']; 'nat' -> 'ant' -> ['tan', 'nat']; 'bat' -> 'abt' -> ['bat'].\n5. Return list(groups.values()) -> [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]."
   },
   {
     "id": "prog-prob-py-2",
@@ -218,14 +218,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "int: length of longest unique character substring",
     "constraints": "0 <= len(s) <= 5 * 10^4, s consists of English letters, digits, symbols and spaces.",
     "example": "Input: s = 'abcabcbb' -> Output: 3 ('abc')\nInput: s = 'bbbbb' -> Output: 1 ('b')\nInput: s = 'pwwkew' -> Output: 3 ('wke')",
-    "approach": "Maintain a sliding window [left, right] and a dictionary 'last_seen' mapping characters to their most recent index. When a duplicate is seen within the window, advance left pointer to last_seen[char] + 1.",
+    "approach": "Imagine looking through a stretchy two-finger window [left, right] along a string of letters. Slide the right finger forward step by step, writing down the last spot where each letter appeared. If the new letter at 'right' is ALREADY inside your window, jump your 'left' finger straight past that earlier duplicate so your window stays 100% duplicate-free!",
     "algo": "1. left = 0, max_len = 0, last_seen = {}\n2. For right, char in enumerate(s):\n     If char in last_seen and last_seen[char] >= left:\n       left = last_seen[char] + 1\n     last_seen[char] = right\n     max_len = max(max_len, right - left + 1)\n3. Return max_len",
     "complexity": {
       "time": "O(N)",
       "space": "O(min(N, M)) where M is alphabet size"
     },
     "solution": "def length_of_longest_substring(s: str) -> int:\n    last_seen = {}\n    left = 0\n    max_len = 0\n    for right, char in enumerate(s):\n        if char in last_seen and last_seen[char] >= left:\n            left = last_seen[char] + 1\n        last_seen[char] = right\n        max_len = max(max_len, right - left + 1)\n    return max_len",
-    "explanation": "Sliding window with last-seen dictionary jump avoids nested loops, scanning the string once in linear O(N) time."
+    "explanation": "Why the sliding window runs in O(N) linear time: Neither 'left' nor 'right' ever moves backward, so each character is processed cleanly in a single pass.\n\nStep-by-Step Dry Run (s = 'pwwkew'):\n1. r=0 ('p'): window 'p', len=1, max=1.\n2. r=1 ('w'): window 'pw', len=2, max=2.\n3. r=2 ('w'): repeat! Jump left to 1 + 1 = 2. Window 'w', len=1.\n4. r=3..5 ('k','e','w'): window grows 'wk' -> 'wke' -> (jump left? No, earlier 'w' was at 2, wait: at r=5 'w' repeats index 2! Jump left to 3 -> 'kew', len=3). Max length = 3!"
   },
   {
     "id": "prog-prob-py-3",
@@ -237,14 +237,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Inverted root: TreeNode | None",
     "constraints": "Number of nodes between 0 and 1000; node values between -100 and 100.",
     "example": "Input: [4, 2, 7, 1, 3, 6, 9]\nOutput: [4, 7, 2, 9, 6, 3, 1]",
-    "approach": "Recursively swap the left and right child pointers of each node in the tree until leaf nodes (base case: None) are reached.",
+    "approach": "Picture looking at a family tree inside a bathroom mirror: the whole tree flips left-to-right! At any parent node, simply swap its left child and right child, then tell the left child and right child to do the exact same swap on their own subtrees. When you reach an empty leaf (None), just stop and return!",
     "algo": "1. If root is None: return None\n2. Swap root.left and root.right\n3. invert_tree(root.left)\n4. invert_tree(root.right)\n5. Return root",
     "complexity": {
       "time": "O(N)",
       "space": "O(H) where H is tree height"
     },
     "solution": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef invert_tree(root: TreeNode | None) -> TreeNode | None:\n    if root is None:\n        return None\n    root.left, root.right = root.right, root.left\n    invert_tree(root.left)\n    invert_tree(root.right)\n    return root",
-    "explanation": "Classic placement recursion problem: swapping children at each node top-down mirrors the entire binary tree across its vertical axis."
+    "explanation": "Why recursion fits binary trees like a glove: Every subtree is just a smaller binary tree! Flipping one node and repeating for its two children flips the entire tree cleanly.\n\nStep-by-Step Dry Run ([4, 2, 7, 1, 3, 6, 9]):\n1. At root 4: swap children 2 and 7 -> left becomes 7, right becomes 2.\n2. Recurse into left subtree (7): swap its children 6 and 9 -> left becomes 9, right becomes 6.\n3. Recurse into right subtree (2): swap its children 1 and 3 -> left becomes 3, right becomes 1.\n4. Level-order result: [4, 7, 2, 9, 6, 3, 1]."
   },
   {
     "id": "prog-prob-py-4",
@@ -256,14 +256,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "generator yielding flattened scalar integers",
     "constraints": "Nesting depth up to 100 levels; total integers <= 10^5.",
     "example": "Input: [1, [2, [3, 4], 5], [[6]], 7]\nOutput: [1, 2, 3, 4, 5, 6, 7]",
-    "approach": "Iterate through items; if an item is an instance of list (or Iterable, excluding strings), recursively yield from flatten(item). Otherwise, yield the scalar item.",
+    "approach": "Imagine opening Russian nesting dolls stacked inside boxes inside boxes: whenever you open a box and see a plain number, hand it over immediately ('yield item'). Whenever you see another nested box (a list), pause and hand over each doll inside that inner box using 'yield from flatten(item)'!",
     "algo": "1. For item in nested:\n     If isinstance(item, list):\n       yield from flatten(item)\n     Else:\n       yield item",
     "complexity": {
       "time": "O(N) total scalar elements",
       "space": "O(D) call stack depth"
     },
     "solution": "from collections.abc import Iterable\n\ndef flatten_generator(nested):\n    for item in nested:\n        if isinstance(item, Iterable) and not isinstance(item, (str, bytes)):\n            yield from flatten_generator(item)\n        else:\n            yield item\n\ndef flatten(nested) -> list:\n    return list(flatten_generator(nested))",
-    "explanation": "The 'yield from' construct delegates sub-generator iteration cleanly without building intermediate lists, achieving memory-efficient streaming."
+    "explanation": "Why 'yield' (a Python generator) is awesome for huge data: Instead of building a giant new list in RAM all at once, it streams numbers one by one on demand.\n\nStep-by-Step Dry Run ([1, [2, [3, 4], 5], [[6]], 7]):\n1. See 1 (int) -> yield 1.\n2. See [2, [3, 4], 5] (list) -> enter sub-generator: yield 2, enter [3, 4] -> yield 3, yield 4, return -> yield 5.\n3. See [[6]] -> enter outer list -> enter [6] -> yield 6.\n4. See 7 (int) -> yield 7. Stream outputs: 1, 2, 3, 4, 5, 6, 7!"
   },
   {
     "id": "prog-prob-py-5",
@@ -275,14 +275,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "list[int] containing top k frequent elements",
     "constraints": "1 <= nums.length <= 10^5, k is in range [1, number of unique elements], time complexity must be better than O(N log N).",
     "example": "Input: nums = [1, 1, 1, 2, 2, 3], k = 2\nOutput: [1, 2]",
-    "approach": "Count frequencies using collections.Counter. Maintain a min-heap of size k storing (freq, num). If heap exceeds size k, pop the lowest frequency. Alternatively, use heapq.nlargest.",
+    "approach": "Suppose you want the top 2 bestselling snacks in a store of 10,000 items. First, make a tally sheet counting how many times each snack sold (collections.Counter). Then keep a tiny VIP leaderboard (min-heap) of ONLY size k = 2: whenever someone beats the bottom score on the 2-slot leaderboard, kick out the lowest one and add the winner!",
     "algo": "1. count = Counter(nums)\n2. Return [num for num, _ in count.most_common(k)] (or using min-heap in O(N log k))",
     "complexity": {
       "time": "O(N log k)",
       "space": "O(N)"
     },
     "solution": "from collections import Counter\nimport heapq\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    count = Counter(nums)\n    # Min-heap of size k: stores (frequency, number)\n    return heapq.nlargest(k, count.keys(), key=count.get)",
-    "explanation": "Heapq.nlargest operates on top k elements in O(N log k) time, which significantly outperforms O(N log N) full sorting when k << N."
+    "explanation": "Why a heap of size k beats sorting everything: Sorting all N items costs O(N log N), while maintaining a tiny size-k heap costs only O(N log k) — much faster when k is small.\n\nStep-by-Step Dry Run (nums = [1, 1, 1, 2, 2, 3], k = 2):\n1. Tally frequencies with Counter: {1: 3, 2: 2, 3: 1}.\n2. Push (3, 1) -> heap [(3,1)]. Push (2, 2) -> heap [(2,2), (3,1)].\n3. Next is (1, 3): size would exceed k=2, and freq 1 < smallest in heap (2), so it is dropped! Top 2 keys: [1, 2]."
   },
   {
     "id": "prog-prob-java-1",
@@ -294,14 +294,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "ListNode newHead",
     "constraints": "Number of nodes in the list is in range [0, 5000]; -5000 <= Node.val <= 5000.",
     "example": "Input: head = [1, 2, 3, 4, 5]\nOutput: [5, 4, 3, 2, 1]",
-    "approach": "Maintain prev (null), curr (head), and next pointers. Advance through the list reversing curr.next to point to prev at each step.",
+    "approach": "Think of 5 friends standing in a conga line with hands on the next person's shoulders: 1 -> 2 -> 3 -> 4 -> 5 -> null. To make everyone turn around in-place without anyone getting lost, track 3 references: 'prev' (behind you), 'curr' (you), and 'next' (remembering who was ahead before you turn!).",
     "algo": "1. prev = null, curr = head\n2. While curr != null:\n     next = curr.next\n     curr.next = prev\n     prev = curr\n     curr = next\n3. Return prev",
     "complexity": {
       "time": "O(N)",
       "space": "O(1)"
     },
     "solution": "public class ReverseList {\n    public static class ListNode {\n        int val;\n        ListNode next;\n        ListNode(int val) { this.val = val; }\n    }\n\n    public ListNode reverseList(ListNode head) {\n        ListNode prev = null;\n        ListNode curr = head;\n        while (curr != null) {\n            ListNode next = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = next;\n        }\n        return prev;\n    }\n}",
-    "explanation": "Iterative 3-pointer manipulation updates references sequentially in O(N) time without allocating extra node objects."
+    "explanation": "No new ListNode objects are created! Simply redirecting each node's .next pointer backward reverses the whole chain in one O(N) walk using O(1) extra memory.\n\nStep-by-Step Dry Run (1 -> 2 -> 3 -> 4 -> 5 -> null):\n1. Start: prev = null, curr = 1.\n2. Flip 1: next=2, 1.next=null, prev=1, curr=2.\n3. Flip 2..5 one by one until curr hits null. At the end, prev sits on node 5 -> 5 -> 4 -> 3 -> 2 -> 1 -> null!"
   },
   {
     "id": "prog-prob-java-2",
@@ -313,14 +313,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "int maxProfit",
     "constraints": "1 <= prices.length <= 10^5, 0 <= prices[i] <= 10^4",
     "example": "Input: prices = [7, 1, 5, 3, 6, 4]\nOutput: 5 (Buy on day 2 at price 1, sell on day 5 at price 6, profit = 6 - 1 = 5)",
-    "approach": "Keep track of minPrice seen so far and maxProfit. For each day's price, update minPrice = min(minPrice, price) and maxProfit = max(maxProfit, price - minPrice).",
+    "approach": "Imagine reading daily gold prices in a newspaper where you are NOT allowed to travel back in time: you must buy FIRST on an earlier day and sell LATER on a future day! As you walk day by day, simply remember the cheapest price seen SO FAR ('minPrice'), and check: 'If I sold today, how much profit would I make?'",
     "algo": "1. minPrice = Integer.MAX_VALUE, maxProfit = 0\n2. For each p in prices:\n     If p < minPrice: minPrice = p\n     Else if p - minPrice > maxProfit: maxProfit = p - minPrice\n3. Return maxProfit",
     "complexity": {
       "time": "O(N)",
       "space": "O(1)"
     },
     "solution": "public class StockProfit {\n    public int maxProfit(int[] prices) {\n        if (prices == null || prices.length == 0) return 0;\n        int minPrice = Integer.MAX_VALUE;\n        int maxProfit = 0;\n        for (int price : prices) {\n            if (price < minPrice) {\n                minPrice = price;\n            } else if (price - minPrice > maxProfit) {\n                maxProfit = price - minPrice;\n            }\n        }\n        return maxProfit;\n    }\n}",
-    "explanation": "Greedy one-pass tracking finds the optimal buy-sell differential in O(N) time with constant O(1) memory."
+    "explanation": "Why one single loop is enough: You never need to check selling before buying! Updating minPrice first (or checking price - minPrice against best maxProfit) guarantees optimal O(N) time and O(1) space.\n\nStep-by-Step Dry Run (prices = [7, 1, 5, 3, 6, 4]):\n1. Day 0 (7): min=7, maxProfit=0.\n2. Day 1 (1): min=1, profit=0.\n3. Day 2 (5): min=1, profit=5-1=4 -> maxProfit=4.\n4. Day 3 (3): min=1, profit=3-1=2 -> maxProfit stays 4.\n5. Day 4 (6): min=1, profit=6-1=5 -> maxProfit=5! Day 5 (4): stays 5. Output: 5."
   },
   {
     "id": "prog-prob-java-3",
@@ -332,14 +332,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "List<List<Integer>>: values grouped by tree depth",
     "constraints": "Number of nodes is in range [0, 2000]; -1000 <= Node.val <= 1000.",
     "example": "Input: root = [3, 9, 20, null, null, 15, 7]\nOutput: [[3], [9, 20], [15, 7]]",
-    "approach": "Use a java.util.Queue<TreeNode> to perform Breadth-First Search (BFS). At each level, record queue.size() to process all nodes of the current tier into a sub-list before advancing.",
+    "approach": "Think of visiting a school floor by floor using a waiting line (Queue). Start by putting the Root principal in line. Before serving a floor, check how many people are ALREADY waiting in line (int size = queue.size()) — serve ONLY those exact 'size' people into this floor's list, while putting their children at the back of the line for the NEXT floor!",
     "algo": "1. If root == null return empty list\n2. Queue<TreeNode> q = new LinkedList<>(); q.offer(root)\n3. While !q.isEmpty():\n     int size = q.size(); List<Integer> level = new ArrayList<>()\n     For i=0 to size-1:\n       node = q.poll(); level.add(node.val)\n       if node.left != null: q.offer(node.left)\n       if node.right != null: q.offer(node.right)\n     res.add(level)\n4. Return res",
     "complexity": {
       "time": "O(N)",
       "space": "O(N)"
     },
     "solution": "import java.util.*;\n\npublic class LevelOrderTraversal {\n    public static class TreeNode {\n        int val;\n        TreeNode left, right;\n        TreeNode(int val) { this.val = val; }\n    }\n\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n        if (root == null) return result;\n        Queue<TreeNode> queue = new LinkedList<>();\n        queue.offer(root);\n\n        while (!queue.isEmpty()) {\n            int levelSize = queue.size();\n            List<Integer> currentLevel = new ArrayList<>();\n            for (int i = 0; i < levelSize; i++) {\n                TreeNode node = queue.poll();\n                currentLevel.add(node.val);\n                if (node.left != null) queue.offer(node.left);\n                if (node.right != null) queue.offer(node.right);\n            }\n            result.add(currentLevel);\n        }\n        return result;\n    }\n}",
-    "explanation": "Capturing queue.size() at the beginning of each outer loop isolates nodes of the same tree depth, producing structured level-by-level groupings."
+    "explanation": "That trick of freezing 'int size = queue.size()' at the start of each outer loop cleanly separates every level without mixing parent and child tiers.\n\nStep-by-Step Dry Run (root = [3, 9, 20, null, null, 15, 7]):\n1. Start: queue = [3]. Level 1 size=1: pop 3, push children 9, 20 -> add [3].\n2. Level 2 size=2: pop 9 (no children), pop 20 (push 15, 7) -> add [9, 20].\n3. Level 3 size=2: pop 15, pop 7 (no children) -> add [15, 7]. Output: [[3], [9, 20], [15, 7]]."
   },
   {
     "id": "prog-prob-java-4",
@@ -351,14 +351,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "Returns corresponding FIFO values",
     "constraints": "1 <= x <= 10^9; at most 100 calls to push, pop, peek, empty.",
     "example": "MyQueue q = new MyQueue(); q.push(1); q.push(2); q.peek(); // returns 1; q.pop(); // returns 1; q.empty(); // returns false",
-    "approach": "Maintain two stacks: inStack for pushes, and outStack for pops/peeks. When popping, if outStack is empty, transfer all elements from inStack to outStack (inverting order).",
+    "approach": "A Stack is a deep cookie jar (last cookie in = first out). A Queue is a ticket line (first person in = first out). How do you turn cookie jars into a ticket line? Keep an 'inStack' for newcomers, and whenever 'outStack' runs empty, pour ALL cookies from 'inStack' into 'outStack'! Pouring once flips the whole order upside down so the oldest item now sits right on TOP!",
     "algo": "1. push(x): inStack.push(x)\n2. pop(): peek(); return outStack.pop()\n3. peek(): if outStack empty, transfer all inStack to outStack; return outStack.peek()\n4. empty(): return inStack.isEmpty() && outStack.isEmpty()",
     "complexity": {
       "time": "Amortized O(1) per operation",
       "space": "O(N)"
     },
     "solution": "import java.util.Stack;\n\npublic class MyQueue {\n    private final Stack<Integer> inStack = new Stack<>();\n    private final Stack<Integer> outStack = new Stack<>();\n\n    public void push(int x) {\n        inStack.push(x);\n    }\n\n    public int pop() {\n        peek();\n        return outStack.pop();\n    }\n\n    public int peek() {\n        if (outStack.isEmpty()) {\n            while (!inStack.isEmpty()) {\n                outStack.push(inStack.pop());\n            }\n        }\n        return outStack.peek();\n    }\n\n    public boolean empty() {\n        return inStack.isEmpty() && outStack.isEmpty();\n    }\n}",
-    "explanation": "Each element is moved between stacks at most once during its lifecycle, yielding amortized O(1) performance across all queue operations."
+    "explanation": "Why this is still super fast (amortized O(1) per call): Even though pouring takes a moment when outStack is empty, EVERY element is poured from inStack to outStack at most ONCE in its whole life!\n\nStep-by-Step Dry Run:\n1. push(1), push(2): inStack = [1, 2 (top)], outStack = [].\n2. peek(): outStack is empty -> pour 2, then 1 into outStack = [2, 1 (top)]. Return top = 1!\n3. pop(): outStack is NOT empty -> pop directly from outStack -> returns 1! Next pop() will return 2!"
   },
   {
     "id": "prog-prob-java-5",
@@ -370,14 +370,14 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "output": "boolean: true if word is found, false otherwise",
     "constraints": "m == board.length, n == board[i].length, 1 <= m, n <= 6, 1 <= word.length <= 15.",
     "example": "board = [['A','B','C','E'], ['S','F','C','S'], ['A','D','E','E']], word = 'ABCCED'\nOutput: true",
-    "approach": "Iterate through each cell. When board[r][c] matches word.charAt(0), launch DFS backtracking. Mark visited cells temporarily (e.g. board[r][c] = '#'), explore 4 neighbors, then restore original character.",
+    "approach": "Think of tracing a word on a Scrabble crossword board with your finger without lifting or reusing the same tile twice. Start at every cell matching letter 0. When you step onto a tile, temporarily cover it with a sticker ('#') so your path cannot loop back onto itself, explore Up/Down/Left/Right, and ALWAYS peel the sticker off when stepping back (backtracking) so another path can still use that tile!",
     "algo": "1. For r=0 to m-1, c=0 to n-1:\n     If dfs(r, c, 0): return true\n2. dfs(r, c, idx):\n     If idx == word.length: return true\n     If out of bounds or board[r][c] != word.charAt(idx): return false\n     char temp = board[r][c]; board[r][c] = '#'\n     found = dfs(r+1,c,idx+1) || dfs(r-1,c,idx+1) || dfs(r,c+1,idx+1) || dfs(r,c-1,idx+1)\n     board[r][c] = temp\n     return found",
     "complexity": {
       "time": "O(M * N * 3^L) where L is word length",
       "space": "O(L) recursion stack"
     },
     "solution": "public class WordSearch {\n    public boolean exist(char[][] board, String word) {\n        int m = board.length;\n        int n = board[0].length;\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (dfs(board, word, r, c, 0)) return true;\n            }\n        }\n        return false;\n    }\n\n    private boolean dfs(char[][] board, String word, int r, int c, int idx) {\n        if (idx == word.length()) return true;\n        if (r < 0 || r >= board.length || c < 0 || c >= board[0].length || board[r][c] != word.charAt(idx)) {\n            return false;\n        }\n\n        char temp = board[r][c];\n        board[r][c] = '#'; // Mark as visited in-place\n\n        boolean found = dfs(board, word, r + 1, c, idx + 1) ||\n                        dfs(board, word, r - 1, c, idx + 1) ||\n                        dfs(board, word, r, c + 1, idx + 1) ||\n                        dfs(board, word, r, c - 1, idx + 1);\n\n        board[r][c] = temp; // Backtrack restore\n        return found;\n    }\n}",
-    "explanation": "In-place grid marking avoids secondary visited sets, and state backtracking restores the board upon recursion unwind."
+    "explanation": "Why restoring board[r][c] after exploring neighbors matters: If branch A fails to finish the word, leaving '#' behind would block branch B from legitimately stepping through that cell later.\n\nStep-by-Step Dry Run (word = 'ABCCED'):\n1. Start at (0,0)='A' -> mark '#', check right (0,1)='B' -> mark '#', check right (0,2)='C' -> mark '#'.\n2. From (0,2), check down (1,2)='C' -> mark '#', check down (2,2)='E' -> mark '#', check left (2,1)='D' -> all 6 letters matched! Return true!"
   },
   {
     "id": "prob-ec-1",
@@ -392,9 +392,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "0 <= port <= 255 (8-bit unsigned integer); 0 <= pin <= 7.",
     "exampleInput": "port = 0x00 (00000000b), pin = 3\nCommand: SET_PIN",
     "exampleOutput": "port = 0x08 (00001000b)",
-    "scenario": "Fundamental embedded driver task required in every microcontroller board bring-up.",
+    "scenario": "Every microcontroller pin is controlled by flipping single bits inside a special memory byte called a GPIO register. You MUST never disturb neighboring pins while turning one LED or relay pin ON or OFF!",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\n// 1. Set pin HIGH without altering other pins\nuint8_t gpio_set_pin(uint8_t port, uint8_t pin) {\n    return port | (uint8_t)(1U << pin);\n}\n\n// 2. Clear pin LOW without altering other pins\nuint8_t gpio_clear_pin(uint8_t port, uint8_t pin) {\n    return port & (uint8_t)(~(1U << pin));\n}\n\n// 3. Toggle pin state\nuint8_t gpio_toggle_pin(uint8_t port, uint8_t pin) {\n    return port ^ (uint8_t)(1U << pin);\n}\n\n// 4. Read pin status (returns 1 or 0)\nuint8_t gpio_read_pin(uint8_t port, uint8_t pin) {\n    return (port & (uint8_t)(1U << pin)) ? 1U : 0U;\n}\n\nint main(void) {\n    uint8_t port = 0x00; // All pins LOW\n    port = gpio_set_pin(port, 3);    // 0x08 (00001000b)\n    port = gpio_set_pin(port, 5);    // 0x28 (00101000b)\n    printf(\"After Set: 0x%02X\\n\", port);\n    \n    port = gpio_clear_pin(port, 3);  // 0x20 (00100000b)\n    printf(\"After Clear: 0x%02X\\n\", port);\n    \n    port = gpio_toggle_pin(port, 5); // 0x00 (00000000b)\n    printf(\"After Toggle: 0x%02X\\n\", port);\n    \n    uint8_t bit5 = gpio_read_pin(port, 5);\n    printf(\"Read Pin 5: %u\\n\", bit5);\n    return 0;\n}",
-    "explanation": "1. SET PIN: (1U << pin) creates a bitmask with a single 1 at the target pin. Bitwise OR (|) turns that specific bit to 1 while leaving all other bits unchanged.\n2. CLEAR PIN: ~(1U << pin) inverts the mask so all bits are 1 except the target bit (which is 0). Bitwise AND (&) forces that bit to 0 while keeping all other bits identical.\n3. TOGGLE PIN: Bitwise XOR (^) flips a bit: 0 ^ 1 = 1, and 1 ^ 1 = 0.\n4. READ PIN: Bitwise AND with (1U << pin) isolates the bit. If non-zero, return 1; else 0.\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "Think of an 8-bit register like 8 individual wall switches. Using bitshift (1U << pin) makes a mask pointing at just ONE switch:\n1. SET PIN (turn ON to 1): 'port | (1U << pin)' forces that bit to 1 while leaving all other 7 bits unchanged.\n2. CLEAR PIN (turn OFF to 0): 'port & ~(1U << pin)' creates a mask of all 1s EXCEPT a 0 at 'pin', forcing ONLY that bit to 0.\n3. TOGGLE PIN (flip 0 <-> 1): 'port ^ (1U << pin)' flips only that bit.\n4. READ PIN: '(port & (1U << pin)) ? 1 : 0' checks whether that bit is 1 or 0.\n\nDry Run (port = 0x00, pin = 3): (1U << 3) = 0x08 (00001000b). SET gives 0x00 | 0x08 = 0x08! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -411,9 +411,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "Pin is sampled at steady 5 ms intervals; raw_pin is 0 or 1.",
     "exampleInput": "Pin sequence: 1, 1, 0, 1, 0, 0, 0, 0, 0",
     "exampleOutput": "Event triggered once steady low is established.",
-    "scenario": "Standard user input handling on medical equipment, automotive dashboards, and consumer appliances.",
+    "scenario": "When a human presses a physical metal button, the metal springs bounce open and shut dozens of times in 15 milliseconds — making a fast microcontroller think you clicked 10 times instead of once! Wait-loops like delay(20) freeze the whole chip, so we debounce silently using a shift register.",
     "code": "#include <stdint.h>\n#include <stdbool.h>\n#include <stdio.h>\n\n// Debounce using 8-bit shift register history\n// Active-LOW button (1 = released, 0 = pressed)\nbool check_button_pressed(uint8_t raw_sample) {\n    static uint8_t history = 0xFF;\n    static bool was_pressed = false;\n    \n    // Shift history left and insert newest sample at bit 0\n    history = (uint8_t)((history << 1) | (raw_sample & 0x01));\n    \n    // If history has 4 consecutive 0s (0xF0 mask check: 1111 0000b)\n    // it means signal has settled to LOW for 20ms\n    if ((history & 0x0F) == 0x00) {\n        if (!was_pressed) {\n            was_pressed = true; // Latch press state\n            return true;        // Confirmed valid NEW press event!\n        }\n    }\n    \n    // Reset latch when button is released (history settles to 1s)\n    if ((history & 0x0F) == 0x0F) {\n        was_pressed = false;\n    }\n    \n    return false;\n}\n\nint main(void) {\n    // Simulate button press with contact bounce: 1 -> 0 -> 1 -> 0 -> 0 -> 0 -> 0\n    uint8_t samples[] = {1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1};\n    for (int i = 0; i < 12; i++) {\n        bool pressed = check_button_pressed(samples[i]);\n        printf(\"Sample %2d: val=%u -> Pressed Event: %s\\n\", i, samples[i], pressed ? \"YES (Trigger!)\" : \"no\");\n    }\n    return 0;\n}",
-    "explanation": "1. Every 5 ms timer tick, the newest pin reading is shifted into an 8-bit history variable.\n2. When 4 consecutive samples are 0 (mask check 0x0F == 0x00), the signal has remained stable for 20 ms, proving the mechanical bounce has completed.\n3. The 'was_pressed' state latch ensures that holding the button down triggers only ONE event on the falling edge, not continuous repeating triggers.\n4. When released (0x0F == 0x0F), the latch resets.\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "Picture watching a movie strip of the last 8 snapshots taken every 5 ms:\n1. Every 5 ms timer tick, shift old bits left and tuck the newest pin reading into bit 0: history = (history << 1) | raw_pin.\n2. Four steady 0s in a row (mask check (history & 0x0F) == 0x00) means the button stayed pressed solidly for 4 x 5 = 20 ms — bouncing is over!\n3. A 'was_pressed' flag makes sure holding the button down fires ONLY ONE click event right when it settles (falling edge), resetting only when you let go ((history & 0x0F) == 0x0F).\n\nDry Run (1, 1, 0, 1, 0, 0, 0, 0): bounces (0,1,0) fail the 0x00 check; once four straight 0s arrive, valid press triggers once! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -430,9 +430,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "0 <= raw_adc <= 4095; Vref = 3300 mV; Resolution = 4095.",
     "exampleInput": "raw_adc = 2048",
     "exampleOutput": "Voltage = 1650 mV, Temperature = 165 °C (16.5 °C scaled by 10)",
-    "scenario": "Battery monitoring, ambient sensor reading, and motor thermal protection in IoT devices.",
+    "scenario": "Small microcontrollers (like Arduino AVR or Cortex-M0) have NO floating-point math hardware — using 'float' makes firmware huge and 100x slower. Fixed-point integer math converts raw 12-bit ADC counts cleanly into millivolts and tenths of a degree Celsius!",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\n#define ADC_MAX_COUNT 4095U\n#define VREF_MILLIVOLTS 3300U\n\n// Convert raw ADC count to millivolts\nuint32_t adc_to_millivolts(uint16_t raw_adc) {\n    if (raw_adc > ADC_MAX_COUNT) raw_adc = ADC_MAX_COUNT;\n    // Promote to uint32_t to avoid integer overflow: 4095 * 3300 = 13,513,500 (fits in 32-bit)\n    return ((uint32_t)raw_adc * VREF_MILLIVOLTS) / ADC_MAX_COUNT;\n}\n\n// Convert to temperature in tenths of a degree (255 = 25.5 deg C)\n// Sensitivity: 10 mV = 1 deg C -> 1 mV = 0.1 deg C\nint32_t adc_to_temperature_tenths(uint16_t raw_adc) {\n    uint32_t mv = adc_to_millivolts(raw_adc);\n    return (int32_t)mv; // 1 mV corresponds directly to 0.1 deg C\n}\n\nint main(void) {\n    uint16_t test_adc = 1241; // Raw reading\n    uint32_t mv = adc_to_millivolts(test_adc);\n    int32_t temp_tenths = adc_to_temperature_tenths(test_adc);\n    \n    printf(\"Raw ADC: %u\\n\", test_adc);\n    printf(\"Voltage: %u mV\\n\", mv);\n    printf(\"Temperature: %d.%d deg C\\n\", temp_tenths / 10, temp_tenths % 10);\n    return 0;\n}",
-    "explanation": "1. In microcontrollers without a hardware Floating Point Unit (FPU), floating-point math adds thousands of bytes of code and executes slowly.\n2. We use fixed-point integer scaling: promoting raw_adc to uint32_t allows multiplying by 3300 without 16-bit integer overflow (max value 13.5M fits safely in 32 bits).\n3. Dividing by 4095 yields exact millivolts.\n4. Representing temperature in tenths of a degree (e.g. 25.5 °C stored as 255) preserves fractional precision with pure integer math!\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "How we convert raw numbers accurately without float:\n1. A 12-bit ADC splits 0 to 3300 mV into 4095 steps (0..4095).\n2. NEVER divide first (raw / 4095 = 0!). Promote to 32-bit unsigned (uint32_t) so (raw * 3300) never overflows 16 bits, THEN divide by 4095: mv = (raw_adc * 3300UL) / 4095.\n3. Since the sensor gives 10 mV per 1 °C (i.e. 1 mV = 0.1 °C!), that exact millivolt number IS already temperature in tenths of a degree (1650 mV -> 165.0 °C, or 1650 tenth-degrees)!\n\nDry Run (raw_adc = 2048): (2048 * 3300) / 4095 = 6,758,400 / 4095 = 1650 mV -> 165.0 °C cleanly in pure integer math! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -449,9 +449,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "Buffer size = 64 (must be power of two); head and tail are volatile.",
     "exampleInput": "UART receives: 'H', 'E', 'L', 'L', 'O'",
     "exampleOutput": "ring_get returns: 'H', 'E', 'L', 'L', 'O' in exact arrival order.",
-    "scenario": "GPS NMEA stream parsing, Wi-Fi AT command reception, and telemetry buffering.",
+    "scenario": "When a GPS or Wi-Fi chip sends bytes into UART while your main loop is busy updating a screen, bytes will get dropped unless an Interrupt Service Routine (ISR) catches them instantly into a waiting circular queue!",
     "code": "#include <stdint.h>\n#include <stdbool.h>\n#include <stdio.h>\n\n#define RING_BUF_SIZE 64U // Must be power of 2!\n#define RING_BUF_MASK (RING_BUF_SIZE - 1U)\n\ntypedef struct {\n    uint8_t buffer[RING_BUF_SIZE];\n    volatile uint16_t head; // Written by ISR\n    volatile uint16_t tail; // Read by Main program\n} RingBuffer;\n\nvoid ring_init(RingBuffer *rb) {\n    rb->head = 0;\n    rb->tail = 0;\n}\n\n// Write byte into buffer (Called inside UART RX ISR)\nbool ring_put(RingBuffer *rb, uint8_t byte) {\n    uint16_t next_head = (rb->head + 1U) & RING_BUF_MASK;\n    if (next_head == rb->tail) {\n        return false; // Buffer Full - byte dropped!\n    }\n    rb->buffer[rb->head] = byte;\n    rb->head = next_head;\n    return true;\n}\n\n// Read byte from buffer (Called inside main loop)\nbool ring_get(RingBuffer *rb, uint8_t *byte) {\n    if (rb->head == rb->tail) {\n        return false; // Buffer Empty!\n    }\n    *byte = rb->buffer[rb->tail];\n    rb->tail = (rb->tail + 1U) & RING_BUF_MASK;\n    return true;\n}\n\n// Number of unread bytes currently available\nuint16_t ring_available(const RingBuffer *rb) {\n    return (rb->head - rb->tail) & RING_BUF_MASK;\n}\n\nint main(void) {\n    RingBuffer rx_buf;\n    ring_init(&rx_buf);\n    \n    // Simulate incoming bytes from ISR\n    const char *msg = \"VOLT_MCU\";\n    for (int i = 0; msg[i] != '\\0'; i++) {\n        ring_put(&rx_buf, (uint8_t)msg[i]);\n    }\n    \n    printf(\"Bytes available: %u\\n\", ring_available(&rx_buf));\n    \n    // Read out in main loop\n    uint8_t ch;\n    printf(\"Extracted: \");\n    while (ring_get(&rx_buf, &ch)) {\n        putchar(ch);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
-    "explanation": "1. Head points to the next write slot; Tail points to the next read slot.\n2. When head reaches 64, (head + 1) & 63 rolls back to 0 instantaneously without slow modulo division (%).\n3. Single-producer (ISR) and single-consumer (main) access is lock-free because the ISR only modifies 'head' and the main program only modifies 'tail'.\n4. volatile qualifiers ensure the compiler does not optimize memory reads into CPU registers.\n\nTime Complexity: O(1) for put and get\nSpace Complexity: O(N) where N = buffer capacity",
+    "explanation": "Imagine a circular conveyor belt with 64 numbered baskets (0..63):\n1. 'head' marks the next empty basket where the UART interrupt drops a fresh incoming byte.\n2. 'tail' marks the next unread basket where the main loop picks up the oldest byte.\n3. Magic wrap-around trick: When buffer size is a power of 2 (64), '(index + 1) & 63' jumps cleanly from 63 back to 0 in ONE fast CPU instruction without slow '%' division!\n4. Lock-free safety: Only the ISR changes 'head' and only the main loop changes 'tail' (both marked 'volatile' so the compiler always reads fresh RAM).\n\nDry Run ('H','E','L','L','O'): ISR writes into slots 0..4 advancing head to 5; ring_get reads slots 0..4 in exact FIFO order 'H','E','L','L','O'. Time: O(1), Space: O(N).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(N)"
   },
@@ -468,9 +468,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "0 <= duty_percent <= 100; arr <= 65535 (16-bit timer).",
     "exampleInput": "arr = 3999, duty_percent = 75",
     "exampleOutput": "CCR = 3000 ticks (75% of 4000 ticks)",
-    "scenario": "Brushless DC (BLDC) motor speed control, LED backlighting, and solenoid drivers.",
+    "scenario": "To spin a DC motor smoothly at 75% speed using a hardware PWM timer, we set a Compare Register (CCR) telling the timer when to switch the pulse OFF during each cycle.",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\nuint16_t calculate_pwm_ccr(uint16_t arr, uint8_t duty_percent) {\n    if (duty_percent == 0) return 0;\n    if (duty_percent >= 100) return (uint16_t)(arr + 1U);\n    \n    // Total period counts = (ARR + 1)\n    uint32_t total_period = (uint32_t)arr + 1U;\n    \n    // Multiply first, then divide by 100 to prevent zero truncation!\n    uint32_t ccr = (total_period * duty_percent) / 100U;\n    \n    return (uint16_t)ccr;\n}\n\nint main(void) {\n    uint16_t arr = 3999; // 20 kHz PWM\n    printf(\"Duty  0%%: CCR = %u\\n\", calculate_pwm_ccr(arr, 0));\n    printf(\"Duty 25%%: CCR = %u\\n\", calculate_pwm_ccr(arr, 25));\n    printf(\"Duty 50%%: CCR = %u\\n\", calculate_pwm_ccr(arr, 50));\n    printf(\"Duty 75%%: CCR = %u\\n\", calculate_pwm_ccr(arr, 75));\n    printf(\"Duty 100%%: CCR = %u\\n\", calculate_pwm_ccr(arr, 100));\n    return 0;\n}",
-    "explanation": "1. A timer with Auto-Reload ARR = 3999 has 4000 total clock states (from 0 to 3999).\n2. If you write: (duty_percent / 100) * total_period, integer division computes 75 / 100 = 0! The motor would never spin!\n3. Always multiply first: (4000 * 75) = 300,000, then divide by 100 = 3000 ticks.\n4. Promoting to uint32_t guarantees that intermediate products up to 65,536 * 100 = 6.5M never overflow.\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "Watch out for TWO classic C bugs that break motor firmware:\n1. Off-by-one period count: When ARR = 3999, the timer counts 0, 1, ..., 3999 — that is 4000 total ticks (ARR + 1), NOT 3999!\n2. Integer division trap: Writing '(duty / 100) * 4000' gives (75 / 100) * 4000 = 0 * 4000 = 0, so the motor NEVER moves! Always MULTIPLY BEFORE DIVIDING using 32-bit math: ((uint32_t)(arr + 1) * duty) / 100.\n\nDry Run (arr = 3999, duty = 75%): (4000 * 75) / 100 = 300,000 / 100 = 3000 ticks exact! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -487,9 +487,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "1 <= length <= 256 bytes; data bytes are 0x00 to 0xFF.",
     "exampleInput": "data = {0x01, 0x02, 0x03, 0x04}, length = 4",
     "exampleOutput": "Additive Checksum = 0x0A (10); CRC-8 = computed polynomial remainder.",
-    "scenario": "Sensor packets, bootloader firmware verification, and safety-critical serial protocols.",
+    "scenario": "Long RS-485 factory cables pick up electrical motor sparks that flip bits inside sensor packets. Adding a checksum or CRC trailer lets the receiver catch corrupted packets immediately before acting on fake numbers!",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\n// 1. Simple Additive Checksum (Modulo 256)\nuint8_t calculate_checksum(const uint8_t *data, uint16_t length) {\n    uint8_t sum = 0;\n    for (uint16_t i = 0; i < length; i++) {\n        sum += data[i]; // Natural 8-bit unsigned overflow wraps at 256\n    }\n    return sum;\n}\n\n// 2. Standard CRC-8 (Polynomial: 0x07, x^8 + x^2 + x + 1)\nuint8_t calculate_crc8(const uint8_t *data, uint16_t length) {\n    uint8_t crc = 0x00; // Initial value\n    const uint8_t polynomial = 0x07;\n    \n    for (uint16_t i = 0; i < length; i++) {\n        crc ^= data[i]; // XOR input byte into CRC\n        for (uint8_t bit = 0; bit < 8; bit++) {\n            if (crc & 0x80) { // If MSB is 1\n                crc = (uint8_t)((crc << 1) ^ polynomial);\n            } else {\n                crc = (uint8_t)(crc << 1);\n            }\n        }\n    }\n    return crc;\n}\n\nint main(void) {\n    uint8_t packet[] = {0xAA, 0x01, 0x14, 0x28}; // Header, ID, Data1, Data2\n    uint8_t sum = calculate_checksum(packet, 4);\n    uint8_t crc = calculate_crc8(packet, 4);\n    \n    printf(\"Packet: [0xAA, 0x01, 0x14, 0x28]\\n\");\n    printf(\"Additive Checksum: 0x%02X\\n\", sum);\n    printf(\"CRC-8 Remainder:  0x%02X\\n\", crc);\n    return 0;\n}",
-    "explanation": "1. Additive Checksum: Adds all bytes together. In uint8_t, addition naturally overflows modulo 256. Fast, but misses swapped bytes (e.g. [1, 2] has same sum as [2, 1]).\n2. CRC-8: Treats the data as coefficients of a large polynomial and computes the remainder of division by a generator polynomial (0x07) using bitwise shifts and XOR.\n3. CRC catches 100% of single-bit errors, two-bit errors, and burst errors up to 8 bits long!\n\nTime Complexity: O(N) where N is number of bytes\nSpace Complexity: O(1)",
+    "explanation": "Compare the two packet guards side by side:\n1. Additive Checksum: Simply add every byte together modulo 256. Super fast, good for basic checks, BUT blind to swapped order ([1, 2] adds to 3 just like [2, 1]).\n2. CRC-8 (polynomial 0x07): Treats the whole bit stream as one giant binary number and computes its remainder after XOR-division by generator 0x07. If the highest bit (0x80) is 1 before shifting left, XOR with 0x07!\n\nDry Run ({0x01, 0x02, 0x03, 0x04}): Additive Checksum = 1 + 2 + 3 + 4 = 10 (0x0A). CRC-8 processes all 4 x 8 = 32 bits sequentially, catching 100% of 1-bit, 2-bit, and up to 8-bit burst glitches! Time: O(N), Space: O(1).",
     "timeComplexity": "O(N)",
     "spaceComplexity": "O(1)"
   },
@@ -506,9 +506,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "No blocking delay functions; must execute in O(1) time per tick.",
     "exampleInput": "Ticks 0 to 30: Red; Ticks 31 to 55: Green; Ticks 56 to 60: Yellow",
     "exampleOutput": "Lamp bitmask updates synchronously with state transitions.",
-    "scenario": "Automotive electronic control units (ECUs), traffic controllers, and industrial robotics.",
+    "scenario": "An intersection traffic light cannot lock up the processor inside 'sleep(30000)' because emergency buttons or pedestrian sensors still need instant checking every tick! A Finite State Machine (FSM) handles timing cleanly without blocking.",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\ntypedef enum {\n    LIGHT_RED,\n    LIGHT_GREEN,\n    LIGHT_YELLOW\n} TrafficState;\n\n// GPIO Lamp Bitmask Definitions\n#define LAMP_RED    (1U << 0) // Bit 0 (0x01)\n#define LAMP_YELLOW (1U << 1) // Bit 1 (0x02)\n#define LAMP_GREEN  (1U << 2) // Bit 2 (0x04)\n\ntypedef struct {\n    TrafficState current_state;\n    uint16_t state_timer;\n    uint8_t lamp_output;\n} TrafficFSM;\n\nvoid traffic_fsm_init(TrafficFSM *fsm) {\n    fsm->current_state = LIGHT_RED;\n    fsm->state_timer = 30;\n    fsm->lamp_output = LAMP_RED;\n}\n\nvoid traffic_fsm_tick(TrafficFSM *fsm) {\n    if (fsm->state_timer > 0) {\n        fsm->state_timer--;\n    }\n    \n    // When timer expires, transition to next state\n    if (fsm->state_timer == 0) {\n        switch (fsm->current_state) {\n            case LIGHT_RED:\n                fsm->current_state = LIGHT_GREEN;\n                fsm->state_timer = 25;\n                fsm->lamp_output = LAMP_GREEN;\n                break;\n            case LIGHT_GREEN:\n                fsm->current_state = LIGHT_YELLOW;\n                fsm->state_timer = 5;\n                fsm->lamp_output = LAMP_YELLOW;\n                break;\n            case LIGHT_YELLOW:\n                fsm->current_state = LIGHT_RED;\n                fsm->state_timer = 30;\n                fsm->lamp_output = LAMP_RED;\n                break;\n            default:\n                // Fault recovery: reset to safe RED state if memory corrupted\n                traffic_fsm_init(fsm);\n                break;\n        }\n    }\n}\n\nint main(void) {\n    TrafficFSM fsm;\n    traffic_fsm_init(&fsm);\n    printf(\"Starting Traffic Light FSM:\\n\");\n    for (int sec = 1; sec <= 65; sec++) {\n        traffic_fsm_tick(&fsm);\n        if (sec == 1 || sec == 31 || sec == 56 || sec == 61) {\n            printf(\"Sec %2d: State = %d, Lamp Mask = 0x%02X\\n\", sec, fsm.current_state, fsm.lamp_output);\n        }\n    }\n    return 0;\n}",
-    "explanation": "1. The FSM is defined using an 'enum' representing valid operational states.\n2. Non-blocking timing: The state machine executes in O(1) time on each tick by decrementing a timer counter, never locking the CPU with delay().\n3. Upon timer expiration, a switch-case block dispatches transitions and updates the hardware lamp mask.\n4. Safety Default Case: In high-noise environments, electromagnetic interference (EMI) can corrupt register bits. The 'default' case catches undefined states and resets the controller to safe RED immediately.\n\nTime Complexity: O(1) per tick\nSpace Complexity: O(1)",
+    "explanation": "How a non-blocking FSM runs like clockwork:\n1. Keep two tiny state variables: 'current_state' (RED, GREEN, or YELLOW) and 'timer' (ticks left).\n2. Every tick, count 'timer' down by 1 in O(1) time and immediately return — freeing the CPU for other tasks!\n3. When timer hits 0, a clean 'switch (state)' moves RED (30) -> GREEN (25) -> YELLOW (5) -> RED (30) and updates the GPIO lamp bits.\n4. Safety Default Case: Electrical noise can occasionally flip a RAM bit into an invalid state; the 'default:' branch immediately forces the signal back to safe RED!\n\nDry Run: Ticks 1..30 hold RED (bit 0); tick 31 switches to GREEN (bit 2) for 25 ticks; tick 56 switches to YELLOW (bit 1) for 5 ticks. Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -525,9 +525,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "Inputs fit in signed 32-bit int32_t; intermediate product handled in int64_t.",
     "exampleInput": "a = 2.5 (163840 in Q16.16), b = 4.0 (262144 in Q16.16)",
     "exampleOutput": "Result = 10.0 (655360 in Q16.16)",
-    "scenario": "Digital filters (IIR/FIR), PID motor controllers, and audio DSP on low-cost microcontrollers.",
+    "scenario": "Suppose a tiny low-cost chip with NO floating-point unit needs to run a PID filter multiplying decimal gains like 2.5 x 4.0 at 20,000 times per second. Q16.16 fixed-point solves decimals using plain fast integers!",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\n#define Q16_SHIFT 16\n#define FLOAT_TO_Q16(f) ((int32_t)((f) * (1 << Q16_SHIFT)))\n#define Q16_TO_FLOAT(q) ((float)(q) / (1 << Q16_SHIFT))\n\n// Multiply two Q16.16 numbers: (a * b) >> 16\nint32_t q16_multiply(int32_t a, int32_t b) {\n    // 1. Promote to 64-bit integer to prevent overflow during multiplication\n    int64_t product = (int64_t)a * (int64_t)b;\n    \n    // 2. Shift right by 16 to re-align fractional point\n    return (int32_t)(product >> Q16_SHIFT);\n}\n\nint main(void) {\n    // Represent 3.5 and 2.0 in Q16.16 format\n    int32_t num1 = FLOAT_TO_Q16(3.5f); // 3.5 * 65536 = 229376\n    int32_t num2 = FLOAT_TO_Q16(2.25f); // 2.25 * 65536 = 147456\n    \n    int32_t result = q16_multiply(num1, num2);\n    \n    printf(\"3.5 * 2.25 = %f (Expected: 7.875)\\n\", Q16_TO_FLOAT(result));\n    printf(\"Raw Q16.16 integer: %d\\n\", result);\n    return 0;\n}",
-    "explanation": "1. In Q16.16 fixed-point, the number is conceptually scaled by 2^16 (65,536). The upper 16 bits hold the whole integer; the lower 16 bits hold the fraction.\n2. When multiplying: (A * 2^16) * (B * 2^16) = (A * B) * 2^32. The result has 32 fractional bits instead of 16!\n3. Shifting right by 16 (>> 16) discards the extra scale factor, returning the result to Q16.16 format.\n4. Casting to int64_t before multiplying prevents 32-bit overflow.\n\nTime Complexity: O(1) (single CPU multiplication + shift)\nSpace Complexity: O(1)",
+    "explanation": "Think of Q16.16 like counting money in tiny 1/65536th pennies instead of rupees:\n1. Every decimal number is scaled UP by 2^16 = 65,536 so 1.0 becomes 65,536, and 2.5 becomes 163,840.\n2. When you multiply two Q16.16 numbers: (A * 2^16) * (B * 2^16) = (A * B) * 2^32. That fits in 64 bits (int64_t), and notice the scale factor doubled to 2^32!\n3. Shifting right by 16 bits (>> 16) brings the scale cleanly back to 2^16 (Q16.16) without any floating-point hardware!\n\nDry Run (2.5 * 4.0): 163,840 * 262,144 = 42,949,672,960 (in int64_t). Shift right by 16 (divide by 65,536) = 655,360 = 10.0 * 65,536! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -544,9 +544,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "Timestamps are 32-bit unsigned integers; calculation must be overflow-safe.",
     "exampleInput": "last_time = 1000, interval = 500, current = 1550",
     "exampleOutput": "Returns true, updates last_time to 1500.",
-    "scenario": "Periodic sensor sampling, LED blinking, and telemetry heartbeats without an RTOS.",
+    "scenario": "If you leave an Arduino/STM32 running for 49.7 days, its 32-bit millisecond clock reaches 4,294,967,295 (0xFFFFFFFF) and wraps back to 0! A naive 'if (current >= target)' breaks completely at day 50 — modular subtraction fixes it forever.",
     "code": "#include <stdint.h>\n#include <stdbool.h>\n#include <stdio.h>\n\n// Non-blocking timer check with automatic overflow protection\nbool is_timer_expired(uint32_t *last_time, uint32_t interval_ms, uint32_t current_ms) {\n    // Unsigned subtraction automatically handles 32-bit overflow!\n    if ((current_ms - *last_time) >= interval_ms) {\n        *last_time += interval_ms; // Advance time window\n        return true;\n    }\n    return false;\n}\n\nint main(void) {\n    uint32_t blink_timer = 0;\n    uint32_t sensor_timer = 0;\n    \n    // Simulate time running from 0 to 2500 ms\n    for (uint32_t current_ms = 0; current_ms <= 2500; current_ms += 250) {\n        // Blink LED every 500 ms\n        if (is_timer_expired(&blink_timer, 500, current_ms)) {\n            printf(\"[%4u ms] LED Toggled!\\n\", current_ms);\n        }\n        // Read Sensor every 1000 ms\n        if (is_timer_expired(&sensor_timer, 1000, current_ms)) {\n            printf(\"[%4u ms] >> SENSOR READ!\\n\", current_ms);\n        }\n    }\n    return 0;\n}",
-    "explanation": "1. Non-blocking timers enable cooperative multi-tasking inside a while(1) loop without requiring an RTOS.\n2. The subtraction (current_ms - last_time) relies on two's complement unsigned integer arithmetic.\n3. Even when current_ms overflows from 0xFFFFFFFF back to 0, (0 - 0xFFFFFFFE) wraps around to positive 2, so the condition remains 100% correct across rollover!\n4. Incrementing *last_time += interval_ms prevents time drift.\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "Why '(current_ms - *last_time) >= interval_ms' NEVER breaks across rollover:\n1. Picture a 12-hour wall clock: if last_time was 11:00 and now it is 1:00, subtracting clockwise (1 - 11 mod 12) still gives the exact elapsed 2 hours!\n2. Unsigned 32-bit subtraction in C works identically by modulo 2^32: even if last_time = 0xFFFFFFFE and current_ms rolled to 0x00000001, unsigned subtraction gives exact +3 ms!\n3. Adding '*last_time += interval_ms' keeps long-term schedules locked with zero cumulative drift.\n\nDry Run (last=1000, interval=500, current=1550): 1550 - 1000 = 550 >= 500 -> returns true and advances last_time to 1500. Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   },
@@ -563,9 +563,9 @@ window.__DATA_PROGRAMMING_PROBLEMS = [
     "constraints": "Interrupt latency must be minimized (critical section kept strictly to 2-3 instructions).",
     "exampleInput": "ISR updates timer from 0x00FF to 0x0100 while main is reading.",
     "exampleOutput": "Atomic read returns either exact 0x00FF or 0x0100, never corrupted 0x0000 or 0x01FF.",
-    "scenario": "Pulse encoder position reading, high-speed tachometer counts, and energy meter accumulation.",
+    "scenario": "An 8-bit CPU reads a 16-bit timer count in TWO separate steps: low byte first, high byte second. If an interrupt increments the timer from 0x00FF (255) to 0x0100 (256) right between those two reads, you read '0xFF' + '0x01' = 0x01FF (511!) — a huge fake jump called a torn read!",
     "code": "#include <stdint.h>\n#include <stdio.h>\n\n// Simulated hardware interrupt enable / disable functions\nstatic volatile uint8_t SIMULATED_CPU_FLAGS = 0x80; // Bit 7: Global Interrupt Enable\nstatic volatile uint16_t isr_shared_encoder_ticks = 0;\n\n// Inline assembly equivalents for AVR / ARM Cortex-M\nstatic inline uint8_t enter_critical_section(void) {\n    uint8_t prev_flags = SIMULATED_CPU_FLAGS;\n    SIMULATED_CPU_FLAGS &= ~0x80; // Disable interrupts (e.g. __disable_irq() or cli())\n    return prev_flags;\n}\n\nstatic inline void exit_critical_section(uint8_t prev_flags) {\n    SIMULATED_CPU_FLAGS = prev_flags; // Restore previous state (e.g. __set_PRIMASK() or sei())\n}\n\n// Safe Atomic Read of 16-bit value\nuint16_t read_encoder_atomic(volatile uint16_t *shared_var) {\n    uint8_t sreg = enter_critical_section(); // 1. Save state & disable interrupts\n    uint16_t safe_val = *shared_var;         // 2. Atomic copy (uninterruptible)\n    exit_critical_section(sreg);             // 3. Restore previous interrupt state\n    return safe_val;\n}\n\nint main(void) {\n    isr_shared_encoder_ticks = 0x01FF;\n    uint16_t count = read_encoder_atomic(&isr_shared_encoder_ticks);\n    printf(\"Safely read encoder count: 0x%04X (%u ticks)\\n\", count, count);\n    return 0;\n}",
-    "explanation": "1. Torn Read Problem: On an 8-bit CPU, reading a 16-bit variable takes 2 separate instructions (LDS r24, low_byte then LDS r25, high_byte). If an interrupt increments 0x00FF to 0x0100 between the two instructions, the CPU reads low_byte=0xFF and high_byte=0x01, yielding false 0x01FF!\n2. The critical section disables interrupts for only 2 CPU cycles while the copy is made.\n3. Saving and restoring the previous status register (sreg) is essential: if the function was called from a place where interrupts were ALREADY disabled, blindly re-enabling them would break the caller's critical section!\n\nTime Complexity: O(1)\nSpace Complexity: O(1)",
+    "explanation": "How an atomic critical section stops torn reads safely:\n1. Save whether interrupts were currently enabled (save SREG / PRIMASK).\n2. Temporarily pause interrupts (CLI / __disable_irq).\n3. Copy both bytes of the shared volatile 16-bit variable cleanly into a local variable in 2 cycles.\n4. Restore the exact saved interrupt status (NEVER blindly force-enable interrupts if the caller already had them disabled!).\n\nDry Run: Reading a counter flipping 0x00FF -> 0x0100 stays paused cleanly for ~2 CPU cycles so you read either valid 0x00FF or valid 0x0100 — never garbage 0x01FF! Time: O(1), Space: O(1).",
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)"
   }
