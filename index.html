@@ -5910,41 +5910,45 @@ function pageProgramming(activeLang, activeTopic){
 
           ${isExpanded ? `
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+              <div class="lesson-part-head" style="margin:6px 0 12px;">PART 1 – Why It Matters &amp; Everyday Analogy</div>
               <div style="margin-bottom:14px;">
-                <div style="font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">1. Why It Matters</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.whyItMatters || ''}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">1. Why It Matters</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.whyItMatters || ''}</div>
               </div>
-              <div style="margin-bottom:14px;background:var(--bg-elevated);padding:10px 14px;border-radius:6px;border-left:3px solid var(--accent);">
-                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">2. Simple Intuitive Analogy</div>
-                <div style="font-size:13.5px;color:var(--text);">${tp.simpleExplanation || ''}</div>
+              <div style="margin-bottom:16px;background:var(--bg-elevated);padding:12px 14px;border-radius:6px;border-left:3px solid var(--accent);">
+                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">2. Simple Intuitive Analogy</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.simpleExplanation || ''}</div>
               </div>
+              <div class="lesson-part-head" style="margin:18px 0 12px;">PART 2 – Core Mechanics &amp; Code Walkthrough</div>
               <div style="margin-bottom:14px;">
-                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">3. Technical Mechanics</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.technicalExplanation || ''}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">3. Step-by-Step Technical Mechanics</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.technicalExplanation || ''}</div>
               </div>
-              <div style="margin-bottom:14px;">
-                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">4. Implementation Example</div>
+              <div style="margin-bottom:16px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">4. Implementation Example</div>
                 <pre style="background:#0f172a;color:#f8fafc;padding:14px;border-radius:8px;border:1px solid #2a3348;font-family:monospace;font-size:13px;overflow-x:auto;margin:0;"><code>${highlightCode(tp.syntaxExample || '', lang)}</code></pre>
               </div>
+              ${(tp.importantRules || tp.commonMistakes || tp.quickRevision) ? `<div class="lesson-part-head" style="margin:18px 0 12px;">PART 3 – Rules, Common Traps &amp; Quick Revision</div>` : ''}
               ${tp.importantRules ? `
-              <div style="margin-bottom:14px;background:rgba(239,68,68,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #ef4444;">
-                <div style="font-size:11.5px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">5. Important Rules & Safety Pitfalls</div>
-                <div style="font-size:13.5px;color:var(--text);">${tp.importantRules}</div>
+              <div style="margin-bottom:12px;background:rgba(239,68,68,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #ef4444;">
+                <div style="font-size:12px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">5. Important Rules &amp; Safety Pitfalls</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.importantRules}</div>
               </div>` : ''}
               ${tp.commonMistakes ? `
-              <div style="margin-bottom:14px;background:rgba(245,158,11,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #f59e0b;">
-                <div style="font-size:11.5px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">6. Common Mistakes to Avoid</div>
-                <div style="font-size:13.5px;color:var(--text);">${tp.commonMistakes}</div>
+              <div style="margin-bottom:12px;background:rgba(245,158,11,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #f59e0b;">
+                <div style="font-size:12px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">6. Common Mistakes to Avoid</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.commonMistakes}</div>
               </div>` : ''}
               ${tp.quickRevision ? `
-              <div style="margin-bottom:14px;background:rgba(59,130,246,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #3b82f6;">
-                <div style="font-size:11.5px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">7. Quick Revision Key Takeaways</div>
-                <div style="font-size:13.5px;color:var(--text);">${tp.quickRevision}</div>
+              <div style="margin-bottom:14px;background:rgba(59,130,246,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #3b82f6;">
+                <div style="font-size:12px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">7. Quick Revision Cheat Sheet</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.quickRevision}</div>
               </div>` : ''}
               ${(tp.interviewQuestions || tp.placementNotes) ? `
-              <div style="margin-bottom:14px;background:rgba(168,85,247,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #a855f7;">
-                <div style="font-size:11.5px;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">8. Hardware & Embedded Interview Focus</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.interviewQuestions ? `<div style='white-space:pre-line;margin-bottom:6px;'>${tp.interviewQuestions}</div>` : ''}${tp.placementNotes ? `<div>${tp.placementNotes}</div>` : ''}</div>
+              <div class="lesson-part-head" style="margin:18px 0 12px;">PART 4 – Hardware &amp; Placement Interview Focus</div>
+              <div style="margin-bottom:14px;background:rgba(168,85,247,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #a855f7;">
+                <div style="font-size:12px;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">8. Interview Q&amp;A Notes</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.interviewQuestions ? `<div style='white-space:pre-line;margin-bottom:6px;'>${tp.interviewQuestions}</div>` : ''}${tp.placementNotes ? `<div>${tp.placementNotes}</div>` : ''}</div>
               </div>` : ''}
             </div>
           ` : ''}
@@ -13965,6 +13969,7 @@ function pageAiMlTopicDetail(topicId) {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:18px;font-size:14px;line-height:1.6;width:100%;max-width:100%;box-sizing:border-box;">
+      <div class="lesson-part-head" style="margin-top:4px;">PART 1 – Why This Matters &amp; Everyday Intuition</div>
       <!-- 1. Why This Matters -->
       <div class="card" style="padding:18px;">
         <h3 style="font-size:15px;margin:0 0 12px 0;color:var(--text);border-left:3px solid var(--accent);padding-left:10px;">1. Why This Matters</h3>
@@ -13977,6 +13982,7 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlSimpleExplanation(tp.simpleExplanation)}
       </div>
 
+      <div class="lesson-part-head" style="margin-top:12px;">PART 2 – Core Concepts, Terminology &amp; Math Equations</div>
       <!-- 3. Rigorous Technical Explanation -->
       <div class="card" style="padding:18px;">
         <h3 style="font-size:15px;margin:0 0 12px 0;color:var(--text);border-left:3px solid var(--accent);padding-left:10px;">3. Rigorous Technical Explanation</h3>
@@ -14004,6 +14010,7 @@ function pageAiMlTopicDetail(topicId) {
         <div class="callout callout-info" style="margin:4px 0 0 0;font-size:14px;line-height:1.6;">${tp.equations}</div>
       </div>` : ''}
 
+      <div class="lesson-part-head" style="margin-top:12px;">PART 3 – System Architecture, Worked Example &amp; Code</div>
       <!-- 7. Visual Dataflow / Architecture -->
       ${tp.diagram ? renderAimlArchitecture(tp) : ''}
 
@@ -14027,6 +14034,7 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlCodeExample(tp.codeExample)}
       </div>` : ''}
 
+      <div class="lesson-part-head" style="margin-top:12px;">PART 4 – EEE Applications, Placement Traps &amp; Quick Revision</div>
       <!-- 10. Electrical Engineering & Industrial Applications -->
       ${tp.eeeApplication ? `
       <div class="card" style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:18px;">
@@ -14062,64 +14070,8 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlPoints(tp.quickRevision, '📌', 'Quick Revision')}
       </div>` : ''}
 
-      <!-- 15. Practice Topic MCQs Section -->
-      ${(tp.mcqIds && tp.mcqIds.length) ? `
-      <div class="card" style="padding:20px;border-left:4px solid var(--accent);background:var(--bg-elevated);border-radius:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div>
-            <h3 style="font-size:16px;margin:0 0 4px 0;color:var(--accent);">15. Practice Topic MCQs &amp; Placement Questions</h3>
-            <div style="font-size:12.5px;color:var(--text-dim);">Test your understanding of Topic ${tp.num} with placement-grade multiple choice questions.</div>
-          </div>
-          <span class="badge" style="background:var(--accent);color:#fff;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;">${tp.mcqIds.length} Questions</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          ${tp.mcqIds.map((qid, qidx) => {
-            const q = (typeof MCQS !== 'undefined' && MCQS[qid]) ? MCQS[qid] : null;
-            if (!q) return '';
-            const diffColor = q.d === 'E' ? '#10b981' : (q.d === 'M' ? '#f59e0b' : '#ef4444');
-            const diffName = q.d === 'E' ? 'Easy' : (q.d === 'M' ? 'Medium' : 'Hard');
-            return `
-              <div class="card" style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;" id="box-${qid}">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <span style="font-size:12px;font-weight:700;color:var(--text-dim);">Question ${qidx + 1} of ${tp.mcqIds.length}</span>
-                  <span style="font-size:11px;font-weight:700;color:${diffColor};border:1px solid ${diffColor};padding:2px 8px;border-radius:10px;">${diffName}</span>
-                </div>
-                <div style="font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5;">${q.q}</div>
-                <div style="display:flex;flex-direction:column;gap:6px;">
-                  ${q.opts.map((opt, oidx) => `
-                    <button class="btn btn-secondary mcq-opt-btn" 
-                      style="text-align:left;font-size:12.5px;padding:8px 12px;white-space:normal;line-height:1.4;border-radius:4px;"
-                      onclick="
-                        const isCorrect = ${oidx} === ${q.a};
-                        const parent = this.closest('#box-${qid}');
-                        parent.querySelectorAll('.mcq-opt-btn').forEach((b, idx) => {
-                          b.disabled = true;
-                          if (idx === ${q.a}) {
-                            b.style.background = 'rgba(16,185,129,0.2)';
-                            b.style.borderColor = '#10b981';
-                            b.style.color = '#10b981';
-                          } else if (b === this && !isCorrect) {
-                            b.style.background = 'rgba(239,68,68,0.2)';
-                            b.style.borderColor = '#ef4444';
-                            b.style.color = '#ef4444';
-                          }
-                        });
-                        const expBox = parent.querySelector('#exp-${qid}');
-                        if (expBox) expBox.style.display = 'block';
-                      ">
-                      <span style="font-weight:700;margin-right:6px;">${String.fromCharCode(65 + oidx)}.</span> ${opt}
-                    </button>
-                  `).join('')}
-                </div>
-                <div id="exp-${qid}" style="display:none;margin-top:10px;padding:10px;background:rgba(59,130,246,0.08);border-left:3px solid var(--accent);border-radius:4px;font-size:12px;line-height:1.5;color:var(--text);">
-                  <div style="font-weight:700;margin-bottom:2px;color:var(--accent);">Explanation:</div>
-                  <div>${q.exp}</div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>` : ''}
+      <!-- 15. Final Topic Placement MCQ Exam -->
+      ${(tp.mcqIds && tp.mcqIds.length) ? '<div class="lesson-part-head" style="margin-top:12px;">PART 5 – Final Placement MCQ Check</div>' + renderLessonMcqSection(tp.id, tp, [], []) : ''}
 
       <!-- Bottom Navigation Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:16px;margin-top:10px;flex-wrap:wrap;gap:10px;">
