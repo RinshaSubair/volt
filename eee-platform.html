@@ -332,51 +332,6 @@ a{color:inherit; text-decoration:none;}
   background: var(--bg);
   border: 1px solid var(--border);
 }
-.topic-content-body p{margin:8px 0 12px;}
-.topic-content-body ul,.topic-content-body ol{margin:8px 0 14px; padding-left:22px;}
-.topic-content-body li{margin-bottom:6px;}
-.lesson-part-head{
-  margin:28px 0 12px; padding:10px 14px; border-left:4px solid var(--accent);
-  background:rgba(242,165,65,0.08); border-radius:0 8px 8px 0;
-  font-size:15.5px; font-weight:700; color:var(--accent); letter-spacing:.01em;
-}
-.lesson-mcq-exam{
-  margin:28px 0 18px; padding:18px 20px; border:1px solid var(--border);
-  border-radius:12px; background:var(--bg-card);
-}
-.lesson-mcq-head{
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:16px;
-}
-.lq-card{
-  padding:14px 16px; margin-bottom:14px; border:1px solid var(--border);
-  border-radius:10px; background:var(--bg);
-}
-.lq-num{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; margin-bottom:6px;}
-.lq-q{font-size:14.5px; font-weight:600; color:var(--text); margin-bottom:10px; line-height:1.55;}
-.lq-opts{display:flex; flex-direction:column; gap:7px;}
-.lq-opt{
-  text-align:left; padding:9px 12px; border-radius:8px; border:1px solid var(--border);
-  background:var(--bg-card); color:var(--text); font-size:13.5px; cursor:pointer;
-  transition:border-color .15s, background .15s; line-height:1.45;
-}
-.lq-opt:hover:not(:disabled){border-color:var(--accent);}
-.lq-opt.sel{border-color:var(--accent); background:rgba(242,165,65,0.12); font-weight:600;}
-.lq-opt.right{border-color:#10b981; background:rgba(16,185,129,0.14); color:var(--text);}
-.lq-opt.wrong{border-color:#ef4444; background:rgba(239,68,68,0.12); color:var(--text);}
-.lq-exp{
-  margin-top:10px; padding:10px 12px; border-radius:8px; font-size:13px;
-  line-height:1.55; background:var(--bg-card); border-left:3px solid #10b981; color:var(--text-dim);
-}
-.lq-exp.is-wrong{border-left-color:#ef4444;}
-.lq-footer{
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);
-}
-.lq-result{
-  margin-top:14px; padding:14px 16px; border-radius:10px;
-  border:1px solid var(--border); background:var(--bg);
-}
 .topic-window-footer{
   display: flex;
   justify-content: space-between;
@@ -5424,7 +5379,7 @@ function render(){
 
   const root = document.getElementById("contentRoot");
   root.innerHTML = renderPage(stats);
-  wireDynamicHandlers(root); renderMath(root); wireLessonQuizHandlers(root);
+  wireDynamicHandlers(root); renderMath(root);
   if (typeof updateAuthUi === "function") updateAuthUi();
 }
 
@@ -5910,45 +5865,41 @@ function pageProgramming(activeLang, activeTopic){
 
           ${isExpanded ? `
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
-              <div class="lesson-part-head" style="margin:6px 0 12px;">PART 1 – Why It Matters &amp; Everyday Analogy</div>
               <div style="margin-bottom:14px;">
-                <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">1. Why It Matters</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.whyItMatters || ''}</div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">1. Why It Matters</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.whyItMatters || ''}</div>
               </div>
-              <div style="margin-bottom:16px;background:var(--bg-elevated);padding:12px 14px;border-radius:6px;border-left:3px solid var(--accent);">
-                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">2. Simple Intuitive Analogy</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.simpleExplanation || ''}</div>
+              <div style="margin-bottom:14px;background:var(--bg-elevated);padding:10px 14px;border-radius:6px;border-left:3px solid var(--accent);">
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">2. Simple Intuitive Analogy</div>
+                <div style="font-size:13.5px;color:var(--text);">${tp.simpleExplanation || ''}</div>
               </div>
-              <div class="lesson-part-head" style="margin:18px 0 12px;">PART 2 – Core Mechanics &amp; Code Walkthrough</div>
               <div style="margin-bottom:14px;">
-                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">3. Step-by-Step Technical Mechanics</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.technicalExplanation || ''}</div>
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">3. Technical Mechanics</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.technicalExplanation || ''}</div>
               </div>
-              <div style="margin-bottom:16px;">
-                <div style="font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">4. Implementation Example</div>
+              <div style="margin-bottom:14px;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">4. Implementation Example</div>
                 <pre style="background:#0f172a;color:#f8fafc;padding:14px;border-radius:8px;border:1px solid #2a3348;font-family:monospace;font-size:13px;overflow-x:auto;margin:0;"><code>${highlightCode(tp.syntaxExample || '', lang)}</code></pre>
               </div>
-              ${(tp.importantRules || tp.commonMistakes || tp.quickRevision) ? `<div class="lesson-part-head" style="margin:18px 0 12px;">PART 3 – Rules, Common Traps &amp; Quick Revision</div>` : ''}
               ${tp.importantRules ? `
-              <div style="margin-bottom:12px;background:rgba(239,68,68,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #ef4444;">
-                <div style="font-size:12px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">5. Important Rules &amp; Safety Pitfalls</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.importantRules}</div>
+              <div style="margin-bottom:14px;background:rgba(239,68,68,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #ef4444;">
+                <div style="font-size:11.5px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">5. Important Rules & Safety Pitfalls</div>
+                <div style="font-size:13.5px;color:var(--text);">${tp.importantRules}</div>
               </div>` : ''}
               ${tp.commonMistakes ? `
-              <div style="margin-bottom:12px;background:rgba(245,158,11,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #f59e0b;">
-                <div style="font-size:12px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">6. Common Mistakes to Avoid</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.commonMistakes}</div>
+              <div style="margin-bottom:14px;background:rgba(245,158,11,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #f59e0b;">
+                <div style="font-size:11.5px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">6. Common Mistakes to Avoid</div>
+                <div style="font-size:13.5px;color:var(--text);">${tp.commonMistakes}</div>
               </div>` : ''}
               ${tp.quickRevision ? `
-              <div style="margin-bottom:14px;background:rgba(59,130,246,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #3b82f6;">
-                <div style="font-size:12px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">7. Quick Revision Cheat Sheet</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.quickRevision}</div>
+              <div style="margin-bottom:14px;background:rgba(59,130,246,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #3b82f6;">
+                <div style="font-size:11.5px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">7. Quick Revision Key Takeaways</div>
+                <div style="font-size:13.5px;color:var(--text);">${tp.quickRevision}</div>
               </div>` : ''}
               ${(tp.interviewQuestions || tp.placementNotes) ? `
-              <div class="lesson-part-head" style="margin:18px 0 12px;">PART 4 – Hardware &amp; Placement Interview Focus</div>
-              <div style="margin-bottom:14px;background:rgba(168,85,247,0.08);padding:12px 14px;border-radius:6px;border-left:3px solid #a855f7;">
-                <div style="font-size:12px;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">8. Interview Q&amp;A Notes</div>
-                <div style="font-size:13.5px;color:var(--text);line-height:1.6;">${tp.interviewQuestions ? `<div style='white-space:pre-line;margin-bottom:6px;'>${tp.interviewQuestions}</div>` : ''}${tp.placementNotes ? `<div>${tp.placementNotes}</div>` : ''}</div>
+              <div style="margin-bottom:14px;background:rgba(168,85,247,0.08);padding:10px 14px;border-radius:6px;border-left:3px solid #a855f7;">
+                <div style="font-size:11.5px;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;">8. Hardware & Embedded Interview Focus</div>
+                <div style="font-size:13.5px;color:var(--text);line-height:1.5;">${tp.interviewQuestions ? `<div style='white-space:pre-line;margin-bottom:6px;'>${tp.interviewQuestions}</div>` : ''}${tp.placementNotes ? `<div>${tp.placementNotes}</div>` : ''}</div>
               </div>` : ''}
             </div>
           ` : ''}
@@ -7433,151 +7384,6 @@ function getLessonContext(lessonId){
   return null;
 }
 
-function renderLessonMcqSection(lessonId, l, nums, ivs){
-  const qIds = (l.mcqIds || []).filter(qid => typeof MCQS !== 'undefined' && MCQS[qid]);
-  if(!qIds.length) return '';
-  const letters = ['A','B','C','D','E','F'];
-  const qCards = qIds.map((qid, qi) => {
-    const m = MCQS[qid];
-    const optsHtml = (m.opts || []).map((opt, oi) =>
-      `<button type="button" class="lq-opt" data-qi="${qi}" data-oi="${oi}"><b>${letters[oi] || (oi+1)}.</b> ${opt}</button>`
-    ).join('');
-    return `
-      <div class="lq-card" data-qid="${qid}" data-qi="${qi}">
-        <div class="lq-num">Question ${qi + 1} of ${qIds.length}</div>
-        <div class="lq-q">${m.q}</div>
-        <div class="lq-opts">${optsHtml}</div>
-        <div class="lq-exp" style="display:none;"></div>
-      </div>`;
-  }).join('');
-  const numFollowBtn = (nums && nums.length) ? `<button class="btn btn-secondary" data-nav="numerical:${nums[0]}">Practise ${nums.length} numerical${nums.length>1?'s':''} →</button>` : '';
-  const ivFollowBtn = (ivs && ivs.length) ? `<button class="btn btn-secondary" data-nav="ivcat:${INTERVIEW[ivs[0]].cat}">Review ${ivs.length} interview Q&amp;A →</button>` : '';
-  return `
-    <section class="lesson-mcq-exam" id="lessonMcqExam" data-lesson-id="${lessonId}" data-total="${qIds.length}">
-      <div class="lesson-mcq-head">
-        <div>
-          <div style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);">End-of-Lesson Practice Examination</div>
-          <h3 style="margin:3px 0 0;font-size:17px;">Final Placement MCQ Check (${qIds.length} Questions)</h3>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="pill pill-neutral" id="lqProgressPill">0 / ${qIds.length} answered</span>
-          <span class="pill pill-partial">No negative marking</span>
-        </div>
-      </div>
-      <div id="lqQuestionsWrap">${qCards}</div>
-      <div class="lq-footer">
-        <span id="lqHintText" style="font-size:13px;color:var(--text-dim);">Answer all ${qIds.length} questions to submit and see step-by-step solutions.</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost" id="lqResetBtn" style="display:none;">Retake Check</button>
-          <button type="button" class="btn btn-primary" id="lqSubmitBtn" disabled>Submit Final Examination</button>
-        </div>
-      </div>
-      <div class="lq-result" id="lqResultBox" style="display:none;" data-numbtn='${numFollowBtn.replace(/'/g, "&apos;")}' data-ivbtn='${ivFollowBtn.replace(/'/g, "&apos;")}'></div>
-    </section>`;
-}
-
-function wireLessonQuizHandlers(root){
-  const exam = (root || document).querySelector('#lessonMcqExam');
-  if(!exam) return;
-  const total = parseInt(exam.dataset.total || '0', 10);
-  const picks = {};
-  let submitted = false;
-  const progressPill = exam.querySelector('#lqProgressPill');
-  const hintText = exam.querySelector('#lqHintText');
-  const submitBtn = exam.querySelector('#lqSubmitBtn');
-  const resetBtn = exam.querySelector('#lqResetBtn');
-  const resultBox = exam.querySelector('#lqResultBox');
-
-  function updateStatus(){
-    const count = Object.keys(picks).length;
-    if(progressPill) progressPill.textContent = count + ' / ' + total + ' answered';
-    if(submitBtn) submitBtn.disabled = (count < total) || submitted;
-    if(hintText && !submitted){
-      hintText.textContent = count < total
-        ? ('Answer ' + (total - count) + ' more question' + (total - count === 1 ? '' : 's') + ' to submit.')
-        : 'All questions answered! Click Submit to check your score and full solutions.';
-    }
-  }
-
-  exam.querySelectorAll('.lq-opt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if(submitted) return;
-      const qi = btn.dataset.qi;
-      const oi = parseInt(btn.dataset.oi, 10);
-      picks[qi] = oi;
-      const card = btn.closest('.lq-card');
-      card.querySelectorAll('.lq-opt').forEach(b => b.classList.remove('sel'));
-      btn.classList.add('sel');
-      updateStatus();
-    });
-  });
-
-  if(submitBtn){
-    submitBtn.addEventListener('click', () => {
-      if(submitted) return;
-      submitted = true;
-      let score = 0;
-      const cards = exam.querySelectorAll('.lq-card');
-      cards.forEach(card => {
-        const qi = card.dataset.qi;
-        const qid = card.dataset.qid;
-        const m = MCQS[qid];
-        const chosen = picks[qi];
-        const ans = m ? m.a : -1;
-        const isOk = chosen === ans;
-        if(isOk) score++;
-        card.querySelectorAll('.lq-opt').forEach(b => {
-          b.disabled = true;
-          b.classList.remove('sel');
-          const boi = parseInt(b.dataset.oi, 10);
-          if(boi === ans) b.classList.add('right');
-          else if(boi === chosen && !isOk) b.classList.add('wrong');
-        });
-        const expEl = card.querySelector('.lq-exp');
-        if(expEl && m){
-          expEl.style.display = 'block';
-          expEl.classList.toggle('is-wrong', !isOk);
-          const letters = ['A','B','C','D','E','F'];
-          const statusTxt = isOk ? 'Correct ✓' : ('Incorrect (Correct answer: ' + (letters[ans] || (ans+1)) + ')');
-          expEl.innerHTML = '<b>' + statusTxt + '</b> — ' + (m.exp || '');
-          if(typeof renderMath === 'function') renderMath(expEl);
-        }
-      });
-      submitBtn.disabled = true;
-      if(resetBtn) resetBtn.style.display = 'inline-flex';
-      if(hintText) hintText.textContent = 'Completed! Review each highlighted solution above.';
-      if(resultBox){
-        const pct = total ? Math.round((score / total) * 100) : 0;
-        const msg = pct >= 85 ? 'Strong mastery! Move ahead to solved numericals & interview practice.'
-                  : pct >= 60 ? 'Good foundation. Review the highlighted explanations before moving on.'
-                  : 'Revisit the PART summaries and formulas above, then retake this check.';
-        resultBox.style.display = 'block';
-        resultBox.innerHTML =
-          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">' +
-          '<div><div style="font-size:16px;font-weight:700;">Score: ' + score + ' / ' + total + ' (' + pct + '%)</div>' +
-          '<div style="font-size:13.5px;color:var(--text-dim);margin-top:3px;">' + msg + '</div></div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + (resultBox.dataset.numbtn || '') + (resultBox.dataset.ivbtn || '') + '</div></div>';
-        if(typeof wireDynamicHandlers === 'function') wireDynamicHandlers(resultBox, resultBox);
-      }
-    });
-  }
-
-  if(resetBtn){
-    resetBtn.addEventListener('click', () => {
-      submitted = false;
-      Object.keys(picks).forEach(k => delete picks[k]);
-      exam.querySelectorAll('.lq-opt').forEach(b => {
-        b.disabled = false;
-        b.classList.remove('sel', 'right', 'wrong');
-      });
-      exam.querySelectorAll('.lq-exp').forEach(e => { e.style.display = 'none'; e.innerHTML = ''; });
-      if(resultBox) { resultBox.style.display = 'none'; resultBox.innerHTML = ''; }
-      resetBtn.style.display = 'none';
-      updateStatus();
-    });
-  }
-}
-
 function pageLesson(id){
   let l = LESSONS[id];
   const LESSON_ALIASES = {
@@ -7693,8 +7499,6 @@ function pageLesson(id){
       <div class="topic-content-body">
         ${l.body}
       </div>
-
-      ${renderLessonMcqSection(id, l, nums, ivs)}
 
       <div class="topic-window-footer">
         <div class="topic-pager-prev">${prevBtnHtml}</div>
@@ -13969,7 +13773,6 @@ function pageAiMlTopicDetail(topicId) {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:18px;font-size:14px;line-height:1.6;width:100%;max-width:100%;box-sizing:border-box;">
-      <div class="lesson-part-head" style="margin-top:4px;">PART 1 – Why This Matters &amp; Everyday Intuition</div>
       <!-- 1. Why This Matters -->
       <div class="card" style="padding:18px;">
         <h3 style="font-size:15px;margin:0 0 12px 0;color:var(--text);border-left:3px solid var(--accent);padding-left:10px;">1. Why This Matters</h3>
@@ -13982,7 +13785,6 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlSimpleExplanation(tp.simpleExplanation)}
       </div>
 
-      <div class="lesson-part-head" style="margin-top:12px;">PART 2 – Core Concepts, Terminology &amp; Math Equations</div>
       <!-- 3. Rigorous Technical Explanation -->
       <div class="card" style="padding:18px;">
         <h3 style="font-size:15px;margin:0 0 12px 0;color:var(--text);border-left:3px solid var(--accent);padding-left:10px;">3. Rigorous Technical Explanation</h3>
@@ -14010,7 +13812,6 @@ function pageAiMlTopicDetail(topicId) {
         <div class="callout callout-info" style="margin:4px 0 0 0;font-size:14px;line-height:1.6;">${tp.equations}</div>
       </div>` : ''}
 
-      <div class="lesson-part-head" style="margin-top:12px;">PART 3 – System Architecture, Worked Example &amp; Code</div>
       <!-- 7. Visual Dataflow / Architecture -->
       ${tp.diagram ? renderAimlArchitecture(tp) : ''}
 
@@ -14034,7 +13835,6 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlCodeExample(tp.codeExample)}
       </div>` : ''}
 
-      <div class="lesson-part-head" style="margin-top:12px;">PART 4 – EEE Applications, Placement Traps &amp; Quick Revision</div>
       <!-- 10. Electrical Engineering & Industrial Applications -->
       ${tp.eeeApplication ? `
       <div class="card" style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:18px;">
@@ -14070,8 +13870,64 @@ function pageAiMlTopicDetail(topicId) {
         ${formatAiMlPoints(tp.quickRevision, '📌', 'Quick Revision')}
       </div>` : ''}
 
-      <!-- 15. Final Topic Placement MCQ Exam -->
-      ${(tp.mcqIds && tp.mcqIds.length) ? '<div class="lesson-part-head" style="margin-top:12px;">PART 5 – Final Placement MCQ Check</div>' + renderLessonMcqSection(tp.id, tp, [], []) : ''}
+      <!-- 15. Practice Topic MCQs Section -->
+      ${(tp.mcqIds && tp.mcqIds.length) ? `
+      <div class="card" style="padding:20px;border-left:4px solid var(--accent);background:var(--bg-elevated);border-radius:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 style="font-size:16px;margin:0 0 4px 0;color:var(--accent);">15. Practice Topic MCQs &amp; Placement Questions</h3>
+            <div style="font-size:12.5px;color:var(--text-dim);">Test your understanding of Topic ${tp.num} with placement-grade multiple choice questions.</div>
+          </div>
+          <span class="badge" style="background:var(--accent);color:#fff;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;">${tp.mcqIds.length} Questions</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          ${tp.mcqIds.map((qid, qidx) => {
+            const q = (typeof MCQS !== 'undefined' && MCQS[qid]) ? MCQS[qid] : null;
+            if (!q) return '';
+            const diffColor = q.d === 'E' ? '#10b981' : (q.d === 'M' ? '#f59e0b' : '#ef4444');
+            const diffName = q.d === 'E' ? 'Easy' : (q.d === 'M' ? 'Medium' : 'Hard');
+            return `
+              <div class="card" style="padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;" id="box-${qid}">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--text-dim);">Question ${qidx + 1} of ${tp.mcqIds.length}</span>
+                  <span style="font-size:11px;font-weight:700;color:${diffColor};border:1px solid ${diffColor};padding:2px 8px;border-radius:10px;">${diffName}</span>
+                </div>
+                <div style="font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5;">${q.q}</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${q.opts.map((opt, oidx) => `
+                    <button class="btn btn-secondary mcq-opt-btn" 
+                      style="text-align:left;font-size:12.5px;padding:8px 12px;white-space:normal;line-height:1.4;border-radius:4px;"
+                      onclick="
+                        const isCorrect = ${oidx} === ${q.a};
+                        const parent = this.closest('#box-${qid}');
+                        parent.querySelectorAll('.mcq-opt-btn').forEach((b, idx) => {
+                          b.disabled = true;
+                          if (idx === ${q.a}) {
+                            b.style.background = 'rgba(16,185,129,0.2)';
+                            b.style.borderColor = '#10b981';
+                            b.style.color = '#10b981';
+                          } else if (b === this && !isCorrect) {
+                            b.style.background = 'rgba(239,68,68,0.2)';
+                            b.style.borderColor = '#ef4444';
+                            b.style.color = '#ef4444';
+                          }
+                        });
+                        const expBox = parent.querySelector('#exp-${qid}');
+                        if (expBox) expBox.style.display = 'block';
+                      ">
+                      <span style="font-weight:700;margin-right:6px;">${String.fromCharCode(65 + oidx)}.</span> ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="exp-${qid}" style="display:none;margin-top:10px;padding:10px;background:rgba(59,130,246,0.08);border-left:3px solid var(--accent);border-radius:4px;font-size:12px;line-height:1.5;color:var(--text);">
+                  <div style="font-weight:700;margin-bottom:2px;color:var(--accent);">Explanation:</div>
+                  <div>${q.exp}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>` : ''}
 
       <!-- Bottom Navigation Bar -->
       <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:16px;margin-top:10px;flex-wrap:wrap;gap:10px;">

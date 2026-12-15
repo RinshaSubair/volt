@@ -5994,7 +5994,7 @@ window.__DATA_NUMERICALS = {
     "lesson": "esd-11kv-indoor-substation",
     "subj": "Electrical System Design",
     "q": "A 630 kVA, 11 kV / 433 V, 3-phase, 50 Hz dry-type transformer has total full-load power losses of 8.5 kW (no-load core loss = 1.5 kW, load copper loss = 7.0 kW). The transformer is located in an enclosed indoor substation room measuring 6.0 m × 5.0 m × 4.0 m (Volume = 120 m³). Air density is 1.2 kg/m³ and specific heat capacity of air is c_p = 1.005 kJ/(kg·°C). If ventilation is designed for a allowed room air temperature rise of ΔT = 10°C, calculate the required forced exhaust airflow rate in cubic metres per hour (m³/h).",
-    "given": "Heat loss P_loss = 8.5 kW = 8.5 kJ/s; air temperature rise ΔT = 10°C; air density ρ = 1.2 kg/m³; c_p = 1.005 kJ/(kg·°C).",
+    "given": "Heat heat loss P_loss = 8.5 kW = 8.5 kJ/s; air temperature rise ΔT = 10°C; air density ρ = 1.2 kg/m³; c_p = 1.005 kJ/(kg·°C).",
     "find": "Air mass flow rate m_dot (kg/s); volume flow rate Q (m³/s and m³/h).",
     "formula": "P_loss = m_dot · c_p · ΔT; m_dot = P_loss / (c_p · ΔT); Q = m_dot / ρ; Q_hourly = Q · 3600",
     "subst": "m_dot = 8.5 / (1.005 · 10); Q = m_dot / 1.2; Q_hourly = Q · 3600",
